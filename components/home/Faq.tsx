@@ -18,7 +18,7 @@ export default function Faq() {
           <p>
             It depends on what you need, and we don't have fixed packages. We start from your budget, whether that's a
             one-off project like a new website or a monthly plan for ongoing marketing, and tell you upfront what it can
-            achieve. <a href="#pricing">How pricing works</a>
+            achieve.
           </p>
         </details>
         <details className="reveal">
