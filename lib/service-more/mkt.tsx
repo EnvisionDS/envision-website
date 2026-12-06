@@ -10,7 +10,7 @@ export const MKT: Record<string, ServiceMore> = {
       { title: "Fix the foundations", text: "We sort out structure, speed and technical issues holding your site back.", icon: "settings" },
       { title: "Build the right pages", text: "We create service and suburb pages that match real searches in your area.", icon: "file" },
       { title: "Strengthen local signals", text: "We tidy your Google Business Profile and listings so they back up your site.", icon: "map" },
-      { title: "Report and refine", text: "Each month we track rankings, traffic and enquiries, and adjust the plan.", icon: "chart" },
+      { title: "Report and refine", text: "We track rankings, traffic and enquiries, and adjust the plan.", icon: "chart" },
     ],
     sections: [
       {
@@ -27,9 +27,9 @@ export const MKT: Record<string, ServiceMore> = {
       },
       {
         kind: "checklist",
-        label: "Your monthly report",
+        label: "Your report",
         heading: "How you'll know it's working",
-        intro: "Every month you get a plain-English report covering:",
+        intro: "You get a plain-English report covering:",
         items: [
           "Where you rank for the searches that matter to your business",
           "How many people found your site through search",
@@ -187,7 +187,7 @@ export const MKT: Record<string, ServiceMore> = {
       { title: "Set the themes", text: "We agree content themes and a posting rhythm you can stick with.", icon: "list" },
       { title: "Create and schedule", text: "We create posts in your voice and schedule them ahead, ready for your approval.", icon: "calendar" },
       { title: "Manage the community", text: "We keep an eye on comments and messages, so people aren't left waiting.", icon: "chat" },
-      { title: "Review and refine", text: "Each month we look at engagement and enquiries, and adjust the plan.", icon: "refresh" },
+      { title: "Review and refine", text: "We look at engagement and enquiries, and adjust the plan.", icon: "refresh" },
     ],
     sections: [
       {
@@ -211,7 +211,7 @@ export const MKT: Record<string, ServiceMore> = {
           { title: "Planning", text: "We map out the month's posts around your themes, seasons and anything happening in your business." },
           { title: "Creating", text: "We create the posts and captions, then send them to you to approve before anything is scheduled." },
           { title: "Posting and replying", text: "Posts go out on schedule, and we keep on top of comments and messages as they come in." },
-          { title: "Reviewing", text: "At the end of the month we report on what got attention and enquiries, and what we'll change next." },
+          { title: "Reviewing", text: "We report on what got attention and enquiries, and what we'll change next." },
         ],
       },
       {

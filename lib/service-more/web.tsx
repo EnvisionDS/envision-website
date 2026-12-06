@@ -338,7 +338,7 @@ export const WEB: Record<string, ServiceMore> = {
       { title: "Agree the plan", text: "We agree what's covered, how often we check in and how to request changes.", icon: "calendar" },
       { title: "Keep it updated", text: "We update software, plugins and security on a regular schedule.", icon: "shield" },
       { title: "Watch and fix", text: "We check for errors, broken links, downtime and slow pages, and fix what we find.", icon: "eye" },
-      { title: "Report monthly", text: "Each month you get a simple summary of what we've updated, fixed and changed.", icon: "file" },
+      { title: "Report back", text: "You get a simple summary of what we've updated, fixed and changed.", icon: "file" },
     ],
     sections: [
       {
@@ -384,7 +384,7 @@ export const WEB: Record<string, ServiceMore> = {
             "Updates and checks happen on a regular schedule",
             "We watch for errors and downtime, and fix what we find",
             "You send us small changes and we take care of them",
-            "A monthly summary shows what's been done",
+            "A summary shows what's been done",
           ],
         },
       },
