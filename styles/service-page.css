@@ -27,10 +27,6 @@
        <div class="service-detail rv">
          <div class="service-detail__col card beam"> <h3 class="service-detail__title">…</h3> <ul class="service-detail__list"> <li>…</li> </ul> </div> …
        </div>
-       <div class="service-snap card beam rv">
-         <div class="service-snap__copy"> <p class="tag service-snap__label">…</p> <h3 class="service-snap__title">…</h3> <p class="service-snap__text">…</p> </div>
-         <ul class="service-ticks service-ticks--plain"> <li class="service-ticks__item"> <svg>tick</svg> <span>…</span> </li> … </ul>
-       </div>
      </section>
 
      <nav class="service-pager" aria-label="More services">
@@ -112,7 +108,7 @@
   .service-overview__hint { display: none; }
 }
 
-/* ---- the ticked list: what's included as cards in a grid, or (--plain) rows inside a card ---- */
+/* ---- the ticked list: what's included, as cards in a grid ---- */
 .service-ticks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -142,13 +138,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.service-ticks--plain { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.service-ticks--plain .service-ticks__item { padding: 0.9rem 0; border-top: 1px solid var(--color-line); }
-.service-ticks--plain .service-ticks__item:first-child { border-top: 0; padding-top: 0; }
-.service-ticks--plain .service-ticks__item:last-child { padding-bottom: 0; }
 
-/* ---- the two cards that stand out: who it is best for, and a free offer. Both are the lit card (.card--lit in
-   styles/ui.css); what is inside each is below ---- */
+/* ---- the card that stands out: who it is best for. It is the lit card (.card--lit in styles/ui.css); what is inside
+   it is below ---- */
 
 /* best for: the label in the first column, the sentence across the other two, in line with the cards above */
 .service-fit {
@@ -168,10 +160,10 @@
   font: 400 var(--text-lg) / 1.55 var(--font-sans);
 }
 
-/* ---- a service's extra block: three cards of short lists, then a free offer ---- */
+/* ---- a service's extra block: three cards of short lists ---- */
 .service-detail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .service-detail__col { padding: 1.75rem; }
-.service-detail__title, .service-snap__title {
+.service-detail__title {
   max-width: none;
   margin: 0 0 1rem;
   color: var(--color-ink);
@@ -196,24 +188,6 @@
   height: 5px;
   border-radius: var(--radius-round);
   background: var(--color-accent);
-}
-
-.service-snap {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 2.5rem;
-  margin-top: 1rem;
-  padding: 1.75rem;
-}
-.service-snap__copy { min-width: 0; }
-.service-snap__label { max-width: none; margin: 0 0 1rem; }
-.service-snap__title { margin-bottom: 0.75rem; }
-.service-snap__text {
-  max-width: 60ch;
-  margin: 0;
-  color: var(--color-ink-soft);
-  font: 400 var(--text-base) / 1.6 var(--font-sans);
 }
 
 /* ---- the previous and next service, under the closing call, in the page's column ---- */
@@ -252,7 +226,6 @@
   .service-detail { grid-template-columns: minmax(0, 1fr); }
   .service-fit { grid-template-columns: minmax(0, 1fr); }
   .service-fit__text { grid-column: auto; }
-  .service-snap { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
 @media (max-width: 767.98px) {
   .service-ticks { grid-template-columns: minmax(0, 1fr); }
@@ -260,7 +233,7 @@
 @media (max-width: 479.98px) {
   .service-overview__prose p { font-size: var(--text-lg); }
   .service-overview__prose p + p { font-size: var(--text-base); }
-  .service-ticks__item, .service-fit, .service-detail__col, .service-snap { padding: 1.25rem; }   /* the rows of a --plain list keep their own */
+  .service-ticks__item, .service-fit, .service-detail__col { padding: 1.25rem; }
   .service-pager { grid-template-columns: minmax(0, 1fr); }
   .service-pager__link--next { text-align: left; }
 }

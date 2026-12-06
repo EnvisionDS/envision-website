@@ -2086,43 +2086,6 @@ export const SERVICES: Service[] = [
             </ul>
           </div>
         </div>
-        <div className="service-snap card card--lit beam rv">
-          <div className="service-snap__copy">
-            <p className="tag service-snap__label">Free offer · No cost, no obligation</p>
-            <h3 className="service-snap__title">Get a free Location Strategy snapshot for your area.</h3>
-            <p className="service-snap__text">
-              Book a strategy call and we will put together a focused snapshot of your local market: where the
-              opportunity is, who your competitors are, and which areas are worth targeting first. You keep it whether
-              you proceed with us or not.
-            </p>
-          </div>
-          <ul className="service-ticks service-ticks--plain">
-            <li className="service-ticks__item">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
-              <span>Suburb and area opportunity summary</span>
-            </li>
-            <li className="service-ticks__item">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
-              <span>Nearby competitor overview</span>
-            </li>
-            <li className="service-ticks__item">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
-              <span>Local demand and search behaviour</span>
-            </li>
-            <li className="service-ticks__item">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
-              <span>Recommended target areas</span>
-            </li>
-          </ul>
-        </div>
       </section>
     ),
     stepsHeading: "How we build your location strategy",

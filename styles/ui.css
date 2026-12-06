@@ -90,8 +90,8 @@
 .card--link:hover { border-color: var(--color-line-strong); background: var(--color-raised); }
 .card--link:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; }
 
-/* .card--lit  the card that stands out among its neighbours (who a service is best for, a free offer, the newest post,
-   the first point of a set): edged in the lighter blue and lit softly from its top left corner, the way a panel
+/* .card--lit  the card that stands out among its neighbours (who a service is best for, the newest post, the first point
+   of a set): edged in the lighter blue and lit softly from its top left corner, the way a panel
    section is lit from the top. Its size and spacing belong to the part using it. */
 .card--lit {
   --card-light: radial-gradient(100% 120% at 0% 0%, var(--color-tint), transparent 70%);

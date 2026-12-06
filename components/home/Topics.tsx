@@ -88,7 +88,6 @@ export default function Topics() {
             <ul>
               <li>An honest read, including what is not working</li>
               <li>A change of plan when the numbers say so</li>
-              <li>The free location snapshot is yours to keep either way</li>
             </ul>{" "}
             <a className="topics__ask" href="/contact">
               Ask us about this <span>→</span>
