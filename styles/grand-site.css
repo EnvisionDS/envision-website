@@ -1,14 +1,14 @@
 /* The whole site in the About page's key (styles/about-grand.css), in the logo's own colours (public/favicon.svg and the
    brand logo): the logo blue #1561AD for the buttons and the brand; its lighter blue #5B9BE6 and ice blue #8FD3F4 for
    highlights, emphasis and the 3D scenes; cool white on a deep navy made from the logo's blue. (The --gold / --gold-2
-   variables keep their old names but now hold the logo's lighter blue and ice blue.) A serif display face (Instrument
-   Serif) for the big words, square buttons in small spaced capitals, hairline rules, a fine film grain over everything,
+   variables keep their old names but now hold the logo's lighter blue and ice blue.) One typeface, IBM Plex Sans, for
+   everything (bold for the headings and big numbers; --serif keeps its old name but now holds it), square buttons in small spaced capitals, hairline rules, a fine film grain over everything,
    and three.js scenes behind the openings (lib/client/grand-scenes.js). On the light theme: navy ink on cool white.
    Imported last on every page, so it re-keys the homepage's stylesheets (home.css, home-light.css) and the inner pages'
    (service.css and friends) without rewriting them. The colours themselves were moved onto this palette in place. */
 
 :root {
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --brand: #1561ad; --brand-2: #2275cc; --brand-ink: #5b9be6;   /* the logo's blue; a lift of it for hover; a lighter tint for text on navy */
   --void: #050b16; --ivory: #eaf3fa; --gold: #5b9be6; --gold-2: #8fd3f4; --hair: rgba(234, 243, 250, .12);
   --gold-grad: linear-gradient(100deg, var(--gold), var(--gold-2) 55%, var(--gold));
@@ -37,15 +37,15 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root[data-theme="light"] body::after { opacity: .08; mix-blend-mode: multiply; }
 
 /* ---------------------------------------------------------------- type: the serif for the big words */
-:root h1, :root h2, :root h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.012em; }
+:root h1, :root h2, :root h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -.012em; }
 /* emphasis in a heading: italic, in gold (the homepage's gradient words, and <em> anywhere in a heading) */
-:root .grad, :root h1 em, :root h2 em, :root h3 em { font-family: var(--serif); font-style: italic; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+:root .grad, :root h1 em, :root h2 em, :root h3 em { font-family: var(--serif); font-style: normal; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 :root[data-theme="light"] .grad { background: linear-gradient(100deg, #1561ad, #2275cc 55%, #1561ad); -webkit-background-clip: text; background-clip: text; }
-:root h1 .grad, :root h2 .grad { font-weight: 400; }
+:root h1 .grad, :root h2 .grad { font-weight: 700; }
 
 /* the small spaced capitals: eyebrows and labels in the body face, gold */
 :root .eyebrow, :root .label { letter-spacing: .3em; }
-:root section.block > .eyebrow::before, :root section.block > .about-intro > .eyebrow::before { font-family: var(--serif); font-style: italic; font-size: 1.15rem; letter-spacing: 0; color: var(--gold); }
+:root section.block > .eyebrow::before, :root section.block > .about-intro > .eyebrow::before { font-family: var(--serif); font-style: normal; font-size: 1.15rem; letter-spacing: 0; color: var(--gold); }
 :root section.block > .eyebrow::after, :root section.block > .about-intro > .eyebrow::after { width: 48px; background: linear-gradient(90deg, var(--gold), transparent); opacity: 1; }
 :root .eyebrow { color: var(--muted); }
 
@@ -92,13 +92,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root section.block h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.02; letter-spacing: -.015em; max-width: 18ch; }
 :root section.finale h2 { font-size: clamp(2.8rem, 6.4vw, 6.4rem); line-height: .98; }
 :root .wl-t { font-family: var(--serif); font-size: clamp(2.4rem, 3.8vw, 3.8rem); line-height: 1; }
-:root .pm-n { font-family: var(--serif); font-style: italic; font-weight: 400; -webkit-text-stroke: 1px color-mix(in srgb, var(--gold) 60%, transparent); }
-:root .pm-row h3, :root .pm-head h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.08; }
-:root .proj .shot b, :root .review blockquote, :root .faq summary, :root .tl-card h4, :root .flow h3, :root .scard h3, :root .sm-tile-t, :root .q b { font-family: var(--serif); font-weight: 400; }
+:root .pm-n { font-family: var(--serif); font-style: normal; font-weight: 700; -webkit-text-stroke: 1px color-mix(in srgb, var(--gold) 60%, transparent); }
+:root .pm-row h3, :root .pm-head h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.08; }
+:root .proj .shot b, :root .review blockquote, :root .faq summary, :root .tl-card h4, :root .flow h3, :root .scard h3, :root .sm-tile-t, :root .q b { font-family: var(--serif); font-weight: 700; }
 :root .faq summary { font-size: 1.35rem; }
 :root .review blockquote { font-size: 1.3rem; line-height: 1.4; }
-:root .sm-big { font-family: var(--serif); font-weight: 400; }
-:root .fd-q, :root .proj h3 { font-family: var(--serif); font-weight: 400; }
+:root .sm-big { font-family: var(--serif); font-weight: 700; }
+:root .fd-q, :root .proj h3 { font-family: var(--serif); font-weight: 700; }
 /* the slate panels become near-black rooms with a hairline and a breath of gold at the top */
 :root body section.block.panel { border-radius: 0; border: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin: 0; }
 :root body section.block.panel.tone-slate, :root body section.block.panel.tone-ink, :root body section.block.panel.navy {
@@ -123,17 +123,17 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root .vf { --vc: color-mix(in srgb, var(--gold) 70%, transparent); }
 :root .vf-ret i { background: var(--brand-ink); }
 /* titles of cards and rows across the inner pages */
-:root .ix-gh h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1; }
+:root .ix-gh h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1; }
 :root .ix-card b, :root .ix-goal b, :root .ix-how b, :root .ix-jump-a b, :root .mrows-t, :root .qt-q, :root .stair b, :root .vs thead th, :root .bub.q,
-:root .mg-col h3, :root .mg-col b { font-family: var(--serif); font-weight: 400; }
+:root .mg-col h3, :root .mg-col b { font-family: var(--serif); font-weight: 700; }
 :root .ix-card b, :root .ix-goal b, :root .ix-how b, :root .stair b { font-size: 1.45rem; line-height: 1.12; }
 :root .ix-jump-a b { font-size: 1.4rem; line-height: 1.1; }
-:root .mstack-n, :root .qt-mark, :root .mcard-n, :root .clip-count, :root .lens .big { font-family: var(--serif); font-style: italic; font-weight: 400; }
+:root .mstack-n, :root .qt-mark, :root .mcard-n, :root .clip-count, :root .lens .big { font-family: var(--serif); font-style: normal; font-weight: 700; }
 :root .qt-q { font-size: clamp(1.5rem, 2.6vw, 2rem); }
 
 /* the legal pages */
 :root .legal-sec h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
-:root .legal-sec h2 .n { font-family: var(--serif); font-style: italic; color: var(--gold); }
+:root .legal-sec h2 .n { font-family: var(--serif); font-style: normal; color: var(--gold); }
 
 
 /* ---------------------------------------------------------------- surfaces: squared off, like the About page's panels */
@@ -143,13 +143,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root .ph-hero::before { border-radius: 3px; }
 :root :is(.form input, .form select, .form textarea) { border-radius: 0; }
 :root .cta-ghost { border-radius: 0; letter-spacing: .18em; text-transform: uppercase; font-size: .78rem; padding: 1rem 1.5rem; }
-:root .fact b, :root .fact strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; letter-spacing: 0; }
+:root .fact b, :root .fact strong { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; letter-spacing: 0; }
 /* the contact frame: a near-black panel with a gold hairline, over the scene */
 :root .frame { background: linear-gradient(160deg, color-mix(in srgb, #0f1e36 92%, transparent), color-mix(in srgb, #070f1e 94%, transparent));
   border-color: color-mix(in srgb, var(--gold) 26%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 :root[data-theme="light"] .frame { background: color-mix(in srgb, #fbf8f2 92%, transparent); }
-:root .frame h2, :root.cx .frame h2 { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.02; font-weight: 400; letter-spacing: -.012em; }
-:root.cx h3, :root .frame h3 { font-family: var(--serif); font-weight: 400; }
+:root .frame h2, :root.cx .frame h2 { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.02; font-weight: 700; letter-spacing: -.012em; }
+:root.cx h3, :root .frame h3 { font-family: var(--serif); font-weight: 700; }
 :root .send { border-radius: 0; background: var(--brand); color: #eaf3fa; font: 500 .8rem/1 var(--body, "IBM Plex Sans", sans-serif); letter-spacing: .18em; text-transform: uppercase; padding: 1.05rem 1.6rem; transition: background .4s; }
 :root .send:hover { background: var(--brand-2); color: #fff; transform: none; }
 :root[data-theme="light"] .send { color: #eaf3fa; }

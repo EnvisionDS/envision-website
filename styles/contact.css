@@ -10,7 +10,7 @@ html.cx {
 html.cx[data-theme="light"] { --bg: #f2f6fa; --bg-2: #f4f1eb; --text: #13202e; --muted: #4a5d70; --line: #e5e0d7; --accent-2: #264f67; color-scheme: light; }
 :where(.cx .cx-wrap) *, :where(.cx .cx-wrap) *::before, :where(.cx .cx-wrap) *::after { box-sizing: border-box; margin: 0; padding: 0; }   /* (not the nav, which keeps its own spacing) */
 .cx body { min-height: 100vh; font-family: "IBM Plex Sans", system-ui, sans-serif; line-height: 1.55; color: var(--text); background: var(--bg); }
-.cx h2, .cx h3 { font-family: "Sora", sans-serif; }
+.cx h2, .cx h3 { font-family: "IBM Plex Sans", sans-serif; }
 .cx p { color: var(--muted); }
 .cx .eyebrow { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 1rem; }
 /* the backdrop stands in for the page behind a pop-up: a dim, blurred glow with the logo's rings */
@@ -67,12 +67,12 @@ html.cx[data-theme="light"] .cx-bg { background: radial-gradient(60% 50% at 30% 
 .form.ok > :not(.thanks) { display: none; }
 .thanks-tick { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent-2) 50%, transparent); }
 .thanks-tick svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.thanks h3 { font-family: "Sora", sans-serif; font-weight: 500; font-size: 1.3rem; }
+.thanks h3 { font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 1.3rem; }
 .thanks p { color: var(--muted); margin: 0; }
 .sent { display: none; grid-column: 1 / -1; gap: 1rem; }
 .form.done .sent { display: grid; }
 .form.done > :not(.sent) { display: none; }
-.sent h3 { font-family: "Sora", sans-serif; font-weight: 500; font-size: 1.3rem; }
+.sent h3 { font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 1.3rem; }
 .sent pre { white-space: pre-wrap; font: inherit; font-size: .92rem; color: var(--muted); background: #0c1119; border: 1px solid #1b2737; border-radius: 14px; padding: 1rem 1.1rem; max-height: 220px; overflow: auto; }
 .sent .row { display: flex; gap: .8rem; flex-wrap: wrap; }
 .ghost { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255,.4); background: none; color: var(--text);

@@ -1,5 +1,5 @@
-/* The About page in a grander key (components/about/AboutContent.tsx, lib/client/about-grand.js). A serif display face
-   (Instrument Serif) for the big words, ivory on a deep navy made from the logo's blue (#1561AD), the logo blue for the
+/* The About page in a grander key (components/about/AboutContent.tsx, lib/client/about-grand.js). IBM Plex Sans in bold for the big
+   words (--serif keeps its old name), ivory on a deep navy made from the logo's blue (#1561AD), the logo blue for the
    buttons, a thread of gold; on the light theme, navy ink on warm paper.
    Three three.js scenes sit behind the opening, inside the film and behind Melbourne. Things below the first screen
    rise into view as they arrive (.pre → .in, set by the script); nothing moves with the scroll itself. */
@@ -7,7 +7,7 @@
 .ag {
   --void: #050b16; --ivory: #eaf3fa; --soft: rgba(234, 243, 250, .64); --faint: rgba(234, 243, 250, .38);
   --gold: #5b9be6; --gold-2: #8fd3f4; --hair: rgba(234, 243, 250, .12); --panel: rgba(255, 255, 255, .025);
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   background: var(--void); color: var(--ivory); overflow: clip;
 }
@@ -21,8 +21,8 @@ body:has(main.ag) { --bg: #050b16; }
 /* split words and letters inside an emphasis each carry the gold themselves */
 .ag em .mo-w { background: linear-gradient(100deg, var(--gold), var(--gold-2) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ag-wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding-inline: max(22px, env(safe-area-inset-left, 0px)) max(22px, env(safe-area-inset-right, 0px)); }
-.ag h1, .ag h2, .ag h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; }
-.ag em { font-style: italic; background: linear-gradient(100deg, var(--gold), var(--gold-2) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.ag h1, .ag h2, .ag h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -.015em; }
+.ag em { font-style: normal; background: linear-gradient(100deg, var(--gold), var(--gold-2) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 .ag-stage { position: absolute; inset: 0; z-index: -2; }
 .ag-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s ease; }
 .ag-stage.ready canvas { opacity: 1; }
@@ -63,7 +63,7 @@ body:has(main.ag) { --bg: #050b16; }
 
 /* ---------- the manifesto ---------- */
 .ag-manifesto { padding: clamp(7rem, 18vh, 12rem) 0 clamp(6rem, 14vh, 10rem); }
-.ag-big { margin: 0; max-width: 23ch; font: 400 clamp(2.1rem, 4.8vw, 4.6rem)/1.1 var(--serif); letter-spacing: -.01em; }
+.ag-big { margin: 0; max-width: 23ch; font: 700 clamp(2.1rem, 4.8vw, 4.6rem)/1.1 var(--serif); letter-spacing: -.01em; }
 .ag-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 6vw, 6rem); margin-top: clamp(3.5rem, 8vw, 6rem); padding-top: 2.2rem; border-top: 1px solid var(--hair); }
 .ag-two p { margin: 0; color: var(--soft); font-size: 1.08rem; line-height: 1.7; max-width: 52ch; }
 
@@ -81,7 +81,7 @@ body:has(main.ag) { --bg: #050b16; }
 .ag-cap { position: absolute; left: 0; bottom: 0; width: max-content; max-width: min(30rem, 80vw); display: grid; gap: .6rem; opacity: 0; translate: 0 18px; filter: blur(6px);
   transition: opacity .9s ease, translate 1.2s var(--ease), filter .9s ease; }
 .ag-cap.on { opacity: 1; translate: none; filter: none; transition-delay: .25s; }
-.ag-cap b { font: 400 clamp(2.4rem, 5vw, 4.4rem)/1 var(--serif); }
+.ag-cap b { font: 700 clamp(2.4rem, 5vw, 4.4rem)/1 var(--serif); }
 .ag-cap b i { font: 500 .74rem/1 var(--body); letter-spacing: .2em; color: #5b9be6; vertical-align: super; font-style: normal; margin-right: .3rem; }
 .ag-cap > span { color: rgba(234,243,250,.72); font-size: 1rem; line-height: 1.55; max-width: 36ch; }
 .ag-player { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 1.2rem; padding: 1.1rem clamp(1.2rem, 3vw, 2rem);
@@ -104,7 +104,7 @@ body:has(main.ag) { --bg: #050b16; }
 .ag-pillar { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 1rem; padding: clamp(1.6rem, 2.6vw, 2.4rem); overflow: hidden;
   border: 1px solid var(--hair); background: linear-gradient(180deg, var(--panel), transparent 70%); transition: flex-grow .9s var(--ease), border-color .5s; }
 .ag-pillar:hover { flex-grow: 1.55; border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
-.ag-numeral { position: absolute; top: .2rem; left: clamp(1.2rem, 2.4vw, 2rem); font: italic 400 clamp(7rem, 13vw, 12rem)/1 var(--serif); color: transparent;
+.ag-numeral { position: absolute; top: .2rem; left: clamp(1.2rem, 2.4vw, 2rem); font: 700 clamp(7rem, 13vw, 12rem)/1 var(--serif); color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--gold) 55%, transparent); transition: -webkit-text-stroke-color .6s; }
 .ag-pillar:hover .ag-numeral { -webkit-text-stroke-color: var(--gold-2); }
 .ag-pico { position: absolute; top: clamp(1.6rem, 2.6vw, 2.4rem); right: clamp(1.6rem, 2.6vw, 2.4rem); width: 54px; height: 54px; color: var(--gold-2); }
@@ -125,7 +125,7 @@ body:has(main.ag) { --bg: #050b16; }
 .ag-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
 .ag-row { position: relative; display: grid; grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: baseline; padding: clamp(2rem, 4vw, 3.2rem) 0;
   border-bottom: 1px solid var(--hair); }
-.ag-row-n { font: italic 400 clamp(2.6rem, 4vw, 3.6rem)/1 var(--serif); color: var(--gold); }
+.ag-row-n { font: 700 clamp(2.6rem, 4vw, 3.6rem)/1 var(--serif); color: var(--gold); }
 .ag-row h3 { margin: 0; font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.05; }
 .ag-row p { margin: 0; color: var(--soft); line-height: 1.7; max-width: 48ch; }
 .ag-rule { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, var(--gold), var(--gold-2) 40%, transparent); transform-origin: 0 50%; }
@@ -138,7 +138,7 @@ body:has(main.ag) { --bg: #050b16; }
 .ag-pin i { grid-row: 1 / span 2; position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 18px var(--gold); }
 .ag-pin i::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--gold); animation: agPing 2.4s ease-out infinite; }
 @keyframes agPing { from { scale: .4; opacity: 1; } to { scale: 2.6; opacity: 0; } }
-.ag-pin b { font: 400 1.25rem/1.2 var(--serif); }
+.ag-pin b { font: 700 1.25rem/1.2 var(--serif); }
 .ag-pin small { font-size: .72rem; letter-spacing: .16em; color: var(--faint); }
 
 /* ---------- Where we are: the globe, held on screen while the scroll turns it to Melbourne (lib/client/globe.js) ---------- */
@@ -152,7 +152,7 @@ body:has(main.ag) { --bg: #050b16; }
 .ag-gstep { grid-area: 1 / 1; max-width: 31rem; opacity: 0; translate: 0 34px; filter: blur(8px); pointer-events: none;
   transition: opacity .8s ease, translate 1s var(--ease), filter .8s ease; }
 .ag-gstep.on { opacity: 1; translate: none; filter: none; pointer-events: auto; transition-delay: .15s; }
-.ag-gh { margin: 0 0 1.4rem; font: 400 clamp(2.8rem, 6vw, 5.6rem)/.98 var(--serif); letter-spacing: -.015em; }
+.ag-gh { margin: 0 0 1.4rem; font: 700 clamp(2.8rem, 6vw, 5.6rem)/.98 var(--serif); letter-spacing: -.015em; }
 .ag-gstep > p:not(.ag-eyebrow) { margin: 0; color: var(--soft); font-size: 1.08rem; line-height: 1.7; }
 .ag-gstep a { color: #8fd3f4; text-decoration: none; } .ag-gstep a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ag-gstep .ag-pin { margin-bottom: 1.6rem; }
@@ -175,16 +175,16 @@ body:has(main.ag) { --bg: #050b16; }
 
 /* ---------- the values wheel, set in the page's tone ---------- */
 .ag-values { padding: clamp(5rem, 12vh, 8rem) 0; }
-.ag-values .bo-h { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 5vw, 4.4rem); letter-spacing: -.015em; }
-.ag-values .bo-h .grad { font-style: italic; background: linear-gradient(100deg, var(--gold), var(--gold-2) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.ag-values .vw-item h4 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.12; }
+.ag-values .bo-h { font-family: var(--serif); font-weight: 700; font-size: clamp(2.5rem, 5vw, 4.4rem); letter-spacing: -.015em; }
+.ag-values .bo-h .grad { font-style: normal; background: linear-gradient(100deg, var(--gold), var(--gold-2) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ag-values .vw-item h4 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.12; }
 
 /* ---------- what we do, drifting by ---------- */
 .ag-marquee { padding: clamp(3rem, 8vh, 5rem) 0; border-block: 1px solid var(--hair); overflow: hidden; }
 .ag-mq { display: flex; width: max-content; animation: agMarquee 46s linear infinite; }
 .ag-mq-run { display: flex; flex: none; }
 .ag-mq-run > span { display: inline-flex; align-items: center; gap: clamp(1.4rem, 3vw, 2.6rem); padding-right: clamp(1.4rem, 3vw, 2.6rem); white-space: nowrap;
-  font: italic 400 clamp(3rem, 8vw, 7.4rem)/1 var(--serif); color: var(--ivory); }
+  font: 700 clamp(3rem, 8vw, 7.4rem)/1 var(--serif); color: var(--ivory); }
 .ag-mq-run > span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--ivory) 55%, transparent); }
 .ag-mq-run i { font-style: normal; font-size: .32em; color: var(--gold); }
 .ag-marquee:hover .ag-mq { animation-play-state: paused; }

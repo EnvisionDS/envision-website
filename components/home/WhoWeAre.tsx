@@ -11,10 +11,14 @@ const STEPS: { c: string; t: string; grad?: boolean; d: string; p: string; icon:
     p: "We're a Melbourne team of strategists, designers, developers and marketers. One team from first call to launch, so nothing gets lost between agencies.",
     icon: (
       <>
-        <circle cx="9" cy="8" r="3" />
-        <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
-        <circle cx="17" cy="9" r="2.4" />
-        <path d="M15.5 14.2a4.5 4.5 0 0 1 5 4.8" />
+        {/* three people under one roof */}
+        <path d="M2 10 12 2.5 22 10" />
+        <circle cx="12" cy="12" r="2" />
+        <circle cx="5.6" cy="14.2" r="1.5" />
+        <circle cx="18.4" cy="14.2" r="1.5" />
+        <path d="M8.6 21a3.4 3.4 0 0 1 6.8 0" />
+        <path d="M2.6 21a3 3 0 0 1 5-2.2" />
+        <path d="M21.4 21a3 3 0 0 0-5-2.2" />
       </>
     ),
   },
@@ -25,9 +29,13 @@ const STEPS: { c: string; t: string; grad?: boolean; d: string; p: string; icon:
     p: "Your website, search, ads, social media and follow-up in one connected plan, built around your goals and budget so every channel pulls the same way.",
     icon: (
       <>
-        <circle cx="6" cy="18" r="2.2" />
-        <circle cx="18" cy="6" r="2.2" />
-        <path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" />
+        {/* a clipboard with a ticked checklist */}
+        <rect x="4.5" y="4" width="15" height="17.5" rx="2" />
+        <path d="M9 2.5h6v3H9z" />
+        <path d="m7.8 11 1.4 1.4 2.4-2.6" />
+        <path d="M14 11.2h2.6" />
+        <path d="m7.8 16.2 1.4 1.4 2.4-2.6" />
+        <path d="M14 16.4h2.6" />
       </>
     ),
   },
@@ -39,8 +47,12 @@ const STEPS: { c: string; t: string; grad?: boolean; d: string; p: string; icon:
     p: "Your growth is our measure: every call, form and booking tracked and reported in plain English.",
     icon: (
       <>
-        <path d="M3 17l6-6 4 4 8-8" />
-        <path d="M14 7h7v7" />
+        {/* an arrow in the centre of a target */}
+        <circle cx="11" cy="13" r="8" />
+        <circle cx="11" cy="13" r="4.2" />
+        <circle cx="11" cy="13" r=".6" />
+        <path d="M11 13 20 4" />
+        <path d="M17 3.5V7h3.5" />
       </>
     ),
   },

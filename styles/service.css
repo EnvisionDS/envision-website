@@ -1,11 +1,11 @@
 /* Envision service pages: shared styles. Same world as the home page: a dark room lit by the visitor's torch,
-   one colour per service (--c, set on <body>), Sora for display and IBM Plex Sans for reading.
+   one colour per service (--c, set on <body>), IBM Plex Sans throughout (bold for display; Sora only in the logo).
    Layout: a 1200px column; hero split copy / lens; bands separated by thin rules. */
 :root {
   --bg: #050b16; --surface: #0a1426; --line: #16202f; --rule: rgba(234, 243, 250,.26);
   --text: #eaf3fa; --muted: #b9c0c9; --faint: #7a8c9b; --blue: #1561ad; --coral: #5b9be6;
   --c: #5b9be6; --ink: var(--c);
-  --display: "Sora", "Segoe UI", system-ui, sans-serif; --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
@@ -17,7 +17,7 @@ body { --ink: var(--c); }
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.65 var(--body); overflow-x: hidden; }
-h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -.02em; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; line-height: 1.12; margin: 0; text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
@@ -31,7 +31,7 @@ a { color: inherit; }
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); padding-block: 12px; }
 .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); min-height: 50px;
        padding-left: 0; padding-right: 0; width: calc(100% - 2 * max(20px, env(safe-area-inset-left, 0px))); }
-.logo { font: 700 1.3rem/1 var(--display); letter-spacing: -.02em; text-decoration: none; color: var(--text); }
+.logo { font: 700 1.3rem/1 "Sora", sans-serif; letter-spacing: -.02em; text-decoration: none; color: var(--text); }
 .nav-links { display: flex; gap: 2rem; }
 .nav-links a { text-decoration: none; font-size: .95rem; font-weight: 500; opacity: .9; }
 .nav-links a:hover { color: var(--ink); opacity: 1; }

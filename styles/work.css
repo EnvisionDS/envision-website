@@ -71,7 +71,7 @@ html.cw-on, html.cw-on body { overflow: hidden; }
 .cs-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
 .cs-logo { display: inline-flex; align-items: center; height: 50px; padding: 0 1rem; border-radius: 12px; background: #fff; margin-bottom: 1.3rem; }
 .cs-ey { margin: 0 0 .8rem; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: #8fd3f4; }
-.cs h2 { margin: 0; font: 400 clamp(2rem, 3.6vw, 3.1rem)/1.06 "Sora", sans-serif; letter-spacing: -.035em; color: var(--ink); }
+.cs h2 { margin: 0; font: 700 clamp(2rem, 3.6vw, 3.1rem)/1.06 "IBM Plex Sans", sans-serif; letter-spacing: -.035em; color: var(--ink); }
 .cs-lede { margin: 1rem 0 0; font-size: 1.04rem; line-height: 1.6; color: var(--mute); max-width: 52ch; }
 .cs-ctas { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
 .cs-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.25rem; border-radius: 999px; background: #eaf3fa; color: #050b16; font-weight: 500; font-size: .94rem; text-decoration: none; transition: transform .25s var(--ease), background .2s; }
@@ -84,7 +84,7 @@ html.cw-on, html.cw-on body { overflow: hidden; }
 
 .cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; border-radius: 18px; overflow: hidden; background: var(--line); border: 1px solid var(--line); }
 .cs-stat { display: grid; align-content: start; gap: .5rem; padding: clamp(1.1rem, 2.4vw, 1.8rem); background: #0d131b; }
-.cs-stat b { font: 300 clamp(2.2rem, 4vw, 3.2rem)/1 "Sora", sans-serif; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.4px color-mix(in srgb, var(--c) 90%, #fff); paint-order: stroke fill; }
+.cs-stat b { font: 700 clamp(2.2rem, 4vw, 3.2rem)/1 "IBM Plex Sans", sans-serif; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.4px color-mix(in srgb, var(--c) 90%, #fff); paint-order: stroke fill; }
 .cs-stat span { font-size: .9rem; line-height: 1.45; color: var(--mute); }
 
 /* the story: four numbered chapters, each heading on the left and its content on the right; the results run full width */
@@ -92,8 +92,8 @@ html.cw-on, html.cw-on body { overflow: hidden; }
 .cs-ch-wide { grid-template-columns: minmax(0, 1fr); }
 .cs-ch-h { display: grid; align-content: start; gap: .5rem; }
 .cs-ch-wide .cs-ch-h { grid-auto-flow: column; justify-content: start; align-items: end; gap: 1rem; }
-.cs-n { font: 300 clamp(2.4rem, 4.6vw, 3.6rem)/.9 "Sora", sans-serif; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px color-mix(in srgb, var(--c) 80%, #fff); }
-.cs-ch-h h3 { margin: 0; font: 400 clamp(1.3rem, 2.2vw, 1.7rem)/1.15 "Sora", sans-serif; letter-spacing: -.02em; color: var(--ink); }
+.cs-n { font: 700 clamp(2.4rem, 4.6vw, 3.6rem)/.9 "IBM Plex Sans", sans-serif; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px color-mix(in srgb, var(--c) 80%, #fff); }
+.cs-ch-h h3 { margin: 0; font: 700 clamp(1.3rem, 2.2vw, 1.7rem)/1.15 "IBM Plex Sans", sans-serif; letter-spacing: -.02em; color: var(--ink); }
 .cs-say { margin: 0; max-width: 62ch; font-size: clamp(1.04rem, 1.5vw, 1.2rem); line-height: 1.65; color: var(--ink); }
 .cs-ch .cs-built { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* 03, how we approached it: a checklist that plays like a video as you scroll. When it fits the window it holds still
@@ -165,7 +165,7 @@ html.cw-on, html.cw-on body { overflow: hidden; }
 .cs-tl-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255,.22); background: #0a1017; transition: background .35s, border-color .35s, box-shadow .35s, transform .45s var(--ease); }
 .cs-tl li.on .cs-tl-dot { border-color: var(--c); background: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 18%, transparent), 0 0 16px var(--c); }
 .cs-tl li.cur .cs-tl-dot { transform: scale(1.25); }
-.cs-tl b { margin-top: .35rem; font: 500 .95rem/1.2 "Sora", sans-serif; color: rgba(242, 246, 250,.5); transition: color .35s; }
+.cs-tl b { margin-top: .35rem; font: 600 .95rem/1.2 "IBM Plex Sans", sans-serif; color: rgba(242, 246, 250,.5); transition: color .35s; }
 .cs-tl li.on b { color: var(--ink); }
 .cs-tl em { font-style: normal; font-size: .74rem; letter-spacing: .06em; color: var(--mute); }
 .cs-prog .cs-v { font-variant-numeric: tabular-nums; }
@@ -183,7 +183,7 @@ html.cw-on, html.cw-on body { overflow: hidden; }
 
 
 .cs-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: clamp(1.5rem, 3vw, 2.4rem); border-top: 1px solid var(--line); }
-.cs-next p { margin: 0; font: 400 1.15rem/1.3 "Sora", sans-serif; color: var(--ink); }
+.cs-next p { margin: 0; font: 600 1.15rem/1.3 "IBM Plex Sans", sans-serif; color: var(--ink); }
 
 @media (max-width: 900px) {
   .cs-hero, .cs-ch { grid-template-columns: minmax(0, 1fr); }

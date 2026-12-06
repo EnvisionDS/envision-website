@@ -14,7 +14,7 @@
 .mg-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 2rem; }
 .mg-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; }   /* so the headings, their lines and the Explore links line up across the columns */
 .mg-h { display: flex; align-items: center; gap: .75rem; margin: 0 0 .7rem; padding-bottom: .95rem; border-bottom: 1px solid var(--rule);
-        font: 500 1.1rem/1.2 "Sora", sans-serif; letter-spacing: -.01em; color: var(--text); }
+        font: 500 1.1rem/1.2 "IBM Plex Sans", sans-serif; letter-spacing: -.01em; color: var(--text); }
 .mg-col svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .mg-h svg { width: 26px; height: 26px; color: var(--c); }
 .mg-col ul { list-style: none; margin: 0; padding: 0; }
@@ -52,13 +52,13 @@ html[data-theme="light"] .mg-foot a:hover { color: #1561ad; }
 @media (max-width: 1080px) {
   .mobile-menu { max-height: calc(100svh - 90px); overflow-y: auto; overscroll-behavior: contain; }
   .mobile-menu .mm-svc { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: .8rem 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255,.12);
-    background: none; color: var(--text); font: 400 1.2rem "Sora", sans-serif; text-align: left; cursor: pointer; }
+    background: none; color: var(--text); font: 400 1.2rem "IBM Plex Sans", sans-serif; text-align: left; cursor: pointer; }
   .mobile-menu .mm-svc::after, .mm-groups summary::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
     transform: rotate(45deg) translate(-2px, -2px); transition: transform .25s; }
   .mobile-menu .mm-svc[aria-expanded="true"]::after, .mm-groups details[open] summary::after { transform: rotate(225deg); }
   .mm-groups { padding: .3rem 0 .5rem; border-bottom: 1px solid rgba(255, 255, 255,.12); }
   .mm-groups[hidden] { display: none; }
-  .mm-groups summary { display: flex; align-items: center; gap: .7rem; padding: .7rem 0; list-style: none; cursor: pointer; font: 500 1rem "Sora", sans-serif; color: var(--text); }
+  .mm-groups summary { display: flex; align-items: center; gap: .7rem; padding: .7rem 0; list-style: none; cursor: pointer; font: 500 1rem "IBM Plex Sans", sans-serif; color: var(--text); }
   .mm-groups summary::-webkit-details-marker { display: none; }
   .mm-groups summary::after { margin-left: auto; }
   .mm-groups svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }

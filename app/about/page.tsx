@@ -7,8 +7,6 @@ import "@/lib/fonts/site";
 import "@/styles/service.css";
 import "@/styles/mega.css";
 import "@/styles/about.css";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
 import "@/styles/about-grand.css";
 import "@/lib/fonts/grand";
 import "@/styles/grand-site.css";

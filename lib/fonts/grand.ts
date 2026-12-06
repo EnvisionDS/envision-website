@@ -1,4 +1,4 @@
-// The serif the whole site's big words are set in (Instrument Serif, regular and italic), stored with the site through
-// Fontsource like the others. styles/grand-site.css names it.
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
+// The bold face the whole site's headings are set in: IBM Plex Sans, the same family as the body text and the small
+// section labels, so every page reads as one typeface. Stored with the site through Fontsource like the others.
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";

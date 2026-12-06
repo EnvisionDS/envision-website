@@ -4,7 +4,7 @@
   border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 70%, transparent); transition: border-color .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
 .hb-card:hover, .hb-card:focus-visible { border-color: color-mix(in srgb, var(--brand, #1561ad) 75%, transparent); transform: translateY(-4px); }
 .hb-topic { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--brand-ink, #5b9be6); }
-:root .hb-card h3 { font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.14; }
+:root .hb-card h3 { font-family: var(--serif, "IBM Plex Sans", system-ui, sans-serif); font-weight: 700; font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.14; }
 .hb-card p { color: var(--muted); font-size: .96rem; line-height: 1.6; }
 .hb-meta { font-size: .82rem; color: color-mix(in srgb, var(--text) 45%, transparent); }
 .hb-go { font-size: .76rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--brand-ink, #5b9be6); }
