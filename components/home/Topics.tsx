@@ -83,7 +83,6 @@ export default function Topics() {
             <ul>
               <li>An honest read every week, including what is not working</li>
               <li>A change of plan when the numbers say so</li>
-              <li>No lock-in contract after the first 90 days</li>
               <li>The free location snapshot is yours to keep either way</li>
             </ul>{" "}
             <a className="bq-ask" href="/contact">
