@@ -2085,43 +2085,6 @@ export const SERVICES: Service[] = [
               </ul>
             </div>
           </div>
-          <div className="snap beam rv">
-            <div>
-              <p className="label">Free offer · No cost, no obligation</p>
-              <h3>Get a free Location Strategy snapshot for your area.</h3>
-              <p>
-                Book a strategy call and we will put together a focused snapshot of your local market: where the
-                opportunity is, who your competitors are, and which areas are worth targeting first. You keep it whether
-                you proceed with us or not.
-              </p>
-            </div>
-            <ul className="incl tight">
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Suburb and area opportunity summary</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Nearby competitor overview</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Local demand and search behaviour</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Recommended target areas</span>
-              </li>
-            </ul>
-          </div>
         </div>
       </section>
     ),

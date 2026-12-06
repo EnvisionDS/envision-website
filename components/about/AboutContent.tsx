@@ -117,8 +117,8 @@ export default function AboutContent() {
             </p>
             <div className="ag-two">
               <p className="wr">
-                Envision combines digital marketing with location insight, so every dollar you spend is aimed at a real
-                customer in a real place, and you can see what it brought back.
+                Envision builds the website, the marketing and the systems behind them as one plan, so every dollar you
+                spend is aimed at a real customer, and you can see what it brought back.
               </p>
               <p className="wr">
                 Whether you&apos;re starting from scratch, rebuilding something that isn&apos;t working, or expanding into
@@ -243,8 +243,8 @@ export default function AboutContent() {
                   Based in <em>Melbourne.</em>
                 </h2>
                 <p>
-                  Location insight sits at the heart of how we plan: who your customers are, where they are, and what will
-                  reach them there, before any budget moves.
+                  We plan around who your customers are, where they are, and what will reach them there, before any budget
+                  moves.
                 </p>
               </div>
               <div className="ag-gstep">

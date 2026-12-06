@@ -353,10 +353,6 @@ export const CONSULT: Record<string, ServiceMore> = {
             a: "We recommend the areas with the strongest opportunity and explain why. Choosing a specific property and agreeing the lease is still your call, ideally with your property and legal advisers.",
           },
           {
-            q: "How is the free snapshot different from the full strategy?",
-            a: "The snapshot is a focused look at your local market and where to start. The full strategy goes further, comparing suburbs or areas side by side and building marketing recommendations around the findings.",
-          },
-          {
             q: "Do we need to use you for the marketing afterwards?",
             a: "No. The findings are yours to use however you like. If you'd like help, we can build the local SEO, suburb pages and ads around them.",
           },
