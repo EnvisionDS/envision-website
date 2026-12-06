@@ -753,7 +753,7 @@ export const SERVICES: Service[] = [
       "Plain-English reporting",
     ],
     bestFor:
-      "Businesses that need enquiries now, are testing a new area or offer, or want a predictable lead channel alongside SEO. Not sure? See the 90-day trial on the home page.",
+      "Businesses that need enquiries now, are testing a new area or offer, or want a predictable lead channel alongside SEO.",
     stepsHeading: "How we run your ads",
     steps: [
       {
