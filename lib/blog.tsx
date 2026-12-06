@@ -141,7 +141,7 @@ export const POSTS: Post[] = [
         <h2>Ask for it in plain English</h2>
         <p>
           A good update tells you what happened, what it means and what changes next, in words you&apos;d use yourself. That&apos;s how
-          we report, every week.
+          we report.
         </p>
       </>
     ),

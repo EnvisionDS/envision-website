@@ -749,8 +749,8 @@ export const SERVICES: Service[] = [
       "Ad copy and creative direction",
       "Google Ads and Meta Ads setup, including conversion tracking",
       "Landing page alignment",
-      "Weekly optimisation and bid management",
-      "Plain-English reporting every week",
+      "Ongoing optimisation and bid management",
+      "Plain-English reporting",
     ],
     bestFor:
       "Businesses that need enquiries now, are testing a new area or offer, or want a predictable lead channel alongside SEO. Not sure? See the 90-day trial on the home page.",
@@ -773,8 +773,8 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Optimise",
-        text: "Each week we cut what isn't working and move budget towards what brings in enquiries.",
-        get: "a weekly report and next actions",
+        text: "We cut what isn't working and move budget towards what brings in enquiries.",
+        get: "a plain-English report and next actions",
       },
     ],
     pairs: [

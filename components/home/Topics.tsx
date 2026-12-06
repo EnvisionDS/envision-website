@@ -27,7 +27,7 @@ export default function Topics() {
               <li>You want more enquiries and bookings, not just more likes</li>
               <li>You can take on more work when it comes in</li>
               <li>You are starting out, rebuilding, or expanding into a new area</li>
-              <li>You want a plain-English update every week</li>
+              <li>You want updates in plain English</li>
             </ul>
             <h4>Probably not yet if</h4>
             <ul>
@@ -48,7 +48,7 @@ export default function Topics() {
           <h3>How will I know it is working?</h3>
           <div className="bq-body">
             <p className="bq-lead">
-              You will not need to read a dashboard to understand it. Each week we tell you, in plain English, what came
+              You will not need to read a dashboard to understand it. We tell you, in plain English, what came
               in and what we are changing.
             </p>
             <h4>What we report on</h4>
@@ -76,12 +76,12 @@ export default function Topics() {
           <h3>What if it does not work?</h3>
           <div className="bq-body">
             <p className="bq-lead">
-              Because we check results every week, problems show up early and we change course, rather than finding out
+              Because we check results as we go, problems show up early and we change course, rather than finding out
               months later.
             </p>
             <h4>What you can count on</h4>
             <ul>
-              <li>An honest read every week, including what is not working</li>
+              <li>An honest read, including what is not working</li>
               <li>A change of plan when the numbers say so</li>
               <li>The free location snapshot is yours to keep either way</li>
             </ul>{" "}

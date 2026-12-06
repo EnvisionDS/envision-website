@@ -9,7 +9,7 @@ export default function Faq() {
         <details className="reveal">
           <summary>What if I have tried agencies before and been disappointed?</summary>
           <p>
-            That is common. Our approach is intentionally transparent, strategy-led, and grounded in practical weekly
+            That is common. Our approach is intentionally transparent, strategy-led, and grounded in practical
             actions tied to real outcomes.
           </p>
         </details>

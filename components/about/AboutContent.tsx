@@ -47,7 +47,7 @@ const PRINCIPLES = [
     text: "SEO, paid ads, website, social and location strategy are planned as one connected system. Every channel reinforces the same message instead of competing for attention.",
   },
   {
-    title: "Plain English, every week",
+    title: "Plain English, always",
     text: "Clear, honest updates on what's working, what's not, and what's changing. No jargon, no vanity metrics, just a straight read on where things stand and what happens next.",
   },
 ];
@@ -57,7 +57,7 @@ const CHAPTERS = [
   { t: "Listen", d: "A conversation about your business, your customers and your goals." },
   { t: "Plan", d: "Your audience, locations and channels, mapped into one plan." },
   { t: "Build", d: "Website, search, ads and follow-up, built to work together." },
-  { t: "Improve", d: "Weekly check-ins on what's working, and what changes next." },
+  { t: "Improve", d: "Regular check-ins on what's working, and what changes next." },
 ];
 
 const MARQUEE = ["Strategy", "Websites", "Search", "Paid Ads", "Automation", "Location Insight", "Content", "Social Media"];

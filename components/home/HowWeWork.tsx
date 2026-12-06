@@ -30,7 +30,7 @@ export default function HowWeWork() {
               </svg>
             </i>
             <span>
-              <b>90-day plan</b>Weekly milestones, in plain English
+              <b>90-day plan</b>Clear milestones, in plain English
             </span>
           </span>{" "}
         </div>
@@ -310,7 +310,7 @@ export default function HowWeWork() {
           <b className="n">02</b>
           <h3>Plan</h3>
           <p>We map your audience, locations and channels into one connected 90-day plan, in plain English.</p>{" "}
-          <span className="get">You get: a 90-day plan with weekly milestones</span>{" "}
+          <span className="get">You get: a 90-day plan with clear milestones</span>{" "}
         </li>
         <li className="reveal" style={{ "--c": "#8fd3f4" }}>
           {" "}
@@ -336,8 +336,8 @@ export default function HowWeWork() {
           </span>{" "}
           <b className="n">04</b>
           <h3>Improve</h3>
-          <p>Weekly check-ins on what is bringing in enquiries, and we move budget and effort towards it.</p>{" "}
-          <span className="get">You get: a weekly report and next actions</span>{" "}
+          <p>Regular check-ins on what is bringing in enquiries, and we move budget and effort towards it.</p>{" "}
+          <span className="get">You get: a plain-English report and next actions</span>{" "}
         </li>
       </ol>
     </section>

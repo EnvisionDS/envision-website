@@ -55,14 +55,14 @@ export const MKT: Record<string, ServiceMore> = {
 
   "paid-ads": {
     stairsHeading: "How we run your Google Ads and Meta Ads",
-    stairsIntro: "Ads, tracking and landing pages are planned together, then improved week by week.",
+    stairsIntro: "Ads, tracking and landing pages are planned together, then improved as results come in.",
     stairs: [
       { title: "Agree the goal", text: "We set the enquiries you want, the areas you serve and the budget to work with.", icon: "target" },
       { title: "Set up tracking", text: "We make sure every call and form from your ads is recorded before we spend a cent.", icon: "check" },
       { title: "Shape the audience", text: "We choose the searches, interests and locations most likely to become customers.", icon: "users" },
       { title: "Write and build", text: "We write the ads, build the campaigns and match each one to the right landing page.", icon: "pen" },
       { title: "Launch and watch", text: "We go live and watch the early results closely, adjusting bids and targeting.", icon: "rocket" },
-      { title: "Optimise weekly", text: "Each week we cut what isn't working and move budget to what brings enquiries.", icon: "refresh" },
+      { title: "Keep optimising", text: "We cut what isn't working and move budget to what brings enquiries.", icon: "refresh" },
     ],
     sections: [
       {
@@ -97,7 +97,7 @@ export const MKT: Record<string, ServiceMore> = {
           { q: "How much should I spend on ads?", a: "It depends on how competitive your industry is, the areas you want to reach and how many enquiries you're after. We talk it through on a discovery call and recommend a starting point that suits your goals." },
           { q: "Is a bigger budget always better?", a: "No. A bigger budget on poorly targeted campaigns just buys more of the wrong clicks. We focus on getting the targeting and landing pages right first, then grow spend where it's bringing in enquiries." },
           { q: "Can I change my budget later?", a: "Yes. Budgets can be adjusted up or down, and we'll explain what we expect the change to do before we make it." },
-          { q: "How do I know where my money went?", a: "Our weekly report shows what was spent, where, and which campaigns brought in calls and enquiries, all in plain English." },
+          { q: "How do I know where my money went?", a: "Our report shows what was spent, where, and which campaigns brought in calls and enquiries, all in plain English." },
           { q: "What does your management cost?", a: "It depends on the number of platforms, campaigns and areas involved. We quote after a discovery call, so you know exactly what's included before you start." },
         ],
       },
