@@ -496,7 +496,7 @@ export const SERVICES: Service[] = [
       "Fixes when something isn't working",
       "Help with small content changes, like text and images",
       "Speed and performance checks",
-      "A simple monthly summary of what we've done",
+      "A simple summary of what we've done",
     ],
     bestFor: "Businesses that want their website looked after properly, without having to manage it themselves.",
     stepsHeading: "How we look after your website",
@@ -518,8 +518,8 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Report",
-        text: "Each month we let you know what we've updated, fixed and changed.",
-        get: "a monthly summary",
+        text: "We let you know what we've updated, fixed and changed.",
+        get: "a summary of the work done",
       },
     ],
     pairs: [
@@ -580,7 +580,7 @@ export const SERVICES: Service[] = [
       "Site structure, speed and technical fixes",
       "A content plan you can keep up with",
       "Google Business Profile and local signals",
-      "Monthly reporting on rankings, traffic and enquiries",
+      "Reporting on rankings, traffic and enquiries",
     ],
     bestFor:
       "Businesses whose customers search before they buy, and who want a channel that compounds rather than one that stops when the spend stops.",
@@ -603,8 +603,8 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Grow and report",
-        text: "We track rankings, traffic and enquiries each month, and adjust the plan.",
-        get: "a monthly report and next steps",
+        text: "We track rankings, traffic and enquiries, and adjust the plan.",
+        get: "a plain-English report and next steps",
       },
     ],
     pairs: [
@@ -942,7 +942,7 @@ export const SERVICES: Service[] = [
       {
         title: "Review",
         text: "We look at what's getting engagement and enquiries, and refine the plan.",
-        get: "a monthly report and updates",
+        get: "a plain-English report and updates",
       },
     ],
     pairs: [
