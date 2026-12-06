@@ -6,6 +6,11 @@ import "@/styles/our-work.css";
 
 // OUR WORK: a card for each project (the whole card opens its case study in the window, components/home/CaseWindow.tsx,
 // run by lib/client/work.js), then the reviews. Look in styles/our-work.css.
+
+// The reviews strip stays off the page until there are real reviews to show. Fill in the cards below with a client's
+// own words (see the note above them), then set this to true.
+const SHOW_REVIEWS = false;
+
 export default function OurWork() {
   return (
     <section className="block section" id="work">
@@ -29,6 +34,8 @@ export default function OurWork() {
           </article>
         ))}
       </div>
+      {SHOW_REVIEWS ? (
+        <>
       <div className="proof-sub reveal" id="reviews">
         <h3>What our clients say about us</h3>
       </div>{" "}
@@ -75,6 +82,8 @@ export default function OurWork() {
           </figcaption>
         </figure>
       </div>
+        </>
+      ) : null}
     </section>
   );
 }
