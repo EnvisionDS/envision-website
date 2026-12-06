@@ -46,9 +46,6 @@ export default function Footer({ onHome = false }: { onHome?: boolean }) {
               <li>
                 <a href="mailto:hello@envisionds.com.au">hello@envisionds.com.au</a>
               </li>
-              <li>
-                <a href="tel:+61399693883">03 9969 3883</a>
-              </li>
             </ul>
           </div>
           <div>

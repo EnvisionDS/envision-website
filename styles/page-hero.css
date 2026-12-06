@@ -11,7 +11,7 @@
            <p class="viewfinder">…</p>                                 the label (styles/ui.css)
            <h1 class="page-hero__title [page-hero__title--long]">…</h1>
            <p class="lede page-hero__lead">…</p>
-           <div class="page-hero__actions"> .button, .button--ghost </div>     and / or  <p class="page-hero__meta">…</p>
+           <div class="page-hero__actions"> .button [, .button--ghost] </div>     and / or  <p class="page-hero__meta">…</p>
          </div>
          <div>the page's own picture: a service's icon in 3D (styles/icon-frame.css), the four service areas, the topics</div>
        </div>

@@ -405,8 +405,7 @@ export default function AboutContent() {
                   Local, and <em className="grad">easy to reach.</em>
                 </h3>
                 <p className="globe__text">
-                  Email <a href="mailto:hello@envisionds.com.au">hello@envisionds.com.au</a> or call{" "}
-                  <a href="tel:+61399693883">03 9969 3883</a>.
+                  Email <a href="mailto:hello@envisionds.com.au">hello@envisionds.com.au</a>.
                 </p>
               </div>
             </div>
@@ -513,9 +512,6 @@ export default function AboutContent() {
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   {LIGHT}
                 </svg>
-              </a>
-              <a className="button button--ghost button--large" href="tel:+61399693883">
-                Call 03 9969 3883
               </a>
             </div>
           </div>

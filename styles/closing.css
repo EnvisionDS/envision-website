@@ -9,8 +9,8 @@
          <p class="label section__label">Next step</p>
          <h2 class="section__title" id="cta-h">Book a discovery call</h2>
          <p class="section__lead">…</p>
-         <div class="closing__actions"> two .button--large </div>
-         <p class="contact-line closing__contact">Email <span class="sel">…</span> · Phone <span class="sel">…</span></p>
+         <div class="closing__actions"> .button--large </div>
+         <p class="contact-line closing__contact">Email <span class="sel">…</span></p>
        </div>
      </section>
 
@@ -19,7 +19,7 @@
 
 .closing__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
 
-/* the address and the number, as text that selects whole with one tap */
+/* the address, as text that selects whole with one tap */
 .closing__contact {
   max-width: none;
   margin: 1.25rem 0 0;
@@ -28,7 +28,7 @@
 }
 .closing__contact .sel { color: var(--color-ink-soft); -webkit-user-select: all; user-select: all; }
 
-/* on a phone the calls stack, the same width */
+/* on a phone the call is the width of the column */
 @media (max-width: 479.98px) {
   .closing__actions { flex-direction: column; align-items: stretch; max-width: 20rem; margin-inline: auto; }
 }

@@ -24,14 +24,9 @@ export default function ContactSection() {
             <path d="M6.6 2.8c.5-.5 1.3-.5 1.8 0l2.4 2.4c.5.5.5 1.3 0 1.8L9.6 8.2c-.3.3-.3.8-.1 1.1 1.2 2.1 3 3.9 5.1 5.1.4.2.8.2 1.1-.1l1.2-1.2c.5-.5 1.3-.5 1.8 0l2.4 2.4c.5.5.5 1.3 0 1.8l-1.5 1.5c-1 1-2.6 1.4-4 .9C10.4 17.9 6.1 13.6 4.3 8.4c-.5-1.4-.1-3 .9-4z" />
           </svg>
         </a>
-        <a className="button button--ghost button--large" href="tel:+61399693883">
-          Call 03 9969 3883
-        </a>
       </div>
       <p className="email reveal">
         <a href="mailto:hello@envisionds.com.au">hello@envisionds.com.au</a>
-        <span className="email__dot" aria-hidden="true">{" \u00a0·\u00a0 "}</span>
-        <a href="tel:+61399693883">03 9969 3883</a>
       </p>
       <div className="facts">
         <div className="fact card reveal">

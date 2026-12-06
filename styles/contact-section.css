@@ -6,9 +6,8 @@
        <div class="g-stage" data-scene="mark" …></div>       the Envision mark assembling out of light (grand-scenes.js)
        <div class="g-veil centre" …></div>                    a soft shade behind the words, so they read over the light
        … label, heading, lead …
-       <div class="cta-row reveal"> two .button--large </div>  the two calls, side by side; stacked on a phone
-       <p class="email reveal"> <a>email</a> <span class="email__dot">·</span> <a>phone</a> </p>   the address and the
-                                                              number, as plain links; one under the other on a phone
+       <div class="cta-row reveal"> .button--large </div>     the call
+       <p class="email reveal"> <a>email</a> </p>             the address, as a plain link
        <div class="facts"> <div class="fact card reveal"> <b>…</b> <span>…</span> </div> ×3 </div>
      </section>
 
@@ -21,7 +20,7 @@
   background: radial-gradient(60% 55% at 50% 50%, color-mix(in srgb, var(--color-ground) 70%, transparent), transparent 75%);
 }
 
-/* ---- the two calls ---- */
+/* ---- the call ---- */
 #contact .cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -73,11 +72,10 @@
   #contact .facts { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* on a phone the calls stack, the same width, and the facts sit closer */
+/* on a phone the call is the width of the column, and the facts sit closer */
 @media (max-width: 479.98px) {
   #contact .cta-row { flex-direction: column; align-items: stretch; max-width: 20rem; margin-inline: auto; }
   #contact .email { flex-direction: column; }
-  #contact .email__dot { display: none; }
   #contact .facts { margin-top: 3rem; }
   #contact .fact { padding: 1.25rem; }
 }

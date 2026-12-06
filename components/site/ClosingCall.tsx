@@ -5,7 +5,7 @@ import "@/styles/motion.css";
 import "@/styles/closing.css";
 
 // The closing call at the foot of a page: "Book a discovery call" over drifting dust (lib/client/grand-scenes.js), with
-// the two calls and, where wanted, the email address and phone number as text. The frame is .section--finale
+// the call and, where wanted, the email address as text. The frame is .section--finale
 // (styles/section.css); what sits under the heading is styles/closing.css. lib/client/service.js brings it in piece by
 // piece, finding the box by "cta", the label by "label" and the last line by "contact-line".
 // numbered: whether its label carries the page's next section number (not on a page with only one or two sections).
@@ -22,7 +22,7 @@ export default function ClosingCall({ text, href = "/contact", contact = false, 
         <Calls href={href} className="closing__actions" />
         {contact ? (
           <p className="contact-line closing__contact">
-            Email <span className="sel">hello@envisionds.com.au</span> · Phone <span className="sel">03 9969 3883</span>
+            Email <span className="sel">hello@envisionds.com.au</span>
           </p>
         ) : null}
       </div>

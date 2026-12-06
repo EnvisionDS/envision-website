@@ -77,7 +77,7 @@ const ok = (c, msg, extra) => { if (c) { pass++; console.log('PASS  ' + msg); } 
       return { hidden, c, overflow: document.documentElement.scrollWidth > innerWidth };
     });
     ok(after.hidden === 0, `${pg.name}: after scrolling to the foot, nothing is left waiting to appear`, after.hidden);
-    if (pg.closing) ok(after.c && after.c.label && after.c.title && after.c.lead && after.c.actions && after.c.buttons === 2 && after.c.centred, `${pg.name}: the closing call is shown, centred, with its two buttons`, after.c);
+    if (pg.closing) ok(after.c && after.c.label && after.c.title && after.c.lead && after.c.actions && after.c.buttons === 1 && after.c.centred, `${pg.name}: the closing call is shown, centred, with its button`, after.c);
     ok(errors.length === 0, `${pg.name}: no script errors`, errors);
     await ctx.close();
 
