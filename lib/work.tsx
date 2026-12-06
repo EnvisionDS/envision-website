@@ -1,7 +1,6 @@
 // Our work: the projects shown on the homepage, and the case study each one opens in its pop-up window.
 // Every fact and number here comes from the project itself (its code and documents) or from the live site. Measured
-// results (enquiries, traffic) go in `results`, and only once the client has shared them (EdenCare's are from their
-// monthly report).
+// results (enquiries, traffic) go in `results`, and only once the client has agreed in writing to them being published.
 // the animated icon beside a figure (components/home/CaseWindow.tsx draws them)
 export type StatIcon = "pages" | "paths" | "forms" | "clock" | "pin" | "home" | "check" | "map" | "folder" | "grid" | "building" | "inbox" | "phone" | "eye" | "cursor";
 // measured results the client has shared (from their monthly reports): how each figure moved month by month, from
@@ -59,13 +58,13 @@ export const CASES: Case[] = [
       "A Melbourne provider of NDIS disability support, in-home aged care and allied health. The site sets out their services, from daily living support and dementia care to nursing and 24/7 support, and introduces their team.",
     tags: ["NDIS", "Aged care", "Allied health"],
     lede:
-      "A warmer, clearer website for a Melbourne care provider, then the ads and monthly reporting to bring people to it.",
+      "A warmer, clearer website for a Melbourne care provider, then the ads and reporting to bring people to it.",
     about:
       "EdenCare Support Services is a Melbourne provider of NDIS disability support, in-home aged care and allied health. Their 12 services run from daily living support and dementia care to nursing and 24/7 support, 7 days a week, and they work alongside each person and their family to build a care plan around them.",
     challenge:
       "Their previous website was hard to find your way around: several services had no description, and there was no clear path for the people looking for support or for the professionals referring them. It needed to feel warm and trustworthy, not clinical, and make the next step obvious. Once it was live, it also needed the right people to find it.",
     approach:
-      "We started with the two groups who come to the site, people looking for support and the professionals who refer them, and gave each a clear path from the first screen. Then we rebuilt every page in a warm, plain-English voice, gave each service its own page, and put the team in charge of their own content. Once the site was live, we sent Google Ads to it and report on what they bring in every month.",
+      "We started with the two groups who come to the site, people looking for support and the professionals who refer them, and gave each a clear path from the first screen. Then we rebuilt every page in a warm, plain-English voice, gave each service its own page, and put the team in charge of their own content. Once the site was live, we ran Google Ads to it and reported on what they brought in.",
     built: [
       "A full rebuild in a warm, plain-English voice",
       "Two clear paths from the first screen: “I'm looking for support” and “I'm a referral partner”",
@@ -74,22 +73,6 @@ export const CASES: Case[] = [
       "A dashboard where the team edits services, FAQs, testimonials and blog posts, and manages job applications",
       "Google Ads landing pages with conversion tracking",
     ],
-    // EdenCare's monthly marketing report for October 2026 (the second full month of Google Ads), compared with
-    // September. Left out on purpose: the ads' cost per enquiry, which the report itself says looks better than it is
-    // (most of those enquiries followed searches for other providers).
-    results: {
-      period: "August to October 2026",
-      months: ["August", "September", "October"],
-      source:
-        "From EdenCare's monthly reports: Google Analytics, Google Ads and Google Business Profile. August, the month before their first full month of ads, is where we started.",
-      items: [
-        { short: "Enquiries", label: "enquiries a month through the website: phone taps, contact forms and email clicks", series: [7, 11, 16], change: "More than doubled since August", icon: "inbox" },
-        { short: "Phone taps", label: "taps a month on the phone number on the website", series: [6, 9, 13], change: "More than doubled since August", icon: "phone" },
-        { short: "Profile views", label: "views a month of their Google Business Profile on Search and Maps", series: [146, 158, 183], change: "Up 25% since August", icon: "eye" },
-        { short: "Ad click rate", label: "of people who saw the Google ads clicked through to the site", series: [5.1, 7.2, 7.5], change: "Up from 5.1% in August", icon: "cursor", unit: "%" },
-      ],
-    },
-
   },
   {
     id: "greater-health",
