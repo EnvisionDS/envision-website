@@ -1,4 +1,4 @@
-/* The About page in a grander key (components/about/AboutContent.tsx, lib/client/about-grand.js). IBM Plex Sans in bold for the big
+/* The About page in a grander key (components/about/AboutContent.tsx, lib/client/about-grand.js). Sora in bold for the big
    words (--serif keeps its old name), ivory on a deep navy made from the logo's blue (#1561AD), the logo blue for the
    buttons, a thread of gold; on the light theme, navy ink on warm paper.
    Three three.js scenes sit behind the opening, inside the film and behind Melbourne. Things below the first screen
@@ -7,7 +7,7 @@
 .ag {
   --void: #050b16; --ivory: #eaf3fa; --soft: rgba(234, 243, 250, .64); --faint: rgba(234, 243, 250, .38);
   --gold: #5b9be6; --gold-2: #8fd3f4; --hair: rgba(234, 243, 250, .12); --panel: rgba(255, 255, 255, .025);
-  --serif: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --serif: "Sora", "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
   background: var(--void); color: var(--ivory); overflow: clip;
 }

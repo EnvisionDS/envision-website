@@ -1,14 +1,14 @@
 /* The whole site in the About page's key (styles/about-grand.css), in the logo's own colours (public/favicon.svg and the
    brand logo): the logo blue #1561AD for the buttons and the brand; its lighter blue #5B9BE6 and ice blue #8FD3F4 for
    highlights, emphasis and the 3D scenes; cool white on a deep navy made from the logo's blue. (The --gold / --gold-2
-   variables keep their old names but now hold the logo's lighter blue and ice blue.) One typeface, IBM Plex Sans, for
+   variables keep their old names but now hold the logo's lighter blue and ice blue.) One typeface, Sora, for
    everything (bold for the headings and big numbers; --serif keeps its old name but now holds it), square buttons in small spaced capitals, hairline rules, a fine film grain over everything,
    and three.js scenes behind the openings (lib/client/grand-scenes.js). On the light theme: navy ink on cool white.
    Imported last on every page, so it re-keys the homepage's stylesheets (home.css, home-light.css) and the inner pages'
    (service.css and friends) without rewriting them. The colours themselves were moved onto this palette in place. */
 
 :root {
-  --serif: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --serif: "Sora", "Segoe UI", system-ui, sans-serif;
   --brand: #1561ad; --brand-2: #2275cc; --brand-ink: #5b9be6;   /* the logo's blue; a lift of it for hover; a lighter tint for text on navy */
   --void: #050b16; --ivory: #eaf3fa; --gold: #5b9be6; --gold-2: #8fd3f4; --hair: rgba(234, 243, 250, .12);
   --gold-grad: linear-gradient(100deg, var(--gold), var(--gold-2) 55%, var(--gold));
@@ -36,9 +36,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 :root[data-theme="light"] body::after { opacity: .08; mix-blend-mode: multiply; }
 
-/* ---------------------------------------------------------------- type: the serif for the big words */
+/* ---------------------------------------------------------------- type: Sora, bold for the big words */
+/* buttons and form fields default to the system font in browsers; keep them in Sora too */
+:root button, :root input, :root select, :root textarea { font-family: var(--serif); }
 :root h1, :root h2, :root h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -.012em; }
-/* emphasis in a heading: italic, in gold (the homepage's gradient words, and <em> anywhere in a heading) */
+/* emphasis in a heading: in gold (the homepage's gradient words, and <em> anywhere in a heading) */
 :root .grad, :root h1 em, :root h2 em, :root h3 em { font-family: var(--serif); font-style: normal; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 :root[data-theme="light"] .grad { background: linear-gradient(100deg, #1561ad, #2275cc 55%, #1561ad); -webkit-background-clip: text; background-clip: text; }
 :root h1 .grad, :root h2 .grad { font-weight: 700; }
@@ -150,7 +152,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root[data-theme="light"] .frame { background: color-mix(in srgb, #fbf8f2 92%, transparent); }
 :root .frame h2, :root.cx .frame h2 { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.02; font-weight: 700; letter-spacing: -.012em; }
 :root.cx h3, :root .frame h3 { font-family: var(--serif); font-weight: 700; }
-:root .send { border-radius: 0; background: var(--brand); color: #eaf3fa; font: 500 .8rem/1 var(--body, "IBM Plex Sans", sans-serif); letter-spacing: .18em; text-transform: uppercase; padding: 1.05rem 1.6rem; transition: background .4s; }
+:root .send { border-radius: 0; background: var(--brand); color: #eaf3fa; font: 500 .8rem/1 var(--body, "Sora", sans-serif); letter-spacing: .18em; text-transform: uppercase; padding: 1.05rem 1.6rem; transition: background .4s; }
 :root .send:hover { background: var(--brand-2); color: #fff; transform: none; }
 :root[data-theme="light"] .send { color: #eaf3fa; }
 :root[data-theme="light"] .send:hover { background: var(--brand-2); color: #fff; }

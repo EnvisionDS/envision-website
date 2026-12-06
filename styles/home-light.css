@@ -528,9 +528,9 @@ body section.block:not(.panel) { background: transparent; }
 .pm-row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 13%, transparent), transparent 75%); opacity: 0; transition: opacity .45s; }
 .pm-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, var(--c), transparent 85%); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
 .pm-row:hover::before { opacity: 1; } .pm-row:hover::after { transform: scaleX(1); }
-.pm-n { font: 700 clamp(2.6rem, 5vw, 4.4rem)/1 "IBM Plex Sans", sans-serif; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px color-mix(in srgb, var(--c) 90%, transparent); transition: color .45s; }
+.pm-n { font: 700 clamp(2.6rem, 5vw, 4.4rem)/1 "Sora", sans-serif; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px color-mix(in srgb, var(--c) 90%, transparent); transition: color .45s; }
 .pm-row:hover .pm-n { color: var(--c); }
-.pm-row h3 { margin: 0; font: 700 clamp(1.25rem, 2vw, 1.65rem)/1.2 "IBM Plex Sans", sans-serif; letter-spacing: -.02em; color: var(--text); text-wrap: balance; }
+.pm-row h3 { margin: 0; font: 700 clamp(1.25rem, 2vw, 1.65rem)/1.2 "Sora", sans-serif; letter-spacing: -.02em; color: var(--text); text-wrap: balance; }
 .pm-row p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--muted); max-width: 52ch; }
 .pm-ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
           transition: transform .45s cubic-bezier(.2,.8,.2,1), background .45s, color .45s, box-shadow .45s; }
@@ -548,7 +548,7 @@ body section.block:not(.panel) { background: transparent; }
               padding: clamp(1.6rem, 3.4vw, 3rem); border-radius: 26px; border: 1px solid rgba(91, 155, 230,.2);
               background: radial-gradient(60% 90% at 100% 0%, rgba(91, 155, 230,.09), transparent 60%), radial-gradient(50% 80% at 0% 100%, rgba(91, 155, 230,.08), transparent 60%), rgba(255, 255, 255,.02); }
 .pm-label { margin: 0 0 .8rem; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #5b9be6; }
-.pm-head h3 { margin: 0; font: 700 clamp(1.7rem, 3vw, 2.5rem)/1.15 "IBM Plex Sans", sans-serif; letter-spacing: -.025em; color: var(--text); max-width: 14ch; }
+.pm-head h3 { margin: 0; font: 700 clamp(1.7rem, 3vw, 2.5rem)/1.15 "Sora", sans-serif; letter-spacing: -.025em; color: var(--text); max-width: 14ch; }
 .pm-t { margin: 0 0 .8rem; font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pm-no { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px dashed rgba(255, 255, 255,.12); }
 .pm-no ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -631,7 +631,7 @@ section.block.who > .about-intro { grid-column: 1 / -1; margin-bottom: -1.2rem; 
           font-size: clamp(2rem, 3vw, 3.1rem); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 18%, transparent); transition: box-shadow .3s, border-color .3s; }
 .wl-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .wl-row:hover .wl-ico { border-color: var(--c); box-shadow: 0 0 28px color-mix(in srgb, var(--c) 40%, transparent); }
-.wl-t { margin: 0; font: 700 clamp(2rem, 3vw, 3.1rem)/1.08 "IBM Plex Sans", sans-serif; letter-spacing: -0.03em; color: var(--text); }
+.wl-t { margin: 0; font: 700 clamp(2rem, 3vw, 3.1rem)/1.08 "Sora", sans-serif; letter-spacing: -0.03em; color: var(--text); }
 .wl-t.grad { color: transparent; }
 @media (min-width: 1100px) { .wl-t.grad { white-space: nowrap; } }
 .wl-d { margin: .45rem 0 0; font-size: .98rem; color: var(--muted); max-width: 44ch; }

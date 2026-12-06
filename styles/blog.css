@@ -6,7 +6,7 @@
 .bl-card:hover, .bl-card:focus-visible { border-color: color-mix(in srgb, var(--brand, #1561ad) 70%, transparent); transform: translateY(-4px); }
 .bl-card.big { grid-column: 1 / -1; padding: clamp(2rem, 4vw, 3.2rem); background: radial-gradient(80% 90% at 0% 0%, color-mix(in srgb, var(--brand, #1561ad) 22%, transparent), transparent 65%), var(--surface); }
 .bl-topic { font: 500 .72rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--brand-ink, #5b9be6); }
-:root .bl-card h3 { font-family: var(--serif, "IBM Plex Sans", system-ui, sans-serif); font-weight: 700; font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1.12; }
+:root .bl-card h3 { font-family: var(--serif, "Sora", system-ui, sans-serif); font-weight: 700; font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1.12; }
 :root .bl-card.big h3 { font-size: clamp(2.1rem, 4vw, 3.4rem); max-width: 22ch; }
 .bl-card p { color: var(--muted); font-size: .98rem; line-height: 1.6; max-width: 60ch; }
 .bl-meta { font-size: .82rem; color: var(--faint); }
@@ -28,7 +28,7 @@
 .bl-toc a:hover, .bl-toc a.on { color: var(--text); border-left-color: var(--brand-ink, #5b9be6); }
 .bl-toc a.on::before { color: var(--brand-ink, #5b9be6); }
 .bl-by { display: flex; align-items: center; gap: .8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.bl-by-mark { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 1.1rem/1 "IBM Plex Sans", sans-serif; color: #fff; background: var(--brand, #1561ad); }
+.bl-by-mark { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 1.1rem/1 "Sora", sans-serif; color: #fff; background: var(--brand, #1561ad); }
 .bl-by b { display: block; font-size: .92rem; } .bl-by time { font-size: .8rem; color: var(--faint); }
 .bl-ask { display: grid; gap: .8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .bl-ask p { font-size: .95rem; color: var(--muted); }
@@ -56,7 +56,7 @@
 .bl-body { display: block; max-width: 68ch; margin: 0; }
 :root .bl-body > p { max-width: none; font-size: 1.12rem; line-height: 1.8; color: color-mix(in srgb, var(--text) 86%, transparent); margin: 0 0 1.3rem; }
 :root .bl-body > p:first-child { font-size: 1.28rem; color: var(--text); }
-:root .band .bl-body h2 { font-family: var(--serif, "IBM Plex Sans", system-ui, sans-serif); font-weight: 700; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; margin: 2.6rem 0 .9rem; }
+:root .band .bl-body h2 { font-family: var(--serif, "Sora", system-ui, sans-serif); font-weight: 700; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; margin: 2.6rem 0 .9rem; }
 
 @media (max-width: 960px) { .bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bl-layout { grid-template-columns: minmax(0, 1fr); } .bl-side { position: static; } }
 @media (max-width: 640px) { .bl-grid { grid-template-columns: 1fr; } .bl-card.big { grid-column: auto; } }

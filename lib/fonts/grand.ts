@@ -1,4 +1,4 @@
-// The bold face the whole site's headings are set in: IBM Plex Sans, the same family as the body text and the small
-// section labels, so every page reads as one typeface. Stored with the site through Fontsource like the others.
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-sans/700.css";
+// The bold weights of Sora, the site's one typeface, for the headings and big numbers (styles/grand-site.css names it
+// through --serif, which keeps its old name). Stored with the site through Fontsource like the others.
+import "@fontsource/sora/600.css";
+import "@fontsource/sora/700.css";

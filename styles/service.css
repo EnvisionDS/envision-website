@@ -1,11 +1,11 @@
 /* Envision service pages: shared styles. Same world as the home page: a dark room lit by the visitor's torch,
-   one colour per service (--c, set on <body>), IBM Plex Sans throughout (bold for display; Sora only in the logo).
+   one colour per service (--c, set on <body>), Sora throughout (bold for display).
    Layout: a 1200px column; hero split copy / lens; bands separated by thin rules. */
 :root {
   --bg: #050b16; --surface: #0a1426; --line: #16202f; --rule: rgba(234, 243, 250,.26);
   --text: #eaf3fa; --muted: #b9c0c9; --faint: #7a8c9b; --blue: #1561ad; --coral: #5b9be6;
   --c: #5b9be6; --ink: var(--c);
-  --display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif; --body: "Sora", "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
