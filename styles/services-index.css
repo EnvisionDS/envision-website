@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* The Services page (components/services/ServicesIndex.tsx): the four groups to jump to, a bar that follows the groups down
    the page, each group with its services as a bento, ways in by goal, services that work together, and how working with us goes.
    Each group and service brings its own colour (--c); --ink is that colour, made darker in light mode so it reads. */
@@ -193,4 +196,5 @@
   .ix-steps { gap: 3.5rem; }
   .ix-step { grid-area: auto; opacity: 1; translate: none; filter: none; pointer-events: auto; }
   .ix-story-dots { display: none; }
+}
 }

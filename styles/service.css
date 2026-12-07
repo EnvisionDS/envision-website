@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* Envision service pages: shared styles. Same world as the home page: a dark room lit by the visitor's torch,
    one colour per service (--c, set on <body>), Sora throughout (bold for display).
    Layout: a 1200px column; hero split copy / lens; bands separated by thin rules. */
@@ -211,4 +214,5 @@ section:not(.hero) .mo-split.mo-small.mo-in .mo-w { transition: translate .75s c
   .rv.pre { opacity: 1; transform: none; }
   .mo-split .mo-w { translate: none; rotate: none; opacity: 1; }
   html { scroll-behavior: auto; }
+}
 }

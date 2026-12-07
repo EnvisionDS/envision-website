@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
   /* ---------- LIGHT MODE (v121): generated from the page's own colours (dark surfaces turned light, light text turned dark, brand colours kept) ---------- */
 html[data-theme="light"] { --bg: rgb(246, 246, 245); --bg-2: rgb(242, 241, 240); --text: rgb(11, 16, 23); --muted: rgb(36, 52, 74); --line: rgb(217, 215, 211); --accent: rgb(61, 90, 128); --accent-2: rgb(38, 79, 103); --orange: rgb(91, 155, 230); --grad: linear-gradient(90deg, rgb(21, 97, 173) 0%, rgb(91, 155, 230) 40%, rgb(18, 76, 105) 70%, rgb(91, 155, 230) 100%); }
 html[data-theme="light"] body { color: var(--text); }
@@ -607,3 +610,4 @@ html[data-theme="light"] body section.block + section.block.panel { border-top-c
 html[data-theme="light"] .gp-line { stroke: #13202e; filter: none; }
 html[data-theme="light"] .gp-layers path { --c: color-mix(in srgb, var(--c0) 80%, #13202e); }
 html[data-theme="light"] .gp-x span { color: #5d7083; }
+}

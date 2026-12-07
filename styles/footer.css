@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* The footer on every page (components/site/Footer.tsx): who we are, quick links, contact and legal; every service under
    its four areas; the copyright line with the social logos. Prefixed with .sf so the homepage's own footer rules
    (home.css) and the inner pages' (service.css) don't pull it about. */
@@ -33,3 +36,4 @@ footer.sf { width: 100%; max-width: 1200px; margin: 0 auto; padding: 3.5rem max(
   background: linear-gradient(100deg, #1561ad, #5b9be6 45%, #8fd3f4); -webkit-background-clip: text; background-clip: text; color: transparent; transition: opacity .9s ease; }
 .sf .fsign.ready .fsign-word { opacity: 0; }
 @media (max-width: 600px) { .sf .fsign { margin-bottom: 3.2rem; } }   /* room under the back-to-top button */
+}

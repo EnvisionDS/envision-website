@@ -37,6 +37,10 @@ uses only these; its old rules are taken out of the old stylesheets in the same 
   with the Services panel, the phone menu and the light/dark switch.
 - `components/home/Hero.tsx`, `styles/hero.css`: the homepage's first screen.
 
+Every old stylesheet is wrapped in the `legacy` cascade layer (`@layer legacy { … }`), and the remake's stylesheets are
+in no layer, so a rule in a rebuilt part always wins over an old rule, however specific the old selector is. The layer
+order is set in `app/globals.css`. A new stylesheet is never put in a layer.
+
 Rebuilt so far: the nav bar and the homepage's first screen. Everything else still runs on the stylesheets described
 below. New work uses the design values by name and never a raw colour or size.
 

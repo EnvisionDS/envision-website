@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* The blog (components/blog/Blog.tsx): the posts as cards (the newest one large), and each post set for reading. */
 
 .bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -66,3 +69,4 @@
 .bl-progress { position: fixed; z-index: 11; left: 0; right: 0; top: 0; height: 3px; pointer-events: none; }
 .bl-progress i { position: absolute; inset: 0; background: linear-gradient(90deg, #1561ad, #5b9be6, #8fd3f4); transform-origin: 0 50%; transform: scaleX(var(--rp, 0));
   box-shadow: 0 0 12px rgba(91, 155, 230, .6); }
+}

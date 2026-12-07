@@ -194,7 +194,9 @@ html[data-skip-intro] .site-nav__logo.waiting .site-nav__word { visibility: visi
   background: var(--color-ground);
 }
 .site-nav__sheet[hidden] { display: none; }
-html[data-menu-open] { overflow: hidden; }
+/* the page behind the open menu doesn't scroll. The lock goes on <body>, not <html>: the bar is sticky to the window,
+   and a lock on <html> would make <body> the thing that scrolls and carry the bar off the top of the screen */
+html[data-menu-open] body { overflow: hidden; }
 
 .site-nav__sheet-links { display: flex; flex-direction: column; }
 .site-nav__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); font: 500 var(--text-lg) / 1.2 var(--font-sans); text-decoration: none; list-style: none; cursor: pointer; }

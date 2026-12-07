@@ -1,3 +1,8 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@property --sw { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer legacy {
   /* ---------- DESIGN TOKENS ---------- */
   :root {
     --bg:       #050b16;      /* near-black, as before; the palette supplies the blues, ice and coral */
@@ -37,7 +42,6 @@
   /* "Envision what's next": no fill — a line draws itself around the outline (starting top-centre, clockwise),
      then holds as a lit ring while the cursor stays; move away and it un-draws back to nothing.
      The ::before is a conic gradient whose painted sweep (--sw) grows from 0° to 360°, masked to a thin ring. */
-  @property --sw { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
   .pill.call { overflow: visible; }                                   /* the ring sits on the edge; nothing to clip */
   .pill.call::before { --sw: 0deg; transform: none; opacity: 1; inset: -1px; z-index: 0; transition: --sw .75s cubic-bezier(.4,0,.2,1);
                        background: conic-gradient(from 0deg, #8fd3f4 0deg, #8fd3f4 calc(var(--sw) - 12deg), #ffffff var(--sw), transparent var(--sw) 360deg);
@@ -208,7 +212,6 @@
   /* a LIGHT chapter that fades in as you scroll to it. One number, --t (0 = dark, 1 = light), is set on <body> by
      the script below. Every colour in the section is a mix of its dark version and its light version by --t, so
      background, text, borders and cards all change together and nothing snaps. */
-  @property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
   body { --t: 0; transition: --t .8s ease, background-color 1s ease; }
   section.block.light { background: linear-gradient(180deg, #eaf3fa, #f7f4ef 45%, #f4f0e8);
     --ink:  color-mix(in srgb, #223248 calc(var(--t) * 100%), #eaf3fa);
@@ -1224,3 +1227,4 @@
 @media (prefers-reduced-motion: reduce) { .arrive { animation: none; } }
 /* arriving on a link to a section, or back from another page: the opening is hidden before the first paint (app/page.tsx) */
 html[data-skip-intro] #intro { display: none; }
+}

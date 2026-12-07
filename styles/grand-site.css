@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* The whole site in the About page's key (styles/about-grand.css), in the logo's own colours (public/favicon.svg and the
    brand logo): the logo blue #1561AD for the buttons and the brand; its lighter blue #5B9BE6 and ice blue #8FD3F4 for
    highlights, emphasis and the 3D scenes; cool white on a deep navy made from the logo's blue. (The --gold / --gold-2
@@ -209,3 +212,4 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .g-veil.bottom { background: linear-gradient(0deg, color-mix(in srgb, var(--bg) 70%, transparent) 0%, transparent 40%); }
 .g-veil.centre { background: radial-gradient(60% 55% at 50% 50%, color-mix(in srgb, var(--bg) 70%, transparent), transparent 75%); }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+}

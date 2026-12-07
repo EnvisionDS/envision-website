@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* OUR WORK: the project cards, and the browser-like window each one opens (components/home/CaseWindow.tsx,
    lib/client/work.js). The window and its pages stay dark in both themes, like the service cards. */
 
@@ -263,3 +266,4 @@ html[data-theme="light"] .proj .tag { color: #1561ad; }
 }
 @media (max-width: 520px) { .cs-res-grid .cs-stats { grid-template-columns: minmax(0, 1fr); } .cs-bars-key b { font-size: .7rem; } .cs-bars-key span { font-size: .64rem; letter-spacing: -.01em; } }
 @media (prefers-reduced-motion: reduce) { .ci svg > * { stroke-dashoffset: 0; transition: none; } .play .ci .ca { animation: none; } }
+}

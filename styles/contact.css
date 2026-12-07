@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* Envision contact: the enquiry frame and its form.
    Used two ways: /contact shows it on its own page, over a dark backdrop, and the homepage loads that same frame
    into its pop-up (/ keeps only the pop-up's backdrop and opening animation). */
@@ -96,3 +99,4 @@ html[data-theme="light"] .send:hover { background: #26374f; }
 html[data-theme="light"] .sent pre { background: #f5f2ec; border-color: #d9d7d3; }
 html[data-theme="light"] .ghost { border-color: rgba(0, 0, 0,.4); }
 html[data-theme="light"] .ghost:hover { background: rgba(0, 0, 0,.08); }
+}

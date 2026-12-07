@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* Envision: the Privacy Policy and Terms & Conditions pages, on top of service.css. A numbered contents list sits beside
    the sections on wide screens (and stays in view while you read); on phones it sits above them. */
 .legal-hero h1 { max-width: 16ch; }
@@ -24,4 +27,5 @@
 @media (max-width: 860px) {
   .legal { grid-template-columns: minmax(0, 1fr); }
   .legal-toc { position: static; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+}
 }

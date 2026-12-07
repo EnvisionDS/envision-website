@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* The homepage's Who we are (components/home/WhoWeAre.tsx), held on screen while the visitor scrolls through it: one
    line at a time beside a 3D scene that follows the scroll (lib/client/grand-scenes.js, "team"). */
 section.block.who.wa { display: block; height: 330vh; padding: 0; }
@@ -32,4 +35,5 @@ section.block.who.wa .about-intro > .eyebrow::after { content: ""; width: 34px; 
   .wa-steps { gap: 3rem; }
   .wa-step { grid-area: auto; opacity: 1; translate: none; filter: none; pointer-events: auto; }
   .wa-dots { display: none; }
+}
 }

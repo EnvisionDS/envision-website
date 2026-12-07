@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* Envision about page: the team, the approach, and the values wheel (the wheel's styles moved here from the homepage).
    The page is built on service.css, like the service pages. */
 
@@ -86,3 +89,4 @@ html[data-theme="light"] .vw-pts svg { stroke: color-mix(in srgb, var(--c) 58%, 
 html[data-theme="light"] .vw-foot { border-top-color: #e5e0d7; }
 html[data-theme="light"] .vw-nav button { border-color: rgba(19, 32, 46,.2); }
 html[data-theme="light"] .vw-label { opacity: 1; }
+}

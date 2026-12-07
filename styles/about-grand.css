@@ -1,3 +1,6 @@
+/* An old stylesheet, kept in the "legacy" layer until the part of the site it styles is rebuilt: a rule in the remake's
+   stylesheets always wins over one in here (README, "The remake"). */
+@layer legacy {
 /* The About page in a grander key (components/about/AboutContent.tsx, lib/client/about-grand.js). Sora in bold for the big
    words (--serif keeps its old name), ivory on a deep navy made from the logo's blue (#1561AD), the logo blue for the
    buttons, a thread of gold; on the light theme, navy ink on warm paper.
@@ -220,4 +223,5 @@ body:has(main.ag) { --bg: #050b16; }
 @media (prefers-reduced-motion: reduce) {
   .ag-mq, .ag-close-glow, .ag-pin i::after, .ag-bars::after, .ag-pillar.in .ag-shine { animation: none; }
   .ag-pillar { transition: none; }
+}
 }
