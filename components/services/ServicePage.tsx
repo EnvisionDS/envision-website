@@ -17,9 +17,6 @@ export function Ctas({ href }: { href: string }) {
       <a className="btn" href={href}>
         Book a discovery call <span aria-hidden="true">&rarr;</span>
       </a>
-      <a className="btn ghost" href="tel:+61399693883">
-        Call 03 9969 3883
-      </a>
     </div>
   );
 }
@@ -196,7 +193,7 @@ export default function ServicePage({ s }: { s: Service }) {
             <p>{s.ctaText}</p>
             <Ctas href={`/contact?service=${s.key}`} />
             <p className="contact-line">
-              Email <span className="sel">hello@envisionds.com.au</span> · Phone <span className="sel">03 9969 3883</span>
+              Email <span className="sel">hello@envisionds.com.au</span>
             </p>
           </div>
         </section>

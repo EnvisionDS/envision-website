@@ -496,7 +496,7 @@ export const SERVICES: Service[] = [
       "Fixes when something isn't working",
       "Help with small content changes, like text and images",
       "Speed and performance checks",
-      "A simple monthly summary of what we've done",
+      "A simple summary of what we've done",
     ],
     bestFor: "Businesses that want their website looked after properly, without having to manage it themselves.",
     stepsHeading: "How we look after your website",
@@ -518,8 +518,8 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Report",
-        text: "Each month we let you know what we've updated, fixed and changed.",
-        get: "a monthly summary",
+        text: "We let you know what we've updated, fixed and changed.",
+        get: "a summary of the work done",
       },
     ],
     pairs: [
@@ -580,7 +580,7 @@ export const SERVICES: Service[] = [
       "Site structure, speed and technical fixes",
       "A content plan you can keep up with",
       "Google Business Profile and local signals",
-      "Monthly reporting on rankings, traffic and enquiries",
+      "Reporting on rankings, traffic and enquiries",
     ],
     bestFor:
       "Businesses whose customers search before they buy, and who want a channel that compounds rather than one that stops when the spend stops.",
@@ -603,8 +603,8 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Grow and report",
-        text: "We track rankings, traffic and enquiries each month, and adjust the plan.",
-        get: "a monthly report and next steps",
+        text: "We track rankings, traffic and enquiries, and adjust the plan.",
+        get: "a plain-English report and next steps",
       },
     ],
     pairs: [
@@ -753,7 +753,7 @@ export const SERVICES: Service[] = [
       "Plain-English reporting",
     ],
     bestFor:
-      "Businesses that need enquiries now, are testing a new area or offer, or want a predictable lead channel alongside SEO. Not sure? See the 90-day trial on the home page.",
+      "Businesses that need enquiries now, are testing a new area or offer, or want a predictable lead channel alongside SEO.",
     stepsHeading: "How we run your ads",
     steps: [
       {
@@ -942,7 +942,7 @@ export const SERVICES: Service[] = [
       {
         title: "Review",
         text: "We look at what's getting engagement and enquiries, and refine the plan.",
-        get: "a monthly report and updates",
+        get: "a plain-English report and updates",
       },
     ],
     pairs: [
@@ -2084,43 +2084,6 @@ export const SERVICES: Service[] = [
                 <li>Marketing recommendations based on the location insights</li>
               </ul>
             </div>
-          </div>
-          <div className="snap beam rv">
-            <div>
-              <p className="label">Free offer · No cost, no obligation</p>
-              <h3>Get a free Location Strategy snapshot for your area.</h3>
-              <p>
-                Book a strategy call and we will put together a focused snapshot of your local market: where the
-                opportunity is, who your competitors are, and which areas are worth targeting first. You keep it whether
-                you proceed with us or not.
-              </p>
-            </div>
-            <ul className="incl tight">
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Suburb and area opportunity summary</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Nearby competitor overview</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Local demand and search behaviour</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Recommended target areas</span>
-              </li>
-            </ul>
           </div>
         </div>
       </section>

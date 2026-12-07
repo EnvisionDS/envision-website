@@ -318,7 +318,7 @@ export default function ServicesIndex() {
           <p>Tell us what you&apos;re working on and we&apos;ll point you to the services that will make the biggest difference first.</p>
           <Ctas href="/contact" />
           <p className="contact-line">
-            Email <span className="sel">hello@envisionds.com.au</span> · Phone <span className="sel">03 9969 3883</span>
+            Email <span className="sel">hello@envisionds.com.au</span>
           </p>
         </div>
       </section>

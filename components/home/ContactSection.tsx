@@ -21,14 +21,9 @@ export default function ContactSection() {
             </svg>
           </span>
         </a>
-        <a className="cta-ghost" href="tel:+61399693883">
-          Call 03 9969 3883
-        </a>
       </div>
       <p className="email reveal">
         <a href="mailto:hello@envisionds.com.au">hello@envisionds.com.au</a>
-        {" \u00a0·\u00a0 "}
-        <a href="tel:+61399693883">03 9969 3883</a>
       </p>
       <div className="facts">
         <div className="fact reveal">

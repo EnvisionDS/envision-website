@@ -66,8 +66,8 @@ export default function OurPromise() {
           </span>
           <h3>We don't stop at launch</h3>
           <p>
-            A site going live or ads switching on is day one. We keep testing, improving and reporting, month after
-            month, as your business grows.
+            A site going live or ads switching on is day one. We keep testing, improving and reporting as your
+            business grows.
           </p>
           <span className="pm-ico" aria-hidden="true">
             <svg viewBox="0 0 24 24">
@@ -118,7 +118,7 @@ export default function OurPromise() {
               <i></i>
               <i></i>
             </span>
-            <b>Your monthly report</b>
+            <b>Your report</b>
             <span className="pr-live">
               <i></i>Tracked
             </span>
