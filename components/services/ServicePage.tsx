@@ -1,6 +1,6 @@
 import Icon from "@/components/site/Icon";
 import SiteFooter from "@/components/site/SiteFooter";
-import SiteHeader from "@/components/site/SiteHeader";
+import SiteNav from "@/components/site/SiteNav";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 import { GROUPS } from "@/lib/menu";
 import { SERVICE_BY_KEY, type Service } from "@/lib/services";
@@ -39,7 +39,7 @@ export default function ServicePage({ s }: { s: Service }) {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteNav current="services" within />
 
       <main id="main">
         <section className="hero">

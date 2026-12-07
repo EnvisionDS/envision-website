@@ -24,8 +24,8 @@
   --accent: #3d5a80; --accent-2: #1561ad; --orange: #1561ad;
 }
 /* the inner pages' tokens (service.css): the same ground, faint and rule in the warm key */
-:root .top, :root body { --surface: #081224; --rule: rgba(234, 243, 250, .16); --faint: rgba(234, 243, 250, .4); }
-:root[data-theme="light"] .top, :root[data-theme="light"] body { --surface: #fafcfe; --rule: rgba(15, 29, 48, .18); --faint: rgba(15, 29, 48, .46); }
+:root body { --surface: #081224; --rule: rgba(234, 243, 250, .16); --faint: rgba(234, 243, 250, .4); }
+:root[data-theme="light"] body { --surface: #fafcfe; --rule: rgba(15, 29, 48, .18); --faint: rgba(15, 29, 48, .46); }
 :root[data-theme="light"] body { --ink: color-mix(in srgb, var(--c) 60%, #0f1d30); }
 
 body { background: var(--bg); color: var(--text); }
@@ -70,25 +70,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root[data-theme="light"] .btn.ghost:hover { color: var(--gold); }
 
 /* the nav's call button: ivory, gold on hover */
-:root .nav-cta { background: var(--brand); color: #eaf3fa; transition: background .4s; }
-:root .nav-cta:hover { background: var(--brand-2); color: #fff; }
-:root nav .nav-cta { border-radius: 0; }
 
 /* ---------------------------------------------------------------- the homepage */
 /* the bar stays dark glass past the hero, instead of turning blue */
-:root nav.blue { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: 0 1px 0 var(--hair); }
-:root[data-theme="light"] nav.blue { background: color-mix(in srgb, var(--bg) 82%, transparent); box-shadow: 0 1px 0 var(--hair); }
-:root nav.blue .links a:hover, :root nav.blue .links a.on { color: var(--gold-2); text-decoration-color: var(--gold); }
-:root[data-theme="light"] nav.blue .links a:hover, :root[data-theme="light"] nav.blue .links a.on { color: var(--gold); }
-:root .links a:hover { color: var(--gold-2); }
-:root[data-theme="light"] .links a:hover { color: var(--gold); }
-
-:root #hero h1 { font-size: clamp(2.8rem, 6.2vw, 6rem); line-height: 1; max-width: 17ch; letter-spacing: -.02em; }
-:root #hero .sub { font-size: clamp(1.02rem, 1.25vw, 1.15rem); line-height: 1.7; }
-:root #hero h1, :root #hero .sub { text-shadow: 0 0 30px var(--bg), 0 0 12px var(--bg); }
-:root #slot span.lit { text-shadow: 0 0 .35em color-mix(in srgb, var(--gold-2) 60%, transparent); }
-:root #heroLens { opacity: .35; }
 :root .torch-grid { opacity: .5; }
 
 :root section.block h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.02; letter-spacing: -.015em; max-width: 18ch; }
@@ -110,10 +94,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root section.block.finale { background: radial-gradient(70% 55% at 50% 100%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%), var(--bg); }
 
 /* ---------------------------------------------------------------- the inner pages (service.css world) */
-:root .top { background: color-mix(in srgb, var(--bg) 84%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-:root .nav { border-color: var(--hair); }
-:root .nav-links a:hover, :root .nav-links a[aria-current="page"] { color: var(--gold-2); }
-:root[data-theme="light"] .nav-links a:hover, :root[data-theme="light"] .nav-links a[aria-current="page"] { color: var(--gold); }
 :root .crumbs a:hover { color: var(--gold-2); }
 
 /* the opening: room for a scene behind it, and the serif title at a grander size */
@@ -126,8 +106,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root .vf-ret i { background: var(--brand-ink); }
 /* titles of cards and rows across the inner pages */
 :root .ix-gh h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1; }
-:root .ix-card b, :root .ix-goal b, :root .ix-how b, :root .ix-jump-a b, :root .mrows-t, :root .qt-q, :root .stair b, :root .vs thead th, :root .bub.q,
-:root .mg-col h3, :root .mg-col b { font-family: var(--serif); font-weight: 700; }
+:root .ix-card b, :root .ix-goal b, :root .ix-how b, :root .ix-jump-a b, :root .mrows-t, :root .qt-q, :root .stair b, :root .vs thead th, :root .bub.q { font-family: var(--serif); font-weight: 700; }
 :root .ix-card b, :root .ix-goal b, :root .ix-how b, :root .stair b { font-size: 1.45rem; line-height: 1.12; }
 :root .ix-jump-a b { font-size: 1.4rem; line-height: 1.1; }
 :root .mstack-n, :root .qt-mark, :root .mcard-n, :root .clip-count, :root .lens .big { font-family: var(--serif); font-style: normal; font-weight: 700; }
@@ -178,11 +157,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 .cx-bg > .g-stage canvas { transition-duration: 2.4s; }
 
 /* the homepage's hero scene sits behind the lens and the copy */
-:root #hero { position: relative; isolation: isolate; }
-:root #hero > .g-stage, :root #hero > .g-veil, :root section.block > .g-stage, :root section.block > .g-veil { position: absolute; inset: 0; z-index: 0; }
+:root section.block > .g-stage, :root section.block > .g-veil { position: absolute; inset: 0; z-index: 0; }
 :root section.block.finale > .g-stage, :root section.block.finale > .g-veil { z-index: -1; }
-:root #hero > #heroLens, :root #hero > .hero-wrap { position: relative; z-index: 1; }
-:root #hero > #heroLens { position: absolute; }
 
 /* things rising into view, softly focusing (the About page's reveal, for the scenes' companions) */
 @media (prefers-reduced-motion: reduce) {
@@ -228,8 +204,6 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 24%, transparent), transparent 70%), rgba(7, 16, 32, .58); }
 :root[data-theme="light"] body section.block.panel.tone-slate, :root[data-theme="light"] body section.block.panel.tone-ink, :root[data-theme="light"] body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 8%, transparent), transparent 70%), rgba(255, 252, 245, .62); }
-:root .top { background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
-:root nav:has(> #topLinks):not(.blue) { background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
 /* the veils behind the openings' text fade to clear rather than to a flat colour, so the ground shows through */
 .g-veil.left { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 85%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 34%, transparent 64%); }
 .g-veil.bottom { background: linear-gradient(0deg, color-mix(in srgb, var(--bg) 70%, transparent) 0%, transparent 40%); }

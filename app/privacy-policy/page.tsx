@@ -3,7 +3,6 @@ import LegalPage from "@/components/legal/LegalPage";
 import { PRIVACY } from "@/lib/legal";
 import "@/lib/fonts/site";
 import "@/styles/service.css";
-import "@/styles/mega.css";
 import "@/styles/legal.css";
 import "@/lib/fonts/grand";
 import "@/styles/grand-site.css";

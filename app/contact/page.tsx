@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import ContactContent from "@/components/contact/ContactContent";
-import SiteHeader from "@/components/site/SiteHeader";
+import SiteNav from "@/components/site/SiteNav";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 import "@/lib/fonts/home";
 import "@/styles/service.css";
-import "@/styles/mega.css";
 import "@/styles/contact.css";
 import "@/lib/fonts/grand";
 import "@/styles/grand-site.css";
@@ -22,7 +21,7 @@ export default function Page() {
     <>
       <script dangerouslySetInnerHTML={{ __html: CX }} />
       {/* the site nav, shown in its "past the hero" state (grown and blue) since this page has no hero */}
-      <SiteHeader />
+      <SiteNav current="contact" />
       <ContactContent />
       <ServiceScripts page="contact" />
     </>

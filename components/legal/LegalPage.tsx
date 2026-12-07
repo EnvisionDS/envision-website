@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import SiteFooter from "@/components/site/SiteFooter";
-import SiteHeader from "@/components/site/SiteHeader";
+import SiteNav from "@/components/site/SiteNav";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
@@ -14,7 +14,7 @@ export default function LegalPage({ title, updated, intro, sections }: { title: 
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteNav />
 
       <main id="main">
         <section className="hero legal-hero">

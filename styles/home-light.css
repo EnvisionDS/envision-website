@@ -1,13 +1,6 @@
   /* ---------- LIGHT MODE (v121): generated from the page's own colours (dark surfaces turned light, light text turned dark, brand colours kept) ---------- */
 html[data-theme="light"] { --bg: rgb(246, 246, 245); --bg-2: rgb(242, 241, 240); --text: rgb(11, 16, 23); --muted: rgb(36, 52, 74); --line: rgb(217, 215, 211); --accent: rgb(61, 90, 128); --accent-2: rgb(38, 79, 103); --orange: rgb(91, 155, 230); --grad: linear-gradient(90deg, rgb(21, 97, 173) 0%, rgb(91, 155, 230) 40%, rgb(18, 76, 105) 70%, rgb(91, 155, 230) 100%); }
 html[data-theme="light"] body { color: var(--text); }
-html[data-theme="light"] nav.blue { background-image: initial; background-color: rgb(21, 97, 173); box-shadow: rgba(251, 251, 251, 0.18) 0px 6px 24px; }
-html[data-theme="light"] nav.blue .links a:hover, html[data-theme="light"] nav.blue .links a.on { color: rgb(0, 0, 0); text-decoration-color: initial; }
-html[data-theme="light"] nav.blue .pill { border-top-color: rgba(0, 0, 0, 0.9); border-right-color: rgba(0, 0, 0, 0.9); border-bottom-color: rgba(0, 0, 0, 0.9); border-left-color: rgba(0, 0, 0, 0.9); }
-html[data-theme="light"] #logo { text-decoration-color: initial; }
-html[data-theme="light"] #logoText span { color: var(--text); }
-html[data-theme="light"] .links a { color: var(--text); text-decoration-color: initial; }
-html[data-theme="light"] .links a:hover { color: var(--accent-2); }
 html[data-theme="light"] .pill { border-top-color: rgba(0, 0, 0, 0.75); border-right-color: rgba(0, 0, 0, 0.75); border-bottom-color: rgba(0, 0, 0, 0.75); border-left-color: rgba(0, 0, 0, 0.75); color: var(--text); text-decoration-color: initial; }
 html[data-theme="light"] .pill::before { background-image: linear-gradient(90deg, rgb(61, 90, 128) 0%, rgb(95, 131, 168) 55%, rgb(38, 79, 103) 100%); background-color: initial; }
 html[data-theme="light"] .pill::after { background-image: initial; background-color: currentcolor; }
@@ -16,7 +9,6 @@ html[data-theme="light"] .pill.call::before { background: conic-gradient(from 0d
 html[data-theme="light"] .pill.call:hover { color: var(--text); border-top-color: rgba(0, 0, 0, 0.25); border-right-color: rgba(0, 0, 0, 0.25); border-bottom-color: rgba(0, 0, 0, 0.25); border-left-color: rgba(0, 0, 0, 0.25); }
 html[data-theme="light"] .pill.call .ph svg { fill: currentcolor; }
 html[data-theme="light"] .grad { color: transparent; }
-html[data-theme="light"] .sub { color: var(--muted); }
 html[data-theme="light"] .scrollcue { color: var(--muted); }
 html[data-theme="light"] .scrollcue .line { background-image: initial; background-color: rgba(0, 0, 0, 0.14); }
 html[data-theme="light"] .scrollcue .line::after { background-image: linear-gradient(rgba(38, 79, 103, 0), rgb(38, 79, 103)); background-color: initial; }
@@ -83,7 +75,6 @@ html[data-theme="light"] .audlogo path { fill: none; stroke: color-mix(in srgb, 
 html[data-theme="light"] section.block.navy { background-image: linear-gradient(rgb(242, 246, 250), rgb(240, 244, 249) 60%, rgb(242, 246, 250)); background-color: initial; }
 html[data-theme="light"] section.block.finale { background-image: radial-gradient(80% 60% at 50% 100%, rgba(21, 97, 173, 0.28), transparent 70%), initial; background-color: rgb(246, 246, 245); }
 html[data-theme="light"] section.block > .eyebrow::before { color: var(--orange); }
-html[data-theme="light"] .links a.on { color: var(--accent-2); text-decoration-color: initial; }
 html[data-theme="light"] section.block + section.block { border-top-color: rgba(0, 0, 0, 0.06); }
 html[data-theme="light"] .eyebrow { color: var(--accent-2); }
 html[data-theme="light"] p { color: var(--muted); }
@@ -177,13 +168,6 @@ html[data-theme="light"] a:focus-visible, html[data-theme="light"] button:focus-
 html[data-theme="light"] .proof { color: var(--muted); }
 html[data-theme="light"] .proof a { color: var(--text); text-decoration-color: rgba(38, 79, 103, 0.5); }
 html[data-theme="light"] .proof a:hover { text-decoration-color: rgb(38, 79, 103); }
-@media (max-width: 760px) {
-html[data-theme="light"] .menu-btn { border-top-color: rgba(0, 0, 0, 0.75); border-right-color: rgba(0, 0, 0, 0.75); border-bottom-color: rgba(0, 0, 0, 0.75); border-left-color: rgba(0, 0, 0, 0.75); background-image: initial; background-color: transparent; }
-html[data-theme="light"] .mobile-menu { background-image: inherit; background-color: inherit; box-shadow: rgba(251, 251, 251, 0.25) 0px 14px 24px; }
-html[data-theme="light"] nav.blue .mobile-menu { background-image: initial; background-color: rgb(21, 97, 173); }
-html[data-theme="light"] .mobile-menu a { color: var(--text); text-decoration-color: initial; border-bottom-color: rgba(0, 0, 0, 0.12); }
-html[data-theme="light"] .mobile-menu a:last-child { border-bottom-color: initial; }
-}
 html[data-theme="light"] .flow::before { background-image: linear-gradient(90deg, rgb(21, 97, 173), rgb(47, 128, 201), rgb(141, 178, 176), rgb(91, 155, 230)); background-color: initial; }
 html[data-theme="light"] .flow li { box-shadow: 0 10px 30px rgba(41,50,65,calc(var(--t) * .07)); }
 html[data-theme="light"] .flow li:hover { box-shadow: 0 16px 36px rgba(41,50,65,calc(var(--t) * .12)); }
@@ -191,9 +175,6 @@ html[data-theme="light"] .flow .ico { color: rgb(0, 0, 0); box-shadow: 0 6px 16p
 html[data-theme="light"] .flow .ico svg { fill: none; stroke: currentcolor; }
 html[data-theme="light"] .flow .n { color: var(--c); }
 html[data-theme="light"] .flow .get { color: var(--ink); }
-html[data-theme="light"] .hero-eyebrow { border-top-color: rgba(38, 79, 103, 0.28); border-right-color: rgba(38, 79, 103, 0.28); border-bottom-color: rgba(38, 79, 103, 0.28); border-left-color: rgba(38, 79, 103, 0.28); background-image: initial; background-color: rgba(246, 246, 245, 0.6); color: var(--accent-2); }
-html[data-theme="light"] .hero-eyebrow .dot { background-image: initial; background-color: rgb(91, 155, 230); box-shadow: rgba(91, 155, 230, 0.6) 0px 0px 0px 0px; }
-html[data-theme="light"] #hero > .hero-bar { border-top-color: rgba(0, 0, 0, 0.08); }
 html[data-theme="light"] .trust li { color: var(--muted); }
 html[data-theme="light"] section.block.light .prob { border-left-color: var(--acc); background: color-mix(in srgb, rgba(61, 90, 128, 0.08) calc(var(--t) * 100%), rgba(38, 79, 103, 0.07)); }
 html[data-theme="light"] section.block.light .prob h4, html[data-theme="light"] section.block.light .split h3 { color: var(--ink); }
@@ -206,9 +187,6 @@ html[data-theme="light"] #about .flow .get { color: var(--text); border-top-colo
 html[data-theme="light"] .snap-list li { color: var(--muted); }
 html[data-theme="light"] .cta-ghost { border-top-color: rgba(0, 0, 0, 0.3); border-right-color: rgba(0, 0, 0, 0.3); border-bottom-color: rgba(0, 0, 0, 0.3); border-left-color: rgba(0, 0, 0, 0.3); color: var(--text); text-decoration-color: initial; }
 html[data-theme="light"] .cta-ghost:hover { background-image: initial; background-color: rgba(38, 79, 103, 0.08); }
-html[data-theme="light"] #hero h1, html[data-theme="light"] #hero .sub, html[data-theme="light"] #hero .proof, html[data-theme="light"] #hero .trust li { text-shadow: rgb(246, 246, 245) 0px 0px 22px, rgb(246, 246, 245) 0px 0px 10px, rgb(246, 246, 245) 0px 0px 3px; }
-html[data-theme="light"] #hero h1 .grad { text-shadow: none; }
-html[data-theme="light"] #hero { background: radial-gradient(70% 55% at 50% 110%, rgba(21, 97, 173, 0.22), transparent 70%), var(--bg); }
 html[data-theme="light"] section.block.questions { background-image: radial-gradient(60% 50% at 50% 0%, rgba(21, 97, 173, 0.12), transparent 70%), initial; background-color: rgb(247, 246, 245); }
 html[data-theme="light"] .bq { background-image: initial; background-color: rgb(245, 244, 242); border-top-color: rgb(226, 223, 217); border-right-color: rgb(226, 223, 217); border-bottom-color: rgb(226, 223, 217); border-left-color: rgb(226, 223, 217); }
 html[data-theme="light"] .bq::before { background: radial-gradient(circle 240px at var(--x) var(--y), rgba(38, 79, 103, 0.16), rgba(38, 79, 103, 0.05) 45%, transparent 70%); }
@@ -256,17 +234,12 @@ html[data-theme="light"] .fd-sky .win-ring { fill: none; stroke: var(--c); }
 html[data-theme="light"] .fd-sky .core { fill: rgb(11, 16, 23); }
 html[data-theme="light"] .fd-sky .core-glow { fill: url("#fdCore"); }
 html[data-theme="light"] .fd-sky .core-t { fill: var(--muted); }
-html[data-theme="light"] section.block, html[data-theme="light"] section.block.lift, html[data-theme="light"] section.block.navy, html[data-theme="light"] section.block.warm, html[data-theme="light"] section.block.finale, html[data-theme="light"] section.block.questions, html[data-theme="light"] section.block.explore, html[data-theme="light"] #hero { background-image: initial; background-color: transparent; }
-html[data-theme="light"] .theme-btn { border-top-color: rgba(0, 0, 0, 0.75); border-right-color: rgba(0, 0, 0, 0.75); border-bottom-color: rgba(0, 0, 0, 0.75); border-left-color: rgba(0, 0, 0, 0.75); background-image: initial; background-color: transparent; color: var(--text); }
-html[data-theme="light"] .theme-btn:hover { box-shadow: rgba(38, 79, 103, 0.12) 0px 0px 0px 5px, rgba(38, 79, 103, 0.35) 0px 0px 22px; }
-html[data-theme="light"] .theme-btn svg { fill: none; stroke: currentcolor; }
-html[data-theme="light"] nav.blue .theme-btn { border-top-color: rgba(0, 0, 0, 0.9); border-right-color: rgba(0, 0, 0, 0.9); border-bottom-color: rgba(0, 0, 0, 0.9); border-left-color: rgba(0, 0, 0, 0.9); color: rgb(0, 0, 0); }
+html[data-theme="light"] section.block, html[data-theme="light"] section.block.lift, html[data-theme="light"] section.block.navy, html[data-theme="light"] section.block.warm, html[data-theme="light"] section.block.finale, html[data-theme="light"] section.block.questions, html[data-theme="light"] section.block.explore { background-image: initial; background-color: transparent; }
 html[data-theme="light"] .to-top { border-top-color: initial; border-right-color: initial; border-bottom-color: initial; border-left-color: initial; color: var(--text); background: color-mix(in srgb, var(--bg) 82%, transparent); }
 html[data-theme="light"] .to-top .tt-track { fill: none; stroke: rgba(38, 79, 103, 0.22); }
 html[data-theme="light"] .to-top .tt-fill { fill: none; stroke: rgb(38, 79, 103); }
 html[data-theme="light"] .to-top .tt-arrow { fill: none; stroke: currentcolor; }
 html[data-theme="light"] .to-top:hover { box-shadow: rgba(38, 79, 103, 0.1) 0px 0px 0px 6px, rgba(38, 79, 103, 0.35) 0px 0px 26px; }
-html[data-theme="light"] .hero-eyebrow.vf { border-top-color: initial; border-right-color: initial; border-bottom-color: initial; border-left-color: initial; background-image: none; background-color: initial; color: var(--muted); --vc: rgba(38, 79, 103, 0.75); }
 html[data-theme="light"] .vf-ret i { background-image: initial; background-color: rgb(91, 155, 230); box-shadow: rgba(91, 155, 230, 0.6) 0px 0px 0px 0px; }
 html[data-theme="light"] .vf-t { color: transparent; }
 html[data-theme="light"] .sm-card { border-top-color: rgb(225, 222, 216); border-right-color: rgb(225, 222, 216); border-bottom-color: rgb(225, 222, 216); border-left-color: rgb(225, 222, 216); background-image: initial; background-color: rgb(245, 243, 240); }
@@ -282,20 +255,6 @@ html[data-theme="light"] .sm-body li { color: var(--muted); }
 html[data-theme="light"] .sm-body .fit { color: var(--muted); background: color-mix(in srgb, var(--c) 8%, transparent); border: 1px solid color-mix(in srgb, var(--c) 26%, transparent); }
 html[data-theme="light"] .sm-body .fit b { color: var(--text); }
 html[data-theme="light"] .sm-body .more { color: var(--c); text-decoration-color: initial; }
-html[data-theme="light"] nav { --rule: rgba(11, 16, 23, 0.28); }
-html[data-theme="light"] .theme-btn { border-top-color: initial; border-right-color: initial; border-bottom-color: initial; border-left-color: initial; }
-html[data-theme="light"] .theme-btn:hover { box-shadow: none; background-image: initial; background-color: rgba(38, 79, 103, 0.1); }
-html[data-theme="light"] .nav-cta { text-decoration-color: initial; color: var(--bg); }
-html[data-theme="light"] .nav-cta::before { background-image: linear-gradient(90deg, rgb(21, 97, 173), rgb(47, 128, 201)); background-color: initial; }
-html[data-theme="light"] .nav-cta:hover { color: rgb(0, 0, 0); }
-html[data-theme="light"] nav.blue { --rule: rgba(0, 0, 0, 0.35); }
-html[data-theme="light"] nav.blue .nav-cta { background-image: initial; background-color: rgb(0, 0, 0); color: rgb(21, 97, 173); }
-html[data-theme="light"] nav.blue .nav-cta::before { background-image: initial; background-color: rgb(246, 246, 245); }
-html[data-theme="light"] nav.blue .nav-cta:hover { color: rgb(0, 0, 0); }
-html[data-theme="light"] nav.blue .theme-btn:hover { background-image: initial; background-color: rgba(0, 0, 0, 0.12); }
-@media (max-width: 760px) {
-html[data-theme="light"] .menu-btn { border-top-color: initial; border-right-color: initial; border-bottom-color: initial; }
-}
 html[data-theme="light"] .sm-big { color: transparent; }
 html[data-theme="light"] .gp-tip { --tc: var(--tc0, rgb(91, 155, 230)); }
 html[data-theme="light"] .gv-tag { color: rgb(91, 155, 230); background-image: initial; background-color: rgba(91, 155, 230, 0.08); border-top-color: rgba(91, 155, 230, 0.22); border-right-color: rgba(91, 155, 230, 0.22); border-bottom-color: rgba(91, 155, 230, 0.22); border-left-color: rgba(91, 155, 230, 0.22); }
@@ -393,12 +352,6 @@ html[data-theme="light"] .sm-keys li { color: var(--muted); }
 html[data-theme="light"] .sm-keys svg { fill: none; stroke: var(--c); }
 html[data-theme="light"] .sm-read { text-decoration-color: initial; color: var(--text); background: color-mix(in srgb, var(--c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
 html[data-theme="light"] .sm-read:hover, html[data-theme="light"] .sm-read:focus-visible { color: rgb(246, 246, 245); }
-@media (min-width: 761px) and (max-width: 1080px) {
-html[data-theme="light"] .menu-btn { border-top-color: initial; border-right-color: initial; border-bottom-color: initial; background-image: initial; background-color: transparent; }
-html[data-theme="light"] .mobile-menu { box-shadow: rgba(251, 251, 251, 0.25) 0px 14px 24px; }
-html[data-theme="light"] .mobile-menu a { color: var(--text); text-decoration-color: initial; border-bottom-color: rgba(0, 0, 0, 0.12); }
-html[data-theme="light"] .mobile-menu a:last-child { border-bottom-color: initial; }
-}
 html[data-theme="light"] .sm-num { color: transparent; }
 html[data-theme="light"] .sm-ico { color: var(--c); background: radial-gradient(90px circle at var(--ix, -999px) var(--iy, -999px), color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), color-mix(in srgb, var(--c) 6%, transparent); border: 1px solid color-mix(in srgb, var(--c) 34%, transparent); }
 html[data-theme="light"] .sm-ico svg { fill: none; }
@@ -441,22 +394,13 @@ html[data-theme="light"] .gp-hint2 { color: var(--muted); }
   /* ---- hand-tuned light-mode details (after the generated rules, so these win) ---- */
   html[data-theme="light"] { color-scheme: light; --bg: #f2f6fa; --bg-2: #f4f1eb; --text: #13202e; --muted: #4a5d70; --line: #e5e0d7;
     --grad: linear-gradient(90deg, #1561ad 0%, #2f80c9 45%, #2275cc 75%, #3d82d6 100%); }
-  html[data-theme="light"] nav.blue { --text: #fff; }
-  html[data-theme="light"] nav.blue .links a, html[data-theme="light"] nav.blue .links a:hover, html[data-theme="light"] nav.blue .links a.on { color: #fff; text-decoration-color: currentColor; }
-  html[data-theme="light"] nav.blue .pill, html[data-theme="light"] nav.blue .theme-btn, html[data-theme="light"] nav.blue .menu-btn { border-color: rgba(255, 255, 255,.9); color: #fff; }
-  html[data-theme="light"] nav.blue .menu-btn span { background: #fff; }
-  html[data-theme="light"] nav.blue .mobile-menu a { color: #fff; border-bottom-color: rgba(255, 255, 255,.18); }
-  html[data-theme="light"] .theme-btn:hover { box-shadow: 0 0 0 5px rgba(21, 97, 173,.10), 0 0 22px rgba(21, 97, 173,.25); }
   /* the torch becomes a soft blue shadow-light on the pale page */
   html[data-theme="light"] .torch-glow { mix-blend-mode: multiply; background: radial-gradient(circle 230px at var(--mx) var(--my), rgba(21, 97, 173,.10), rgba(21, 97, 173,.04) 45%, transparent 70%); }
   html[data-theme="light"] .torch-grid { background: radial-gradient(circle, rgba(21, 97, 173,.35) 1px, transparent 1.4px) 0 0 / 22px 22px; }
   /* the drawn scenes (hero lens, hidden map) are re-inked for a light page */
-  html[data-theme="light"] #heroLens,   html[data-theme="light"] .to-top .tt-track { stroke: rgba(21, 97, 173,.22); }
+  html[data-theme="light"] .to-top .tt-track { stroke: rgba(21, 97, 173,.22); }
   html[data-theme="light"] .to-top .tt-fill { stroke: #1561ad; filter: drop-shadow(0 0 3px rgba(21, 97, 173,.45)); }
   html[data-theme="light"] .to-top { box-shadow: 0 6px 18px rgba(19, 32, 46,.12); }
-  html[data-theme="light"] nav.blue .nav-cta { background: #fff; color: #1561ad; }
-  html[data-theme="light"] nav.blue .nav-cta::before { background: #13202e; }
-  html[data-theme="light"] nav.blue .nav-cta:hover { color: #fff; }
   html[data-theme="light"] .sm-card { background: #fff; border-color: #e9e5dc; box-shadow: 0 8px 26px rgba(19, 32, 46,.05); }
   html[data-theme="light"] .gv-cta { color: #050b16; }
   html[data-theme="light"] .gv-tag { color: #3d82d6; background: rgba(21, 97, 173,.08); border-color: rgba(21, 97, 173,.3); }

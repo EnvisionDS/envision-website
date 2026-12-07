@@ -1,0 +1,101 @@
+/* Envision: the homepage's first screen (components/home/Hero.tsx), built only from the design values in
+   styles/tokens.css and the shared building blocks in styles/ui.css (the viewfinder label, the buttons).
+
+   The copy sits in the middle of the screen over the sea of light (lib/client/grand-scenes.js) and the lens
+   (lib/client/home.js). The section runs up behind the nav bar, which is clear at the top of the page.
+   The headline types itself, is held, and is swapped for the next (lib/client/home.js): the script wraps each letter
+   in a span and gives it .hide, .lit or .gone as it goes, and moves a caret along the line. */
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--nav-height));
+  padding: calc(var(--nav-height) + 1.5rem) var(--page-gutter) 3.5rem;
+  text-align: center;
+  cursor: none;                                /* in this section the torch is the cursor (lib/client/home.js) */
+}
+.home-hero a, .home-hero button { cursor: pointer; }
+
+/* the scene, the veil that keeps the copy readable over it, and the lens: all behind the copy */
+.home-hero > .g-stage, .home-hero > .g-veil { position: absolute; inset: 0; z-index: 0; }
+.home-hero__lens { position: absolute; inset: 0 0 auto 0; z-index: 0; width: 100%; height: 130%; opacity: 0.35; pointer-events: none; }
+
+.home-hero__copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 61.25rem; margin: 0 auto; }
+/* as the page scrolls away the copy lifts and fades (--hs runs from 0 to 1 over the section) */
+html.mo .home-hero__copy { translate: 0 calc(var(--hs, 0) * -120px); opacity: calc(1 - var(--hs, 0) * 1.2); }
+
+/* the services the current headline speaks for, under the label */
+.home-hero__services {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: none;
+  height: 1.5em;
+  margin: 0.85rem 0 1.15rem;
+  color: var(--color-accent);
+  font: 500 var(--text-xs) / 1.3 var(--font-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.home-hero__services.on { opacity: 1; transform: none; }
+.home-hero__services i { flex: none; width: 4px; height: 4px; border-radius: var(--radius-round); background: var(--color-accent); }
+
+.home-hero__title {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 17ch;
+  min-height: 3.3em;                           /* room for the longest headline, so the page doesn't jump as they change */
+  margin: 0 auto;
+  color: var(--color-ink);
+  font: 700 var(--text-5xl) / 1 var(--font-sans);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+/* a soft shadow in the ground's colour keeps the words clear of the particles behind them */
+.home-hero__title, .home-hero__lead { text-shadow: 0 0 30px var(--color-ground), 0 0 12px var(--color-ground); }
+.home-hero__title .grad { text-shadow: none; }
+.home-hero__title .slot-in { display: block; }
+.home-hero__title span { transition: opacity 0.45s ease-out, text-shadow 0.6s ease-out; }
+.home-hero__title span.hide { opacity: 0; }
+.home-hero__title span.lit { text-shadow: 0 0 0.35em color-mix(in srgb, var(--color-glow) 60%, transparent); transition-duration: 0.08s; }
+.home-hero__title span.gone { opacity: 0; transition: none; }
+.home-hero__title .grad > span.hide, .home-hero__title .grad > span.gone { visibility: hidden; }
+
+.slot-caret { position: absolute; left: 0; top: 0; width: 0.055em; height: 1em; background: var(--color-glow); box-shadow: 0 0 12px color-mix(in srgb, var(--color-glow) 70%, transparent); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.slot-caret.on { opacity: 1; animation: slot-caret-blink 1s steps(1) infinite; }
+.slot-caret.typing { animation: none; }
+@keyframes slot-caret-blink { 50% { opacity: 0; } }
+
+.home-hero__lead { max-width: 54ch; margin: 1.6rem auto 0; color: var(--color-ink-soft); font: 400 var(--text-lg) / 1.7 var(--font-sans); text-wrap: balance; }
+
+.home-hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9rem 1rem; margin-top: 2.2rem; }
+
+@media (max-width: 900px) {
+  .home-hero { padding-bottom: 2.5rem; }
+  .home-hero__title { min-height: 4.4em; }
+}
+@media (max-width: 479.98px) {
+  .home-hero__services { letter-spacing: 0.16em; gap: 0.55rem; }
+  .home-hero__lead { font-size: var(--text-base); }
+  .home-hero__actions { width: 100%; }
+  .home-hero__actions .button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.mo .home-hero__copy { translate: none; opacity: 1; }
+  .home-hero__services, .home-hero__title span { transition: none; }
+}

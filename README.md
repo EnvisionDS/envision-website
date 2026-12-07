@@ -24,12 +24,28 @@ npm start       # serve the production build
 
 `/services` and `/examples` (live-site addresses) redirect to the matching part of the homepage (`next.config.ts`).
 
+## The remake: one base for the whole site
+
+The site is being rebuilt, part by part, on one set of design values and one page shell. A part that has been rebuilt
+uses only these; its old rules are taken out of the old stylesheets in the same change, never left underneath.
+
+- `styles/tokens.css`: the design values. Every colour (dark and light), text size, corner and layout width, named
+  once. Loaded on every page through `app/globals.css`, and available as Tailwind utilities too.
+- `styles/ui.css`: the shared building blocks made from them: the page column (`.shell`), the button (`.button`) and
+  the viewfinder label (`.viewfinder`).
+- `components/site/SiteNav.tsx`, `styles/site-nav.css`, `lib/client/nav.js`: the nav bar, the same one on every page,
+  with the Services panel, the phone menu and the light/dark switch.
+- `components/home/Hero.tsx`, `styles/hero.css`: the homepage's first screen.
+
+Rebuilt so far: the nav bar and the homepage's first screen. Everything else still runs on the stylesheets described
+below. New work uses the design values by name and never a raw colour or size.
+
 ## Where things live
 
 - `lib/services.tsx`: every service page's content (copy, photos, steps, the services it pairs with). Edit a service here;
   `components/services/ServicePage.tsx` lays it out.
-- `lib/menu.tsx`: the four groups in the Services menu and the services in each. The mega menu
-  (`components/site/MegaMenu.tsx`) reads from it.
+- `lib/menu.tsx`: the four groups in the Services menu and the services in each. The nav bar's Services panel and its
+  phone menu (`components/site/SiteNav.tsx`) read from it.
 - `styles/`: the site's stylesheets, imported by the pages that use them. Tailwind's base reset is switched off
   (`app/globals.css`) so these keep their look; Tailwind utilities are available for new work.
 - `lib/client/`: the pages' behaviour (animations, the menu, the theme switch, the forms), run in the browser by the

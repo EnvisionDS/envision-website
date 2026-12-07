@@ -53,7 +53,7 @@ body:has(main.ag) { --bg: #050b16; }
 /* ---------- the opening ---------- */
 /* the opening: built like every other page's hero (styles/service.css .hero, as on Services), filling the first screen:
    the copy in the site's column on the left, the mark in 3D on the right */
-.ag-hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - 74px); display: grid; align-items: center; }
+.ag-hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - var(--nav-height)); display: grid; align-items: center; }
 .ag-hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
 .ag-hero { padding-block: clamp(1.2rem, 4.5vh, 3.5rem); }
 :root main.ag .ag-hero h1 { max-width: 9em; font-size: clamp(2.6rem, min(6.4vw, 10.5vh), 5.6rem); }

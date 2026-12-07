@@ -25,7 +25,7 @@
 
 /* ---------- the bar that follows the groups down the page ---------- */
 .ix-groups { position: relative; }
-.ix-bar { position: sticky; top: 74px; z-index: 9; }
+.ix-bar { position: sticky; top: var(--nav-height); z-index: 9; }
 .ix-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); opacity: var(--bp, 1);
   background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .ix-bar-in { display: flex; gap: .4rem; overflow-x: auto; padding-block: .55rem; scrollbar-width: none; }
@@ -165,7 +165,7 @@
 .ix-story-pin > .ix-story-stage { position: absolute; inset: 0; z-index: 0; }
 .ix-story-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 80%, transparent) 0%, color-mix(in srgb, var(--bg) 35%, transparent) 36%, transparent 60%); }
-.ix-story-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-rows: 1fr auto; padding-block: calc(74px + 4vh) 7vh; }
+.ix-story-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-rows: 1fr auto; padding-block: calc(var(--nav-height) + 4vh) 7vh; }
 .ix-steps { list-style: none; margin: 0; padding: 0; display: grid; align-items: center; }
 .ix-step { grid-area: 1 / 1; max-width: 30rem; display: grid; gap: 1rem; justify-items: start; opacity: 0; translate: 0 30px; filter: blur(8px); pointer-events: none;
   transition: opacity .6s ease, translate .8s cubic-bezier(.2,.8,.2,1), filter .6s ease; }

@@ -1,0 +1,85 @@
+/* Envision: the site's design values, in one place. Every colour, text size, corner and layout width the new site uses
+   is named here, and the stylesheets built on it (styles/ui.css, styles/site-nav.css, styles/hero.css) use these names
+   and never a raw value. To change the look of the site, change it here.
+
+   They are declared with Tailwind's @theme, so each one is also a utility class (bg-ground, text-ink-soft, text-lg,
+   max-w-page). "static" keeps every value in the built CSS whether or not a utility uses it. Tailwind's own default
+   palette, sizes and corners are switched off, so the names below are the only ones there are.
+
+   Dark is the default. Light mode swaps the colours further down (the theme button sets data-theme="light" on <html>). */
+
+@theme static {
+  /* ---- colour: the logo's three blues on a deep navy ground ---- */
+  --color-*: initial;
+  --color-ground: #050b16;                       /* the page */
+  --color-raised: #0a1528;                       /* panels and menus that sit above the page */
+  --color-high: #12213a;                         /* the next step up: a pressed or selected surface */
+  --color-ink: #eaf3fa;                          /* headings and main text */
+  --color-ink-soft: #b3c2d3;                     /* body text and resting links */
+  --color-ink-faint: #7e90a6;                    /* notes, labels and quiet icons */
+  --color-line: rgba(234, 243, 250, 0.12);       /* hairlines */
+  --color-line-strong: rgba(234, 243, 250, 0.26); /* outlines of buttons and fields */
+  --color-brand: #1561ad;                        /* the logo blue: solid buttons */
+  --color-brand-bright: #2275cc;                 /* the logo blue, hovered */
+  --color-on-brand: #ffffff;                     /* text on the logo blue */
+  --color-accent: #5b9be6;                       /* the logo's lighter blue: icons, links and highlights */
+  --color-glow: #8fd3f4;                         /* the logo's ice blue: what is lit, current or focused */
+  --color-glass: rgba(5, 11, 22, 0.74);          /* the ground, see-through: the nav bar once the page has scrolled */
+  --color-hover: rgba(234, 243, 250, 0.07);      /* the wash behind a hovered row or icon button */
+
+  /* ---- type: Sora for everything, in nine sizes ---- */
+  --font-*: initial;
+  --font-sans: "Sora", "Segoe UI", system-ui, sans-serif;
+  --text-*: initial;
+  --text-xs: 0.75rem;                            /* small labels */
+  --text-sm: 0.875rem;                           /* nav links, buttons, notes */
+  --text-base: 1rem;                             /* body text */
+  --text-lg: 1.125rem;                           /* lead paragraphs */
+  --text-xl: 1.375rem;                           /* the wordmark, small headings */
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: clamp(2.4rem, 4.6vw, 4rem);        /* section headings */
+  --text-5xl: clamp(2.6rem, 6.2vw, 5.75rem);     /* the opening headline */
+
+  /* ---- corners: square, the site's one corner style; round is for dots and switches only ---- */
+  --radius-*: initial;
+  --radius-control: 0px;                         /* buttons, fields, menu rows */
+  --radius-surface: 0px;                         /* panels and cards */
+  --radius-round: 999px;
+
+  /* ---- layout ---- */
+  --container-page: 75rem;                       /* the width of the page's column (1200px) */
+
+  /* ---- depth and motion ---- */
+  --shadow-*: initial;
+  --shadow-panel: 0 28px 60px -24px rgba(0, 0, 0, 0.7);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  --page-gutter: clamp(1.25rem, 5vw, 4.5rem);    /* the space either side of the page's column */
+  --nav-height: 4.5rem;                          /* the nav bar */
+}
+@media (max-width: 959.98px) {
+  :root { --nav-height: 4rem; }
+}
+
+/* ---- light mode: navy ink on cool white, the same blues ---- */
+:root[data-theme="light"] {
+  --color-ground: #f3f6fa;
+  --color-raised: #ffffff;
+  --color-high: #e7edf5;
+  --color-ink: #0f1d30;
+  --color-ink-soft: #40536a;
+  --color-ink-faint: #66788d;
+  --color-line: rgba(15, 29, 48, 0.12);
+  --color-line-strong: rgba(15, 29, 48, 0.26);
+  --color-brand: #1561ad;
+  --color-brand-bright: #0f4f91;
+  --color-on-brand: #ffffff;
+  --color-accent: #1561ad;
+  --color-glow: #2275cc;
+  --color-glass: rgba(243, 246, 250, 0.8);
+  --color-hover: rgba(15, 29, 48, 0.06);
+  --shadow-panel: 0 28px 60px -28px rgba(15, 29, 48, 0.28);
+}

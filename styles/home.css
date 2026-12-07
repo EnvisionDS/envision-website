@@ -20,22 +20,7 @@
   h1, h2, h3, .sora { font-family: "Sora", sans-serif; }
 
   /* ---------- NAV ---------- */
-  nav {
-    position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 5;
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-    padding: 18px 6vw; background: var(--bg); transition: background-color .45s ease, box-shadow .45s ease;
-  }
-  /* past the hero the bar turns the company blue (the class is set by the script further down) */
-  nav.blue { background: #1561ad; box-shadow: 0 6px 24px rgba(0, 0, 0,.18); }
-  nav.blue .links a:hover, nav.blue .links a.on { color: #fff; opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-  nav.blue .pill { border-color: rgba(255, 255, 255,.9); }
-  #logo { justify-self: start; text-decoration: none; }
-  #logoText { display: flex; font-family: "Sora", sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-size: 1.35rem; }
-  #logoText span { display: inline-block; color: var(--text); }
-  .logo.waiting #logoText { visibility: hidden; }     /* hidden while the intro word travels towards it */
-  .links { display: flex; gap: 2.4rem; }
-  .links a { color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 500; opacity: .9; }
-  .links a:hover { opacity: 1; color: var(--accent-2); }
+  /* past the hero the bar turns the company blue (the class is set by the script further down) */     /* hidden while the intro word travels towards it */
   .pill {
     justify-self: end; display: inline-flex; align-items: center; gap: 2.2rem; position: relative; isolation: isolate; overflow: hidden;
     padding: .75rem 1.4rem; border: 1px solid rgba(255, 255, 255,.75); border-radius: 999px;
@@ -75,15 +60,11 @@
   .pill.call.to-work:hover .ph svg { animation: none; }               /* the hero's "Our work" shows an arrow, not a ringing phone */
   @keyframes phoneRing { 0%,100% { transform: rotate(0) } 10% { transform: rotate(-14deg) } 20% { transform: rotate(12deg) } 30% { transform: rotate(-10deg) }
                          40% { transform: rotate(8deg) } 50% { transform: rotate(-5deg) } 60% { transform: rotate(3deg) } 70% { transform: rotate(0) } }
-  @media (max-width: 760px) { .links { display: none; } nav { grid-template-columns: 1fr auto; } .pill { gap: 1rem; padding: .6rem 1rem; } }
+  @media (max-width: 760px) { .pill { gap: 1rem; padding: .6rem 1rem; } }
 
 
 
   /* ---------- HERO ---------- */
-  #hero {
-    min-height: 100svh; display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: 14vh 6vw 0; position: relative; overflow: hidden;
-  }
   h1 {
     font-size: clamp(2.2rem, 5.6vw, 5.2rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.08;
     max-width: 18ch; text-wrap: balance; min-height: 2.16em;   /* room for two lines, so nothing below jumps while titles change */
@@ -95,11 +76,6 @@
      gets a ghost copy that is knocked out to the right and tumbles away, while the final word shoves in from the
      left with a little overshoot and a warm glow. */
   @keyframes slamGlow { 0% { opacity: 0; transform: scale(.6) } 30% { opacity: 1 } 100% { opacity: 0; transform: scale(1.6) } }
-  .sub { margin-top: 1.4rem; max-width: 46ch; color: var(--muted); font-size: 1.05rem; }
-  #hero .pill { justify-self: auto; margin-top: 2.2rem; }
-
-
-  #hero { justify-content: center; padding-top: 10vh; padding-bottom: 14vh; }
   /* the scroll guide: a thin line at the foot of the hero with a light that keeps running down it — "there's more" */
   .scrollcue { position: absolute; left: 50%; bottom: 3.2vh; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .7rem;
                color: var(--muted); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; z-index: 1; opacity: 0; transition: opacity 1s ease .6s; }
@@ -124,8 +100,6 @@
   #trace .end { fill: rgba(143, 211, 244,.35); }
   #trace .node { fill: var(--bg); stroke: #8fd3f4; stroke-width: 1.5; }
   #trace .node.lit { fill: #8fd3f4; }
-
-  #hero > *:not(.scrollcue) { position: relative; z-index: 1; }
 
 
   /* ---------- SERVICES CAROUSEL: a ring of cards in 3D. The active card faces you; the others recede
@@ -271,7 +245,6 @@
   section.block > .eyebrow { display: flex; align-items: center; gap: .8rem; }
   section.block > .eyebrow::before { content: counter(sec, decimal-leading-zero); font-family: "Sora", sans-serif; color: var(--orange); letter-spacing: .1em; }
   section.block > .eyebrow::after { content: ""; width: 34px; height: 1px; background: var(--accent-2); opacity: .6; }
-  .links a.on { color: var(--accent-2); opacity: 1; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   body { position: relative; }                                   /* so the trace can span the whole document */
   section.block + section.block { border-top: 1px solid rgba(255, 255, 255,.06); }
   .eyebrow { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 1rem; }
@@ -571,21 +544,6 @@
   .proof { margin-top: 1.6rem; font-size: .9rem; color: var(--muted); letter-spacing: .01em; }
   .proof a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(143, 211, 244,.5); text-underline-offset: 4px; }
   .proof a:hover { text-decoration-color: #8fd3f4; }
-  .menu-btn { display: none; }
-  .mobile-menu { display: none; }
-  @media (max-width: 760px) {
-    nav { grid-template-columns: 1fr auto auto; gap: .8rem; }
-    .menu-btn { display: grid; place-content: center; gap: 6px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255,.75); background: transparent; cursor: pointer; }
-    .menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--text); transition: transform .3s ease; }
-    .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
-    .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-    .mobile-menu { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; padding: .6rem 6vw 1.4rem; background: inherit; box-shadow: 0 14px 24px rgba(0, 0, 0,.25); }
-    nav:not(.blue) .mobile-menu { background: var(--bg); }
-    nav.blue .mobile-menu { background: #1561ad; }
-    .mobile-menu[hidden] { display: none; }
-    .mobile-menu a { color: var(--text); text-decoration: none; font-family: "Sora", sans-serif; font-size: 1.25rem; padding: .85rem 0; border-bottom: 1px solid rgba(255, 255, 255,.12); }
-    .mobile-menu a:last-child { border-bottom: 0; }
-  }
 
 
   /* ---------- HOW WE WORK (light chapter) ---------- */
@@ -606,37 +564,15 @@
   /* ---------- REDESIGN (v113, from the Superdesign "Sharper and shorter" direction) ----------
      Two-column hero with the mark drawn on the right, a proof strip under the button, and the merged sections. */
   /* HERO (v115): centred copy in the middle of the dark room, a thin bar along the bottom */
-  #hero { min-height: 100vh; min-height: 100svh; padding: 92px 6vw 56px; justify-content: center; }
-  .hero-wrap { width: 100%; max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: .7rem; padding: .45rem 1rem; border: 1px solid rgba(143, 211, 244,.28); border-radius: 999px;
-                  background: rgba(5, 11, 22,.6); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); max-width: none; margin-bottom: 2rem; }
-  .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #5b9be6; box-shadow: 0 0 0 0 rgba(91, 155, 230,.6); animation: beacon 2.4s ease-out infinite; }
   @keyframes beacon { 0% { box-shadow: 0 0 0 0 rgba(91, 155, 230,.6); } 70%, 100% { box-shadow: 0 0 0 10px rgba(91, 155, 230,0); } }
-  #hero h1 { font-size: clamp(2.4rem, 6vw, 5.6rem); max-width: 17ch; min-height: 3.3em; margin: 0 auto; }
-  #hero .sub { margin: 1.6rem auto 0; max-width: 54ch; font-size: 1.1rem; text-wrap: balance; }
-  #hero .pill { margin-top: 2.2rem; }
   /* the hero's two buttons side by side (v137): "Explore services" is the solid one */
-  .hero-ctas { display: flex; justify-content: center; align-items: center; gap: .9rem 1rem; flex-wrap: wrap; margin-top: 2.2rem; }
-  #hero .hero-ctas .pill { margin-top: 0; }
   .pill.solid { background: var(--text); color: var(--bg); border-color: var(--text); }
   .pill.solid:hover { color: #fff; border-color: #8fd3f4; }
-  #hero > .hero-bar { position: absolute; z-index: 2; left: max(6vw, calc((100% - 1200px) / 2)); right: max(6vw, calc((100% - 1200px) / 2)); top: calc(100svh - 112px);
-              display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255,.08); pointer-events: none; }
-  .hero-bar a { pointer-events: auto; }
   .hb-proof { display: grid; gap: .55rem; text-align: left; }
   .hb-proof .proof { margin: 0; font-size: .88rem; }
   .trust { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; list-style: none; }
   .trust li { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--muted); }
   .trust li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-2); flex: none; }
-  #hero .scrollcue { top: calc(100svh - 100px); bottom: auto; }
-  #hero .scrollcue .line { height: 44px; }
-  @media (max-width: 900px) {
-    #hero { padding: 84px 6vw 40px; }
-    #hero h1 { min-height: 4.4em; }
-    .hero-eyebrow .hide-sm { display: none; }
-    .hero-eyebrow { font-size: .62rem; letter-spacing: .12em; margin-bottom: 1.4rem; }
-    #hero > .hero-bar { top: auto; bottom: 2.2vh; flex-direction: column; align-items: flex-start; gap: .9rem; }
-  }
 
   /* the three questions beside the six warning signs */
   .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 3rem; margin-top: 2.4rem; align-items: start; }
@@ -687,44 +623,23 @@
      A hidden map of Melbourne (streets, the river, suburbs, businesses) sits behind the copy. You only see the parts
      your beam touches, and they glow for a moment after it moves on. Five "opportunities" are hidden in the map:
      hold the beam on one and it is found. Click (or tap) to send a pulse that lights everything for a second. */
-  #hero { cursor: none; }
-  #hero a, #hero button { cursor: pointer; }
-  #hero > #heroLens { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  #hero .hero-wrap { position: relative; z-index: 1; }
   #torch.off { opacity: 0; }
 
   /* a dark halo behind the copy, so the lit map never fights the words */
-  #hero h1, #hero .sub, #hero .proof, #hero .trust li { text-shadow: 0 0 22px #050b16, 0 0 10px #050b16, 0 0 3px #050b16; }
-  #hero h1 .grad { text-shadow: none; }
   /* the headline is read by torchlight (v140): every letter starts unseen, a soft light travels across the line, and each
      letter appears as the light reaches it and stays. Letters in a gradient word are hidden with visibility, not opacity,
      because the word's gradient is clipped to its letters and only visibility takes a letter out of that clip.
      The headline box is as tall as the tallest title, and each title sits in the middle of it, so the space above and
      below stays even whether a title runs to two lines or three. */
-  #hero h1#slot { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; }
-  #slot .slot-in { display: block; }
-  #slot span { transition: opacity .45s ease-out, text-shadow .6s ease-out; }
-  #slot span.hide { opacity: 0; }
-  #slot .grad > span.hide { visibility: hidden; }
-  #slot span.lit { text-shadow: 0 0 .3em rgba(143, 211, 244,.5); transition-duration: .08s; }
   .slot-torch { position: absolute; left: 0; top: 0; z-index: -1; width: 2.8em; height: 2.8em; margin: -1.4em 0 0 -1.4em; border-radius: 50%; pointer-events: none;
                 background: radial-gradient(closest-side, rgba(143, 211, 244,.15), rgba(91, 155, 230,.05) 55%, transparent); opacity: 0;
                 transition: transform .17s linear, opacity .5s ease; }
   .slot-torch.on { opacity: 1; }
   /* the backspace cursor, and letters taken away by it (gone at once, no fade) */
-  .slot-caret { position: absolute; left: 0; top: 0; width: .055em; height: 1em; border-radius: 2px; background: #8fd3f4; box-shadow: 0 0 12px rgba(143, 211, 244,.7);
-                opacity: 0; pointer-events: none; transition: opacity .2s; }
-  .slot-caret.on { opacity: 1; animation: caretBlink 1s steps(1) infinite; }
-  .slot-caret.typing { animation: none; }
   @keyframes caretBlink { 50% { opacity: 0; } }
-  #slot span.gone { opacity: 0; transition: none; }
-  #slot .grad > span.gone { visibility: hidden; }
-  html[data-theme="light"] .slot-caret { background: #1561ad; box-shadow: 0 0 10px rgba(21, 97, 173,.45); }
-  @media (max-width: 900px) { #hero .scrollcue { display: none; } }
 
   /* ---------- HERO LENS (v116): a calm aperture of thin rings, like the iris of an eye, drawn behind the copy.
      The rings are barely there until the torch passes over them; the whole lens leans slightly towards the cursor. ---------- */
-  #hero { background: radial-gradient(70% 55% at 50% 110%, rgba(21, 97, 173,.22), transparent 70%), var(--bg); }
 
   /* ---------- BEFORE YOU GET IN TOUCH (v118; answers always open since v136) ---------- */
   section.block.questions { background: radial-gradient(60% 50% at 50% 0%, rgba(21, 97, 173,.12), transparent 70%), #06080c; }
@@ -839,26 +754,9 @@
 
   /* ---------- v121: one background for the whole page, the hero rings spill into the next section ---------- */
   html, body { background: var(--bg); }
-  section.block, section.block.lift, section.block.navy, section.block.warm, section.block.finale, section.block.questions, section.block.explore, #hero { background: transparent; }
-  #hero { overflow: visible; z-index: 0; }
-  #hero > #heroLens { inset: 0 0 auto 0; height: 130%; }
+  section.block, section.block.lift, section.block.navy, section.block.warm, section.block.finale, section.block.questions, section.block.explore { background: transparent; }
 
   /* nav: theme switch sits beside the Contact pill */
-  .nav-end { justify-self: end; display: flex; align-items: center; gap: .7rem; }
-  .theme-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255, 255, 255,.75); background: transparent; color: var(--text);
-               display: grid; place-items: center; cursor: pointer; position: relative; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
-  .theme-btn:hover { box-shadow: 0 0 0 5px rgba(143, 211, 244,.12), 0 0 22px rgba(143, 211, 244,.35); }
-  .theme-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; position: absolute; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s; }
-  .theme-btn .i-moon { opacity: 0; transform: rotate(-60deg) scale(.5); }
-  html[data-theme="light"] .theme-btn .i-sun { opacity: 0; transform: rotate(60deg) scale(.5); }
-  html[data-theme="light"] .theme-btn .i-moon { opacity: 1; transform: none; }
-  nav.blue .theme-btn { border-color: rgba(255, 255, 255,.9); color: #fff; }
-  @media (max-width: 760px) {
-    nav { grid-template-columns: 1fr auto auto; }
-    .nav-end { gap: .5rem; }
-    .theme-btn { width: 40px; height: 40px; }
-  }
-  @media (max-width: 400px) { #navPill { padding: .55rem .85rem; gap: .7rem; font-size: .78rem; } }
 
   /* the light switch: the new theme spreads out from the button like a light being switched on */
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -879,25 +777,9 @@
 
   /* ---------- HERO LABEL (v122): a camera viewfinder. Corner brackets close in to "focus" on the words,
      a small reticle pulses, and a band of light sweeps across the text once (and again on hover). ---------- */
-  .hero-eyebrow.vf { position: relative; border: 0; border-radius: 0; background: none; padding: .7rem 1.4rem; gap: .9rem;
-                     font-size: .74rem; letter-spacing: .2em; color: var(--muted); --vc: rgba(143, 211, 244,.75); }
-  .hero-eyebrow.vf::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(var(--vc), var(--vc)) top left / 14px 1px no-repeat,    linear-gradient(var(--vc), var(--vc)) top left / 1px 14px no-repeat,
-      linear-gradient(var(--vc), var(--vc)) top right / 14px 1px no-repeat,   linear-gradient(var(--vc), var(--vc)) top right / 1px 14px no-repeat,
-      linear-gradient(var(--vc), var(--vc)) bottom left / 14px 1px no-repeat, linear-gradient(var(--vc), var(--vc)) bottom left / 1px 14px no-repeat,
-      linear-gradient(var(--vc), var(--vc)) bottom right / 14px 1px no-repeat,linear-gradient(var(--vc), var(--vc)) bottom right / 1px 14px no-repeat;
-    animation: vfFocus 1.4s cubic-bezier(.2,.8,.2,1) .3s both; transition: inset .45s cubic-bezier(.2,.8,.2,1); }
   @keyframes vfFocus { 0% { inset: -18px -34px; opacity: 0; } 55% { inset: -3px -6px; opacity: 1; } 75% { inset: 2px 3px; } 100% { inset: 0; opacity: 1; } }
-  .hero-eyebrow.vf:hover::before { inset: 3px 5px; }
   /* under the fixed label, the services the current headline speaks for (v141). Its height is kept even when it's empty
      (the first headline), so the headline never moves; it fades out and back in as the headlines change. */
-  .hero-svc { height: 1.5em; margin: -1.15rem 0 1.15rem; display: flex; align-items: center; justify-content: center; gap: .75rem;
-              font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); max-width: none;
-              opacity: 0; transform: translateY(-4px); transition: opacity .45s ease, transform .45s ease; }
-  .hero-svc.on { opacity: 1; transform: none; }
-  .hero-svc i { width: 4px; height: 4px; border-radius: 50%; background: var(--orange); flex: none; }
-  @media (max-width: 760px) { .hero-svc { font-size: .6rem; letter-spacing: .16em; gap: .55rem; margin: -.7rem 0 .9rem; } }
   .vf-ret { position: relative; width: 15px; height: 15px; flex: none; border: 1px solid var(--vc); border-radius: 50%; }
   .vf-ret::before, .vf-ret::after { content: ""; position: absolute; background: var(--vc); }
   .vf-ret::before { left: 50%; top: -4px; bottom: -4px; width: 1px; transform: translateX(-50%); }
@@ -908,11 +790,8 @@
   .vf-t { background: linear-gradient(100deg, var(--muted) 0 42%, var(--text) 50%, var(--muted) 58% 100%) 100% 0 / 260% 100%;
           -webkit-background-clip: text; background-clip: text; color: transparent; animation: vfSweep 1.6s ease 1.2s both; }
   .vf-t:nth-of-type(3) { animation-delay: 1.35s; } .vf-t:nth-of-type(4) { animation-delay: 1.5s; }
-  .hero-eyebrow.vf:hover .vf-t { animation: vfSweep 1.1s ease both; }
   @keyframes vfSweep { from { background-position: 0% 0; } to { background-position: 100% 0; } }
-  @media (max-width: 760px) { .hero-eyebrow.vf { font-size: .6rem; letter-spacing: .14em; gap: .6rem; padding: .6rem 1rem; } }
-  @media (prefers-reduced-motion: reduce) { .hero-eyebrow.vf::before, .vf-t, .vf-ret i { animation: none; } }
-  html[data-theme="light"] .hero-eyebrow.vf { --vc: rgba(21, 97, 173,.6); }
+  @media (prefers-reduced-motion: reduce) { .vf-t, .vf-ret i { animation: none; } }
 
   /* ---------- SERVICES (v122): a masonry wall of cards. Each card is lit by a beam in its own colour that follows the
      cursor, and the card's edge glows where the light touches it. Cards stack in a grid whose rows are tiny, so each
@@ -953,40 +832,7 @@
 
   /* ---------- NAV (v123): an editorial bar. Thin rules frame the row top and bottom, a divider separates the
      links from the actions, and Contact is a solid block flush with the right edge. Services opens a small menu. ---------- */
-  nav { padding: 12px 6vw; --rule: rgba(234, 243, 250,.28); }
-  nav::after { content: ""; position: absolute; left: 6vw; right: 6vw; top: 12px; bottom: 12px; pointer-events: none;
-               border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  nav > * { min-height: 48px; }
-  #logo { display: flex; align-items: center; }
-  .links { align-items: center; gap: 2.2rem; }
-  .links a { font-size: .95rem; }
-  .nav-end { gap: 0; align-self: stretch; padding-left: 1.1rem; border-left: 1px solid var(--rule); }
-  .theme-btn { border: 0; border-radius: 0; width: 46px; height: 48px; }
-  .theme-btn:hover { box-shadow: none; background: rgba(143, 211, 244,.1); }
-  .nav-cta { display: inline-flex; align-items: center; gap: .9rem; height: 48px; padding: 0 1.5rem; margin-left: .6rem; text-decoration: none;
-             background: var(--text); color: var(--bg); font: 500 .82rem/1 "Sora", sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
-             position: relative; overflow: hidden; isolation: isolate; transition: color .3s; }
-  .nav-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #1561ad, #2f80c9); transform: translateX(-101%); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-  .nav-cta:hover { color: #fff; } .nav-cta:hover::before { transform: none; }
-  .nav-cta .nc-txt { font-weight: inherit; } .nav-cta .nc-long { font-style: normal; }
-  .nav-cta span { transition: transform .25s; } .nav-cta:hover span { transform: translateX(3px); }
-  nav.blue { --rule: rgba(255, 255, 255,.35); }
-  nav.blue .nav-cta { background: #fff; color: #1561ad; }
-  nav.blue .nav-cta::before { background: #050b16; } nav.blue .nav-cta:hover { color: #fff; }
-  nav.blue .theme-btn:hover { background: rgba(255, 255, 255,.12); }
-  html[data-theme="light"] nav { --rule: rgba(19, 32, 46,.22); }
-  html[data-theme="light"] nav.blue { --rule: rgba(255, 255, 255,.4); }
   /* the Services menu: see mega.css */
-  @media (max-width: 760px) {
-    nav { padding: 10px 5vw; } nav::after { left: 5vw; right: 5vw; top: 10px; bottom: 10px; }
-    nav > * { min-height: 44px; }
-    .nav-end { padding-left: .4rem; }
-    .theme-btn { width: 40px; height: 44px; }
-    .nav-cta { height: 44px; padding: 0 .85rem; font-size: .66rem; letter-spacing: .1em; gap: .5rem; margin-left: .3rem; white-space: nowrap; }
-    .nav-cta span, .nav-cta .nc-long { display: none; }
-    .menu-btn { border-radius: 0; border: 0; border-left: 1px solid var(--rule); width: 44px; }
-    .nav-drop { display: none; }
-  }
 
   /* v124: feature cards carry a large outlined number; the beam fills it with the service colour */
   .sm-big { font: 600 clamp(4.5rem, 7vw, 6.5rem)/.9 "Sora", sans-serif; letter-spacing: -.04em; margin: -.3rem 0 .6rem -.2rem;
@@ -1223,19 +1069,6 @@
   @media (prefers-reduced-motion: reduce) { .sm-more, .sm-in > *, .sm-plus { transition: none; } }
 
   /* v128: tablets get the menu button too (the full row of links only fits from about 1080px) */
-  @media (min-width: 761px) and (max-width: 1080px) {
-    .links { display: none; }
-    nav { grid-template-columns: 1fr auto auto; gap: 0; }
-    .menu-btn { display: grid; place-content: center; gap: 6px; width: 48px; height: 48px; border: 0; border-left: 1px solid var(--rule); border-radius: 0; background: transparent; cursor: pointer; }
-    .menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--text); transition: transform .3s ease; }
-    .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
-    .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-    .mobile-menu { display: flex; flex-direction: column; position: absolute; left: 6vw; right: 6vw; top: calc(100% - 12px); padding: .6rem 1.4rem 1.2rem; background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 14px 24px rgba(0, 0, 0,.25); }
-    .mobile-menu[hidden] { display: none; }
-    .mobile-menu a { color: var(--text); text-decoration: none; font-family: "Sora", sans-serif; font-size: 1.2rem; padding: .8rem 0; border-bottom: 1px solid rgba(255, 255, 255,.12); }
-    .mobile-menu a:last-child { border-bottom: 0; }
-    .nav-drop { display: none; }
-  }
 
   /* ---------- SERVICES (v129): every card has its number in outline and a large icon. Opening a card swaps them:
      the icon glides into the number's place and lights up, the number shrinks into the corner. The torch fills
@@ -1295,8 +1128,7 @@
   html.mo .mo-split .mo-w { translate: 0 112%; rotate: 5deg; opacity: 0; transform-origin: 0 100%; }
   html.mo .mo-split.mo-in .mo-w { translate: none; rotate: none; opacity: 1; transition: translate .85s cubic-bezier(.3,.1,.2,1), rotate .85s cubic-bezier(.3,.1,.2,1), opacity .7s ease;
                             transition-delay: calc(var(--wi) * 50ms + var(--hb, 0ms) + 40ms); }
-  html.mo #hero .hero-wrap { translate: 0 calc(var(--hs, 0) * -120px); opacity: calc(1 - var(--hs, 0) * 1.2); }
-  @media (prefers-reduced-motion: reduce) { html.mo .mo-split .mo-w { translate: none; rotate: none; opacity: 1; transition: none; } html.mo #hero .hero-wrap { translate: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html.mo .mo-split .mo-w { translate: none; rotate: none; opacity: 1; transition: none; } }
 
   /* shared with the rest of the page */
   .vw-pts svg { width: 16px; height: 16px; flex: none; margin-top: .15em; fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }

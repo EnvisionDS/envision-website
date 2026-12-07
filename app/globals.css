@@ -5,6 +5,9 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+/* the site's design values: every colour, text size, corner and layout width, named once (styles/tokens.css) */
+@import "../styles/tokens.css";
+
 /* "block" and "visible" are the site's own class names (homepage sections, and the reveal on scroll), so Tailwind
    doesn't make utilities of them */
 @source not inline("block visible");

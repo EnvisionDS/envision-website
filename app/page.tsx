@@ -13,7 +13,7 @@
 */
 import type { Metadata } from "next";
 import Intro from "@/components/home/Intro";
-import HomeNav from "@/components/home/HomeNav";
+import SiteNav from "@/components/site/SiteNav";
 import CaseWindow from "@/components/home/CaseWindow";
 import ContactModal from "@/components/home/ContactModal";
 import Hero from "@/components/home/Hero";
@@ -31,7 +31,6 @@ import HomeScripts from "@/components/scripts/HomeScripts";
 import "@/lib/fonts/home";
 import "@/styles/home-base.css";
 import "@/styles/contact.css";
-import "@/styles/mega.css";
 import "@/styles/home.css";
 import "@/styles/home-light.css";
 import "@/styles/work.css";
@@ -62,7 +61,7 @@ export default function Home() {
       <a className="skip" href="#who">
         Skip to content
       </a>
-      <HomeNav />
+      <SiteNav onHome intro />
       <ContactModal />
       <CaseWindow />
       <Hero />
