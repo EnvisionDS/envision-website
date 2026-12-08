@@ -1,0 +1,143 @@
+/* Envision: the Services page's "Four areas, one system" (components/services/ServicesIndex.tsx), held on screen while
+   the page scrolls through it, the way the homepage's Who we are is (styles/who.css). Behind the words a 3D scene
+   follows the scroll (lib/client/grand-scenes.js, "areas"): four rings of light, one per area, each swinging round to
+   face you as its area is told, then lining up as one system. Built only from the design tokens in styles/tokens.css,
+   the section frame's label (styles/section.css) and the shared lit words and arrow link (styles/ui.css).
+
+     <section class="section section--bleed section--unnumbered service-story ix-story">     560vh tall: the scroll's length
+       <div class="service-story__pin">                                                      held on screen, one screen high
+         <div class="g-stage service-story__stage" data-scene="areas"></div>
+         <div class="service-story__veil"></div>
+         <div class="service-story__in">                                                     the words, in the page's column
+           <ol class="service-story__steps">
+             <li class="service-story__step ix-step on">
+               <p class="label section__label service-story__label [service-story__count]">01<span> / 04</span></p>
+               <span class="service-story__icon">icon</span>                                    on the four areas' steps
+               <h3 class="service-story__title">…</h3>
+               <p class="service-story__text">…</p>
+               <a class="arrow-link service-story__go" href="#web">See the 5 services <span>→</span></a>
+             </li> …
+           </ol>
+           <ol class="service-story__dots ix-story-dots"> <li class="on"></li> … </ol>
+         </div>
+       </div>
+     </section>
+
+   The script finds the section by "ix-story", the steps by "ix-step" and the dots by "ix-story-dots": it shows one
+   step at a time by giving it .on, and gives .on to each dot up to that step. With reduced motion the section is not
+   held: the steps stand one under the other, the dots go, and the scene rests with the rings lined up. */
+
+.service-story {
+  --service-story-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);   /* the page's column */
+  height: 560vh;
+}
+
+.service-story__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.service-story__pin > .service-story__stage { position: absolute; inset: 0; z-index: 0; }
+/* the ground laid over the left of the scene, where the words are */
+.service-story__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-ground) 80%, transparent) 0%, color-mix(in srgb, var(--color-ground) 35%, transparent) 36%, transparent 60%);
+}
+
+.service-story__in {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  padding-block: calc(var(--nav-height) + 4vh) 7vh;
+  padding-inline: max(var(--service-story-gutter), env(safe-area-inset-left, 0px)) max(var(--service-story-gutter), env(safe-area-inset-right, 0px));
+}
+
+/* ---- the steps: all in one grid cell, one shown at a time ---- */
+.service-story__steps { display: grid; align-items: center; margin: 0; padding: 0; list-style: none; }
+.service-story__step {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: start;
+  max-width: 34rem;
+  opacity: 0;
+  translate: 0 30px;
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.6s ease, translate 0.8s var(--ease-out), filter 0.6s ease;
+}
+.service-story__step.on { opacity: 1; translate: none; filter: none; pointer-events: auto; transition-delay: 0.1s; }
+
+.service-story .service-story__label { margin: 0 0 1.25rem; }
+/* an area's count, in the same look as above its group (styles/service-groups.css) */
+.service-story .service-story__count { gap: 0.5rem; color: var(--color-accent); font-size: var(--text-lg); letter-spacing: 0; }
+.service-story__count > span { color: var(--color-ink-faint); font-size: var(--text-xs); letter-spacing: 0.3em; }
+
+.service-story__icon {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
+  color: var(--color-accent);
+}
+.service-story__icon svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.service-story__title {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--color-ink);
+  font: 700 var(--text-4xl) / 1.02 var(--font-sans);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.service-story__text {
+  max-width: 40ch;
+  margin: 1.25rem 0 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-lg) / 1.6 var(--font-sans);
+}
+/* a soft shadow in the ground's colour keeps the words clear of the scene's light, as in Who we are */
+.service-story__title, .service-story__text { text-shadow: 0 0 24px var(--color-ground), 0 0 10px var(--color-ground); }
+.service-story__title .grad { text-shadow: none; }
+
+.service-story__go { margin-top: 0.75rem; }
+
+/* ---- the dots: how far through the six steps ---- */
+.service-story__dots { display: flex; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.service-story__dots li { width: 2.75rem; height: 2px; background: var(--color-line-strong); transition: background-color 0.4s; }
+.service-story__dots li.on { background: var(--color-accent); }
+
+/* one column: the scene sits above the words, so the steps sit at the foot of the screen over a veil from below */
+@media (max-width: 959.98px) {
+  .service-story__steps { align-items: end; padding-bottom: 2rem; }
+  .service-story__veil {
+    background: linear-gradient(0deg, color-mix(in srgb, var(--color-ground) 88%, transparent) 0%, color-mix(in srgb, var(--color-ground) 45%, transparent) 42%, transparent 64%);
+  }
+}
+@media (max-width: 479.98px) {
+  .service-story__text { font-size: var(--text-base); }
+  .service-story__icon { width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; }
+  .service-story__dots li { width: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-story { height: auto; }
+  .service-story__pin { position: relative; height: auto; }
+  .service-story__in { padding-block: 12vh; }
+  .service-story__steps { gap: 3.5rem; padding-bottom: 0; }
+  .service-story__step { grid-area: auto; opacity: 1; translate: none; filter: none; pointer-events: auto; transition: none; }
+  .service-story__dots { display: none; }
+}

@@ -1,0 +1,192 @@
+/* Envision: the Services page's four service areas (components/services/ServicesIndex.tsx): four cards beside the
+   first screen's words, and the bar they turn into, which stays under the nav bar while the groups of services scroll
+   by. Built only from the design tokens in styles/tokens.css; each card is the shared card (.card card--link in
+   styles/ui.css) with its cursor light (.beam).
+
+     <nav class="ix-jump service-areas" aria-label="Service areas">
+       <a class="ix-jump-a service-areas__card card card--link beam" href="#web">
+         <span class="service-areas__icon">icon</span>
+         <b class="service-areas__name">Web Design &amp; Development</b>
+         <small class="service-areas__count">5 services</small>
+         <span class="service-areas__go" aria-hidden="true">arrow</span>
+       </a> …
+     </nav>
+     …
+     <div class="service-groups">
+       <div class="ix-bar service-bar" id="ixBar">
+         <div class="shell service-bar__row">
+           <a class="service-bar__link" href="#web"> icon <span>Web Design &amp; Development</span> </a> …
+         </div>
+       </div>
+       … the four groups (styles/service-groups.css) …
+     </div>
+
+   lib/client/services-index.js finds the cards by "ix-jump" and "ix-jump-a" and the bar by its id. As the page scrolls
+   past the cards it sets html.ix-morph, makes a stand-in for each card (.ix-ghost, fixed to the screen, holding a copy
+   of the card's face, .ixg-card, and of its link in the bar, .ixg-link) and moves it from the card to the link, the
+   card's face fading out and the link's fading in. Meanwhile the cards hide (.gone), the bar's ground fades in (--bp)
+   and its links show once the stand-ins arrive (.merged). It marks the group being read with .on. */
+
+/* ---- the four cards ---- */
+.service-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+/* the card and the copy of its face inside a stand-in share one layout */
+.service-areas__card,
+.ixg-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  align-content: start;
+  gap: 0.35rem;
+  min-height: 11rem;
+  padding: 1.5rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.service-areas__card { position: relative; }
+/* over the first screen's scene the card's surface is a little more solid than the shared card's, so the light behind
+   never runs through the words */
+.service-areas .service-areas__card { background: color-mix(in srgb, var(--color-raised) 88%, transparent); }
+.service-areas .service-areas__card:hover { background: var(--color-raised); }
+
+.service-areas__icon {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-control);
+  color: var(--color-accent);
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.service-areas__icon svg { width: 1.3rem; height: 1.3rem; }
+
+.service-areas__name {
+  display: block;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.service-areas__count {
+  display: block;
+  color: var(--color-ink-faint);
+  font: 400 var(--text-sm) / 1.4 var(--font-sans);
+}
+
+/* the arrow in the corner points down the page, to the group */
+.service-areas__go {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: var(--color-ink-faint);
+  transition: transform 0.25s var(--ease-out), color 0.25s;
+}
+.service-areas__go svg { display: block; width: 1.1rem; height: 1.1rem; transform: rotate(90deg); }
+
+.service-areas__card:hover .service-areas__icon { border-color: var(--color-brand); background: var(--color-brand); color: var(--color-on-brand); }
+.service-areas__card:hover .service-areas__go { color: var(--color-accent); transform: translateY(3px); }
+
+/* the line icons in the cards, the bar and the stand-ins */
+.service-areas svg,
+.service-bar svg,
+.ix-ghost svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- the bar that follows the groups down the page ---- */
+.service-groups { position: relative; }
+
+.service-bar { position: sticky; top: var(--nav-height); z-index: 9; }
+/* its ground: the see-through ground of the nav bar once the page has scrolled */
+.service-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-block: 1px solid var(--color-line);
+  background: var(--color-glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: var(--bp, 1);
+}
+.service-bar__row {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding-block: 0.5rem;
+  scrollbar-width: none;
+}
+.service-bar__row::-webkit-scrollbar { display: none; }
+
+/* a link in the bar, and the copy of it inside a stand-in */
+.service-bar__link,
+.ixg-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--radius-control);
+  color: var(--color-ink-soft);
+  font: 500 var(--text-sm) / 1.2 var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.service-bar__link { position: relative; transition: color 0.25s, background-color 0.25s, box-shadow 0.25s; }
+.service-bar__link svg,
+.ixg-link svg { flex: none; width: 1.05rem; height: 1.05rem; color: var(--color-accent); }
+.service-bar__link:hover { background: var(--color-hover); color: var(--color-ink); }
+.service-bar__link:focus-visible { outline: 2px solid var(--color-glow); outline-offset: -2px; }
+/* the group being read: lit, with a line under it like the nav bar's current page */
+.service-bar__link.on { background: var(--color-hover); color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-glow); }
+.service-bar__link.on svg { color: var(--color-glow); }
+
+/* ---- the journey from the cards to the bar (lib/client/services-index.js) ---- */
+.ix-morph .service-bar:not(.merged) .service-bar__link { visibility: hidden; }
+.service-areas.gone .service-areas__card { opacity: 0; pointer-events: none; }
+
+.ix-ghost {
+  position: fixed;
+  z-index: 9;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: var(--radius-surface);
+}
+.ix-ghost.on { display: block; }
+/* the card's own surface, fading out as the stand-in reaches the bar */
+.ix-ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-line);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-raised) 88%, transparent);
+  opacity: var(--fo);
+}
+.ix-ghost .ixg-card { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.ix-ghost .ixg-card .service-areas__icon { margin-bottom: 1rem; }
+.ixg-link { position: absolute; top: 0; bottom: 0; left: 0; display: flex; }
+
+/* ---- smaller screens ---- */
+@media (max-width: 479.98px) {
+  .service-areas { gap: 0.75rem; }
+  .service-areas__card, .ixg-card { min-height: 9rem; padding: 1.1rem; }
+  .service-areas__icon { width: 2.5rem; height: 2.5rem; margin-bottom: 0.75rem; }
+  .ix-ghost .ixg-card .service-areas__icon { margin-bottom: 0.75rem; }
+  .service-areas__name { font-size: var(--text-base); }
+  .service-areas__go { top: 1.1rem; right: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-areas__icon, .service-areas__go, .service-bar__link { transition: none; }
+  .service-areas__card:hover .service-areas__go { transform: none; }
+}

@@ -4,14 +4,28 @@ import Icon from "@/components/site/Icon";
 import { GROUPS, MENU_FOOT } from "@/lib/menu";
 import { SERVICE_BY_KEY } from "@/lib/services";
 import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
 import "@/styles/page-hero.css";
+import "@/styles/service-areas.css";
+import "@/styles/service-groups.css";
+import "@/styles/service-story.css";
+import "@/styles/service-chip.css";
+import "@/styles/service-goals.css";
+import "@/styles/service-bundles.css";
+import "@/styles/how-steps.css";
 
 // The Services page (/services, from Services in the nav): every service in the menu, by group, then ways in by goal,
-// services that work well together, how working with us goes, and a call to book. The look is in styles/services-index.css;
-// the sticky bar that follows the groups is lib/client/services-index.js.
+// services that work well together, how working with us goes, and a call to book. Each part's look is in its own
+// stylesheet, imported above (styles/service-*.css, styles/how-steps.css); the four areas that turn into the bar above
+// the groups are lib/client/services-index.js, and the scene held on screen is lib/client/grand-scenes.js ("areas").
+//
+// The page's sections are not numbered: the one count on the page is the four service areas' ("01 / 04"), shown the
+// same way above each group and in the steps of "Four areas, one system".
 
 const ARROW = <path d="M5 12h14M13 6l6 6-6 6" />;
 const total = GROUPS.reduce((n, g) => n + g.items.length, 0);
+const pad = (n: number) => String(n).padStart(2, "0");
 
 // a goal a customer might come with, and the services that answer it (keys from lib/services.tsx)
 const GOALS: { goal: string; text: string; keys: string[] }[] = [
@@ -52,12 +66,16 @@ const HOW: { title: string; text: string }[] = [
   { title: "We measure and improve", text: "We look at what's working, report back, and adjust from there." },
 ];
 
+// a service as a row that links to its page (styles/service-chip.css), in the goals and the bundles alike
 function Chip({ k }: { k: string }) {
   const s = SERVICE_BY_KEY[k];
   return (
-    <a className="ix-chip" href={s.href} style={{ "--c": s.color }}>
+    <a className="service-chip" href={s.href} style={{ "--c": s.color }}>
       <Icon>{s.icon}</Icon>
-      {s.name}
+      <span className="service-chip__name">{s.name}</span>
+      <span className="service-chip__go" aria-hidden="true">
+        <Icon>{ARROW}</Icon>
+      </span>
     </a>
   );
 }
@@ -96,15 +114,16 @@ export default function ServicesIndex() {
             </p>
             <Calls href="/contact" className="page-hero__actions" />
           </div>
-          <nav className="ix-jump" aria-label="Service areas">
+          {/* the four areas (styles/service-areas.css); lib/client/services-index.js turns them into the bar below */}
+          <nav className="ix-jump service-areas" aria-label="Service areas">
             {GROUPS.map((g) => (
-              <a href={`#${g.id}`} className="ix-jump-a beam" style={{ "--c": g.color }} key={g.id}>
-                <span className="ix-jump-ico">
+              <a href={`#${g.id}`} className="ix-jump-a service-areas__card card card--link beam" style={{ "--c": g.color }} key={g.id}>
+                <span className="service-areas__icon">
                   <Icon>{g.icon}</Icon>
                 </span>
-                <b>{g.name}</b>
-                <small>{`${g.items.length} services`}</small>
-                <span className="ix-jump-go" aria-hidden="true">
+                <b className="service-areas__name">{g.name}</b>
+                <small className="service-areas__count">{`${g.items.length} services`}</small>
+                <span className="service-areas__go" aria-hidden="true">
                   <Icon>{ARROW}</Icon>
                 </span>
               </a>
@@ -114,114 +133,117 @@ export default function ServicesIndex() {
       </section>
 
       {/* the groups, with a bar that stays at the top while they scroll by, showing which one you're in */}
-      <div className="ix-groups">
-      <div className="ix-bar" id="ixBar">
-        <div className="wrap ix-bar-in">
-          {GROUPS.map((g) => (
-            <a href={`#${g.id}`} style={{ "--c": g.color }} key={g.id}>
-              <Icon>{g.icon}</Icon>
-              <span>{g.name}</span>
-            </a>
-          ))}
+      <div className="service-groups">
+        <div className="ix-bar service-bar" id="ixBar">
+          <div className="shell service-bar__row">
+            {GROUPS.map((g) => (
+              <a className="service-bar__link" href={`#${g.id}`} style={{ "--c": g.color }} key={g.id}>
+                <Icon>{g.icon}</Icon>
+                <span>{g.name}</span>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* each group: a heading across the page with a line drawing in under it, then its services as a bento, the first
-          one larger (on the left, then the right, group by group) */}
-      {GROUPS.map((g, gi) => {
-        const [lead, ...rest] = g.items;
-        return (
-          <section className="band ix-group" id={g.id} style={{ "--c": g.color }} aria-labelledby={`${g.id}-h`} key={g.id}>
-            <div className="wrap">
-              <header className="ix-gh rv">
-                <span className="ix-group-ico" aria-hidden="true">
+        {/* each group (styles/service-groups.css): its count, icon and name with a line drawing in under them, then its
+            services as a bento, the first one larger (on the left, then the right, group by group) */}
+        {GROUPS.map((g, gi) => (
+          <section className="section section--unnumbered service-group" id={g.id} style={{ "--c": g.color }} aria-labelledby={`${g.id}-h`} key={g.id}>
+            <header className="sec-head rv service-group__head">
+              <span className="label section__label service-group__count">
+                {pad(gi + 1)}
+                <span aria-hidden="true">{` / ${pad(GROUPS.length)}`}</span>
+              </span>
+              <div className="service-group__name">
+                <span className="service-group__icon" aria-hidden="true">
                   <Icon>{g.icon}</Icon>
                 </span>
-                <span className="ix-group-n">
-                  {String(gi + 1).padStart(2, "0")}
-                  <span aria-hidden="true">{` / ${String(GROUPS.length).padStart(2, "0")}`}</span>
-                </span>
-                <h2 id={`${g.id}-h`}>{g.name}</h2>
-                <p>{g.summary}</p>
-                <span className="ix-gh-rule" aria-hidden="true"></span>
-              </header>
-              <ul className={`ix-bento${gi % 2 ? " ix-flip" : ""}`}>
-                {[lead, ...rest].map((k, i) => {
-                  const s = SERVICE_BY_KEY[k];
-                  return (
-                    <li className={i === 0 ? "ix-feat" : undefined} key={k}>
-                      <a className="ix-card beam rv" href={s.href}>
-                        <span className="ix-card-top">
-                          <span className="ix-svc-ico">
-                            <Icon>{s.icon}</Icon>
-                          </span>
-                          <span className="ix-svc-go" aria-hidden="true">
-                            <Icon>{ARROW}</Icon>
-                          </span>
+                <h2 className="section__title service-group__title" id={`${g.id}-h`}>
+                  {g.name}
+                </h2>
+              </div>
+              <p className="section__lead service-group__lead">{g.summary}</p>
+              <span className="service-group__rule" aria-hidden="true"></span>
+            </header>
+            <ul className={`service-bento${gi % 2 ? " service-bento--flip" : ""}`}>
+              {g.items.map((k, i) => {
+                const s = SERVICE_BY_KEY[k];
+                return (
+                  <li className={`service-bento__item${i === 0 ? " service-bento__item--lead" : ""}`} key={k}>
+                    <a className="service-card card card--link beam rv" href={s.href}>
+                      <span className="service-card__top">
+                        <span className="service-card__icon">
+                          <Icon>{s.icon}</Icon>
                         </span>
-                        <b>{s.name}</b>
-                        <span className="ix-card-d">{s.description}</span>
-                        <small>
-                          <em>Best for</em> {s.bestFor.replace(/ Not sure\?.*$/, "")}
-                        </small>
-                        {i === 0 ? (
-                          <span className="ix-card-mark" aria-hidden="true">
-                            <Icon>{s.icon}</Icon>
-                          </span>
-                        ) : null}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+                        <span className="service-card__go" aria-hidden="true">
+                          <Icon>{ARROW}</Icon>
+                        </span>
+                      </span>
+                      <b className="service-card__name">{s.name}</b>
+                      <span className="service-card__text">{s.description}</span>
+                      <small className="service-card__for">
+                        <em className="service-card__for-label">Best for</em> {s.bestFor.replace(/ Not sure\?.*$/, "")}
+                      </small>
+                      {i === 0 ? (
+                        <span className="service-card__mark" aria-hidden="true">
+                          <Icon>{s.icon}</Icon>
+                        </span>
+                      ) : null}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
-        );
-      })}
+        ))}
       </div>
 
-      {/* how the four areas fit together: held on screen while the visitor scrolls through it; four rings of light, one
-          per area, each swinging round to face you in turn as its area is told, then lining up as one system
-          (lib/client/grand-scenes.js, "areas") */}
-      <section className="ix-story" aria-labelledby="ix-story-h">
-        <div className="ix-story-pin">
-          <div className="g-stage ix-story-stage" data-scene="areas" aria-hidden="true"></div>
-          <div className="ix-story-veil" aria-hidden="true"></div>
-          <div className="wrap ix-story-in">
-            <ol className="ix-steps">
-              <li className="ix-step on">
-                <p className="label">How it fits together</p>
-                <h2 id="ix-story-h" className="ix-sh">
-                  Four areas, <em>one system.</em>
+      {/* how the four areas fit together (styles/service-story.css): held on screen while the visitor scrolls through it;
+          four rings of light, one per area, each swinging round to face you in turn as its area is told, then lining up
+          as one system (lib/client/grand-scenes.js, "areas", finds the steps and dots by ix-story, ix-step and
+          ix-story-dots) */}
+      <section className="section section--bleed section--unnumbered service-story ix-story" aria-labelledby="ix-story-h">
+        <div className="service-story__pin">
+          <div className="g-stage service-story__stage" data-scene="areas" aria-hidden="true"></div>
+          <div className="service-story__veil" aria-hidden="true"></div>
+          <div className="service-story__in">
+            <ol className="service-story__steps">
+              <li className="service-story__step ix-step on">
+                <p className="label section__label service-story__label">How it fits together</p>
+                <h2 id="ix-story-h" className="service-story__title">
+                  Four areas, <em className="grad">one system.</em>
                 </h2>
-                <p>Each area does its own job. Scroll on to see what each one brings, and how they work together.</p>
+                <p className="service-story__text">Each area does its own job. Scroll on to see what each one brings, and how they work together.</p>
               </li>
               {GROUPS.map((g, i) => (
-                <li className="ix-step" style={{ "--c": g.color }} key={g.id}>
-                  <p className="label">{`${String(i + 1).padStart(2, "0")} / ${String(GROUPS.length).padStart(2, "0")}`}</p>
-                  <span className="ix-step-ico" aria-hidden="true">
+                <li className="service-story__step ix-step" style={{ "--c": g.color }} key={g.id}>
+                  <p className="label section__label service-story__label service-story__count">
+                    {pad(i + 1)}
+                    <span>{` / ${pad(GROUPS.length)}`}</span>
+                  </p>
+                  <span className="service-story__icon" aria-hidden="true">
                     <Icon>{g.icon}</Icon>
                   </span>
-                  <h3 className="ix-sh">{g.name}</h3>
-                  <p>{g.summary}</p>
-                  <a className="ix-step-go" href={`#${g.id}`}>
+                  <h3 className="service-story__title">{g.name}</h3>
+                  <p className="service-story__text">{g.summary}</p>
+                  <a className="arrow-link service-story__go" href={`#${g.id}`}>
                     {`See the ${g.items.length} services `}
                     <span aria-hidden="true">&rarr;</span>
                   </a>
                 </li>
               ))}
-              <li className="ix-step">
-                <p className="label">Together</p>
-                <h3 className="ix-sh">
-                  Strongest <em>together.</em>
+              <li className="service-story__step ix-step">
+                <p className="label section__label service-story__label">Together</p>
+                <h3 className="service-story__title">
+                  Strongest <em className="grad">together.</em>
                 </h3>
-                <p>
+                <p className="service-story__text">
                   A website that&apos;s easy to find, marketing that brings people to it, follow-up that never forgets, and a plan
                   holding it all in line.
                 </p>
               </li>
             </ol>
-            <ol className="ix-story-dots" aria-hidden="true">
+            <ol className="service-story__dots ix-story-dots" aria-hidden="true">
               <li className="on"></li>
               {GROUPS.map((g) => (
                 <li key={g.id}></li>
@@ -232,88 +254,88 @@ export default function ServicesIndex() {
         </div>
       </section>
 
-      {/* ways in by goal, for anyone who knows the problem but not the service */}
-      <section className="band" aria-labelledby="goal-h">
-        <div className="wrap">
-          <div className="sec-head rv">
-            <p className="label">Start with your goal</p>
-            <h2 id="goal-h">Not sure what you need? Start with what you want to change</h2>
-          </div>
-          <ul className="ix-goals rv">
-            {GOALS.map((x) => (
-              <li className="ix-goal beam" key={x.goal}>
-                <b>{x.goal}</b>
-                <p>{x.text}</p>
-                <span className="ix-goal-for">Try</span>
-                <span className="ix-chips">
-                  {x.keys.map((k) => (
-                    <Chip k={k} key={k} />
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="ix-finder rv">
-            {`Still not sure? ${MENU_FOOT.text.replace(/^Not sure where to start\? /, "")} `}
-            <a href={`/#${MENU_FOOT.anchor}`} data-home="">
-              {`${MENU_FOOT.link} `}
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </p>
+      {/* ways in by goal, for anyone who knows the problem but not the service (styles/service-goals.css) */}
+      <section className="section section--unnumbered" aria-labelledby="goal-h">
+        <div className="sec-head rv">
+          <p className="label section__label">Start with your goal</p>
+          <h2 className="section__title" id="goal-h">
+            Not sure what you need? Start with what you want to change
+          </h2>
+        </div>
+        <ul className="service-goals rv">
+          {GOALS.map((x) => (
+            <li className="service-goals__card card beam" key={x.goal}>
+              <b className="service-goals__title">{x.goal}</b>
+              <p className="service-goals__text">{x.text}</p>
+              <span className="service-goals__try tag">Try</span>
+              <span className="service-goals__links">
+                {x.keys.map((k) => (
+                  <Chip k={k} key={k} />
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="service-goals__more rv">
+          {`Still not sure? ${MENU_FOOT.text.replace(/^Not sure where to start\? /, "")} `}
+          <a className="arrow-link" href={`/#${MENU_FOOT.anchor}`} data-home="">
+            {`${MENU_FOOT.link} `}
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </p>
+      </section>
+
+      {/* services that are often taken together (styles/service-bundles.css) */}
+      <section className="section section--unnumbered" aria-labelledby="bun-h">
+        <div className="sec-head rv">
+          <p className="label section__label">Better together</p>
+          <h2 className="section__title" id="bun-h">
+            Services that work well side by side
+          </h2>
+          <p className="section__lead">Each service stands on its own, but a few are often taken together because each makes the others work harder.</p>
+        </div>
+        <div className="service-bundles">
+          {BUNDLES.map((b) => (
+            <article className="service-bundles__card card beam rv" key={b.title}>
+              <h3 className="service-bundles__title">{b.title}</h3>
+              <p className="service-bundles__text">{b.text}</p>
+              <div className="service-bundles__stack">
+                {b.keys.map((k, i) => (
+                  <span className="service-bundles__row" key={k}>
+                    {i > 0 ? (
+                      <span className="service-bundles__plus" aria-hidden="true">
+                        +
+                      </span>
+                    ) : null}
+                    <Chip k={k} />
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* services that are often taken together */}
-      <section className="band" aria-labelledby="bun-h">
-        <div className="wrap">
-          <div className="sec-head rv">
-            <p className="label">Better together</p>
-            <h2 id="bun-h">Services that work well side by side</h2>
-            <p className="sec-intro">Each service stands on its own, but a few are often taken together because each makes the others work harder.</p>
-          </div>
-          <div className="ix-bundles">
-            {BUNDLES.map((b) => (
-              <article className="ix-bundle beam rv" key={b.title}>
-                <h3>{b.title}</h3>
-                <p>{b.text}</p>
-                <div className="ix-stack">
-                  {b.keys.map((k, i) => (
-                    <span className="ix-stack-row" key={k}>
-                      {i > 0 ? (
-                        <span className="ix-plus" aria-hidden="true">
-                          +
-                        </span>
-                      ) : null}
-                      <Chip k={k} />
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+      {/* how working with us goes: a row of steps, so its opening is centred over it (styles/how-steps.css) */}
+      <section className="section section--unnumbered section--centred" aria-labelledby="how-h">
+        <div className="sec-head rv">
+          <p className="label section__label">Working with us</p>
+          <h2 className="section__title" id="how-h">
+            What happens after you get in touch
+          </h2>
         </div>
+        <ol className="how-steps rv">
+          {HOW.map((h, i) => (
+            <li className="how-steps__step" key={h.title} style={{ "--i": i }}>
+              <span className="how-steps__number">{pad(i + 1)}</span>
+              <b className="how-steps__title">{h.title}</b>
+              <p className="how-steps__text">{h.text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* how working with us goes */}
-      <section className="band" aria-labelledby="how-h">
-        <div className="wrap">
-          <div className="sec-head center rv">
-            <p className="label">Working with us</p>
-            <h2 id="how-h">What happens after you get in touch</h2>
-          </div>
-          <ol className="ix-how rv">
-            {HOW.map((h, i) => (
-              <li key={h.title} style={{ "--i": i }}>
-                <span className="ix-how-n">{String(i + 1).padStart(2, "0")}</span>
-                <b>{h.title}</b>
-                <p>{h.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <ClosingCall text="Tell us what you&apos;re working on and we&apos;ll point you to the services that will make the biggest difference first." contact />
+      <ClosingCall text="Tell us what you&apos;re working on and we&apos;ll point you to the services that will make the biggest difference first." contact numbered={false} />
     </main>
   );
 }
