@@ -112,6 +112,11 @@
   font: 400 var(--text-lg) / 1.55 var(--font-sans);
 }
 
+/* the box the other pages keep a section's opening in (.sec-head, see the top of this file): it sets the space under
+   the opening, before the section's own content */
+.section .sec-head { display: block; margin: 0 0 2.5rem; }
+.section .sec-head > :last-child { margin-bottom: 0; }
+
 .section--finale .section__label { justify-content: center; }
 .section--finale .section__title { margin-inline: auto; font-size: var(--text-5xl); line-height: 0.98; }
 .section--finale .section__lead { margin-inline: auto; }
