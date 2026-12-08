@@ -12,6 +12,10 @@
    ================================================================
 */
 import type { Metadata } from "next";
+// the page's base (styles/base.css): what every element starts from; each part's own stylesheet, imported by its
+// component, builds on it
+import "@/lib/fonts/home";
+import "@/styles/base.css";
 import Intro from "@/components/home/Intro";
 import SiteNav from "@/components/site/SiteNav";
 import Torch from "@/components/site/Torch";
@@ -29,12 +33,6 @@ import ContactSection from "@/components/home/ContactSection";
 import BackToTop from "@/components/home/BackToTop";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeScripts from "@/components/scripts/HomeScripts";
-import "@/lib/fonts/home";
-import "@/styles/home-base.css";
-import "@/styles/home.css";
-import "@/styles/home-light.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
 
 export const metadata: Metadata = {
   title: "Envision Digital",
