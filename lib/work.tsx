@@ -42,11 +42,13 @@ export const CASES: Case[] = [
     sector: "NDIS, aged care and allied health",
     place: "Melbourne",
     color: "#1f9d57",
+    // their logo is the mark and the name in type; its two colours are EdenCare's own, part of their artwork like the
+    // image logos below (it sits on a light plate in both themes, styles/our-work.css)
     logo: (
-      <span className="logo-eden">
+      <span className="logo-eden" style={{ color: "#1d2a22" }}>
         <img src="/img/work/eden-mark.svg" alt="" width="34" height="25" />
         <span>
-          Eden<b>Care</b>
+          Eden<b style={{ color: "#008037" }}>Care</b>
         </span>
       </span>
     ),

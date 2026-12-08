@@ -176,39 +176,7 @@
 
   /* ---------- OUR WORK: one card per client site. The top of each card is a little browser window
      (three dots, the address bar) with the client's own headline set inside it, rather than a screenshot. ---------- */
-  .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.4rem; margin-top: 2.4rem; }
-  .proj { border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); overflow: hidden; display: flex; flex-direction: column;
-          text-decoration: none; color: inherit; transition: border-color .3s, transform .3s; }
-  .proj:hover { border-color: rgba(143, 211, 244,.5); transform: translateY(-3px); }
-  .proj .win { margin: 1.2rem 1.2rem 0; border-radius: 12px 12px 0 0; border: 1px solid #1b2737; border-bottom: 0; overflow: hidden; }
-  .proj .bar { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; background: #101720; }
-  .proj .bar i { width: 8px; height: 8px; border-radius: 50%; background: #25354c; }
-  .proj .bar span { margin-left: .6rem; flex: 1; font-size: .72rem; color: var(--muted); background: #090d13; border-radius: 6px; padding: .3rem .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .proj .shot { height: 190px; padding: 1.6rem 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; gap: .7rem; position: relative;
-                background: radial-gradient(120% 90% at 100% 0%, rgba(21, 97, 173,.45), transparent 60%), linear-gradient(160deg, #0e1a2b, #0b1018); }
-  .proj .shot b { font-family: "Sora", sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; color: #fff; max-width: 22ch; }
-  .proj .shot em { font-style: normal; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); }
-  .proj .body { padding: 1.4rem 1.6rem 1.6rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
-  .proj .tag { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); }
-  .proj h3 { font-size: 1.3rem; font-weight: 500; }
-  .proj p { font-size: .95rem; flex: 1; }
-  .proj ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
-  .proj li { font-size: .78rem; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .7rem; }
-  .proj .visit { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent-2); font-size: .92rem; margin-top: .4rem; }
-  .proj .visit span { transition: transform .2s; } .proj:hover .visit span { transform: translate(2px, -2px); }
   /* ---------- REVIEWS: one card per client. Until a real review is supplied, a card is an empty, dashed slot. ---------- */
-  .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin-top: 2.4rem; }
-  .review { border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem; background: var(--bg-2); display: flex; flex-direction: column; gap: 1.1rem; }
-  .review .stars { display: flex; gap: .2rem; color: var(--orange); font-size: 1.05rem; letter-spacing: .05em; }
-  .review blockquote { font-family: "Sora", sans-serif; font-weight: 400; font-size: 1.08rem; line-height: 1.5; color: var(--text); flex: 1; }
-  .review .who { display: flex; align-items: center; gap: .8rem; }
-  .review .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: "Sora", sans-serif; font-weight: 600; font-size: .9rem;
-                background: linear-gradient(135deg, #3d5a80, #8fd3f4); color: #fff; flex: none; }
-  .review .who b { display: block; font-weight: 500; color: var(--text); font-size: .95rem; }
-  .review .who span { font-size: .85rem; color: var(--muted); }
-  .review.slot { border-style: dashed; background: transparent; }
-  .review.slot .stars { color: #293b55; }
-  .review.slot blockquote { color: var(--muted); font-style: italic; }
 
   /* ---------- A COLOUR PER SERVICE: --c is set once per service (same order in the carousel and the list below),
      and the number, icon tile, accent bar, bullets, "Best for" box and open button all take it. ---------- */   /* website: brand blue */   /* SEO: mint */   /* paid ads */   /* social */   /* conversion */   /* email & CRM */   /* automation */   /* location: coral */
@@ -346,10 +314,6 @@
   /* location: the free snapshot gets its own button */
 
   /* Our work: client sites, then the example stories, then reviews, as one proof section */
-  .proof-sub { margin-top: 4.5rem; scroll-margin-top: 90px; }
-  .proof-sub h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 500; letter-spacing: -0.02em; }
-  .proof-sub p { margin-top: .6rem; font-size: .98rem; }
-  #work .reviews { margin-top: 1.8rem; }
 
   /* contact: book (opens the enquiry pop-up) or call */
   .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }   /* the space its buttons used to carry (ENV-461) */
