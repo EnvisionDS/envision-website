@@ -2041,87 +2041,87 @@ export const SERVICES: Service[] = [
     bestFor:
       "Choosing a first premises, weighing up a second location, or deciding which nearby areas to advertise in first.",
     extra: (
-      <section className="band" aria-labelledby="loc-h">
-        <div className="wrap">
-          <div className="sec-head rv">
-            <p className="label">In detail</p>
-            <h2 id="loc-h">Who it suits, what we look at, what you get</h2>
-          </div>
-          <div className="cols rv">
-            <div className="col beam">
-              <h3>Who it is for</h3>
-              <ul>
-                <li>Cafes and restaurants</li>
-                <li>Clinics and allied health providers</li>
-                <li>Gyms and fitness studios</li>
-                <li>Retail stores</li>
-                <li>Service-based businesses</li>
-                <li>Franchises</li>
-                <li>New business owners choosing their first location</li>
-                <li>Existing businesses looking to expand</li>
-              </ul>
-            </div>
-            <div className="col beam">
-              <h3>What we look at</h3>
-              <ul>
-                <li>Customer demographics</li>
-                <li>Nearby competitors</li>
-                <li>Local demand</li>
-                <li>Suburb and area trends</li>
-                <li>Accessibility and visibility</li>
-                <li>Search behaviour</li>
-                <li>Opportunity gaps</li>
-                <li>Local marketing potential</li>
-              </ul>
-            </div>
-            <div className="col beam">
-              <h3>What you receive</h3>
-              <ul>
-                <li>Location opportunity summary</li>
-                <li>Competitor and area insights</li>
-                <li>Suburb or area comparison</li>
-                <li>Recommended target areas</li>
-                <li>Marketing recommendations based on the location insights</li>
-              </ul>
-            </div>
-          </div>
-          <div className="snap beam rv">
-            <div>
-              <p className="label">Free offer · No cost, no obligation</p>
-              <h3>Get a free Location Strategy snapshot for your area.</h3>
-              <p>
-                Book a strategy call and we will put together a focused snapshot of your local market: where the
-                opportunity is, who your competitors are, and which areas are worth targeting first. You keep it whether
-                you proceed with us or not.
-              </p>
-            </div>
-            <ul className="incl tight">
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Suburb and area opportunity summary</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Nearby competitor overview</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Local demand and search behaviour</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                <span>Recommended target areas</span>
-              </li>
+      <section className="section" aria-labelledby="loc-h">
+        <div className="sec-head rv">
+          <p className="label section__label">In detail</p>
+          <h2 className="section__title" id="loc-h">
+            Who it suits, what we look at, what you get
+          </h2>
+        </div>
+        <div className="service-detail rv">
+          <div className="service-detail__col card beam">
+            <h3 className="service-detail__title">Who it is for</h3>
+            <ul className="service-detail__list">
+              <li>Cafes and restaurants</li>
+              <li>Clinics and allied health providers</li>
+              <li>Gyms and fitness studios</li>
+              <li>Retail stores</li>
+              <li>Service-based businesses</li>
+              <li>Franchises</li>
+              <li>New business owners choosing their first location</li>
+              <li>Existing businesses looking to expand</li>
             </ul>
           </div>
+          <div className="service-detail__col card beam">
+            <h3 className="service-detail__title">What we look at</h3>
+            <ul className="service-detail__list">
+              <li>Customer demographics</li>
+              <li>Nearby competitors</li>
+              <li>Local demand</li>
+              <li>Suburb and area trends</li>
+              <li>Accessibility and visibility</li>
+              <li>Search behaviour</li>
+              <li>Opportunity gaps</li>
+              <li>Local marketing potential</li>
+            </ul>
+          </div>
+          <div className="service-detail__col card beam">
+            <h3 className="service-detail__title">What you receive</h3>
+            <ul className="service-detail__list">
+              <li>Location opportunity summary</li>
+              <li>Competitor and area insights</li>
+              <li>Suburb or area comparison</li>
+              <li>Recommended target areas</li>
+              <li>Marketing recommendations based on the location insights</li>
+            </ul>
+          </div>
+        </div>
+        <div className="service-snap card beam rv">
+          <div className="service-snap__copy">
+            <p className="tag service-snap__label">Free offer · No cost, no obligation</p>
+            <h3 className="service-snap__title">Get a free Location Strategy snapshot for your area.</h3>
+            <p className="service-snap__text">
+              Book a strategy call and we will put together a focused snapshot of your local market: where the
+              opportunity is, who your competitors are, and which areas are worth targeting first. You keep it whether
+              you proceed with us or not.
+            </p>
+          </div>
+          <ul className="service-ticks service-ticks--plain">
+            <li className="service-ticks__item">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              <span>Suburb and area opportunity summary</span>
+            </li>
+            <li className="service-ticks__item">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              <span>Nearby competitor overview</span>
+            </li>
+            <li className="service-ticks__item">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              <span>Local demand and search behaviour</span>
+            </li>
+            <li className="service-ticks__item">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              <span>Recommended target areas</span>
+            </li>
+          </ul>
         </div>
       </section>
     ),

@@ -1,0 +1,116 @@
+/* Envision: a service's plain steps, "Our process, step by step" (components/services/ServicePage.tsx), shown when the
+   service has no staircase in lib/service-more/. Four cards in a row, joined by a line that fills along them as the
+   page scrolls; each step lights up as the line reaches it. Each step is the shared card (.card in styles/ui.css).
+   Built only from the design tokens in styles/tokens.css.
+
+     <ol class="steps service-steps">
+       <li class="service-steps__step card rv">
+         <span class="service-steps__num">01</span>
+         <h3 class="service-steps__title">Scope</h3>
+         <p class="service-steps__text">…</p>
+         <span class="service-steps__get">You get: …</span>
+       </li>
+       …
+     </ol>
+
+   "steps" stays on the list because lib/client/service.js finds it by that name: as the page scrolls it sets --sp (0 to
+   1, how far the line has filled) on the list and adds .up to each step the line has reached. It sets html.js-sp while
+   it does; without it (reduced motion) every step is .up from the start. */
+
+.service-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+/* the line, through the middle of the numbers, filling from the left as the page scrolls */
+.service-steps::before {
+  content: "";
+  position: absolute;
+  left: 1.75rem;
+  right: 1.75rem;
+  top: calc(1.75rem + 1.0625rem);
+  z-index: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  opacity: 0.9;
+  transform: scaleX(var(--sp, 1));
+  transform-origin: left;
+}
+
+.service-steps__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0;
+  padding: 1.75rem;
+  opacity: 1;
+  transition: border-color 0.45s, background-color 0.45s, opacity 0.45s;
+}
+
+.service-steps__num {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius-control);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: 600 var(--text-xs) / 1 var(--font-sans);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.45s, border-color 0.45s, color 0.45s;
+}
+
+.service-steps__title {
+  max-width: none;
+  margin: 0 0 0.6rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.service-steps__text {
+  max-width: none;
+  margin: 0 0 1.25rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+/* what the step leaves you with, at the foot of the card so the four line up */
+.service-steps__get {
+  margin-top: auto;
+  color: var(--color-accent);
+  font: 600 var(--text-sm) / 1.45 var(--font-sans);
+}
+
+/* a step the line has reached: edged in the lighter blue, lit softly */
+.service-steps__step.up {
+  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 6%, color-mix(in srgb, var(--color-raised) 70%, transparent));
+}
+/* a step it has not reached yet: quieter, its number an outline (one still waiting below the screen keeps the reveal's
+   own opacity) */
+.js-sp .service-steps__step:not(.up):not(.pre) { opacity: 0.55; }
+.js-sp .service-steps__step:not(.up) .service-steps__num { border-color: var(--color-accent); background: transparent; color: var(--color-accent); }
+
+@media (max-width: 959.98px) {
+  .service-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-steps::before { display: none; }
+}
+@media (max-width: 479.98px) {
+  .service-steps { grid-template-columns: minmax(0, 1fr); }
+  .service-steps__step { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-steps__step, .service-steps__num { transition: none; }
+}

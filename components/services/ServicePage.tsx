@@ -10,16 +10,23 @@ import { MORE } from "@/lib/service-more";
 import { SHAPE } from "@/lib/sculpt";
 import { MoreBlock, Stairs } from "./More";
 import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
 import "@/styles/page-hero.css";
 import "@/styles/icon-frame.css";
 import "@/styles/service-more.css";
+import "@/styles/service-page.css";
+import "@/styles/service-steps.css";
+import "@/styles/service-pairs.css";
 
 const TICK = <path d="M5 12.5l4.5 4.5L19 7.5" />;
 
 // One service's page: the hero with its icon in 3D, an overview, what's included, the steps, services that pair with it,
 // a call to book, and the previous / next service. The content is in lib/services.tsx. The look: the first screen is
-// styles/page-hero.css with styles/icon-frame.css, the closing call is components/site/ClosingCall.tsx, and what is
-// between them is still styles/service.css.
+// styles/page-hero.css with styles/icon-frame.css; every section after it is the site's section frame
+// (styles/section.css); inside them, styles/service-page.css (the overview, what's included, best for, a service's
+// extra block, the pager), styles/service-steps.css (the plain steps) and styles/service-pairs.css (the two link cards);
+// the closing call is components/site/ClosingCall.tsx.
 // Services in the Services menu also have lib/service-more/: their steps become a staircase, with two or three
 // information sections around it (the first before the staircase, the rest after).
 export default function ServicePage({ s }: { s: Service }) {
@@ -80,45 +87,43 @@ export default function ServicePage({ s }: { s: Service }) {
         </section>
 
         {/* the overview, beside a particle sculpture in the service's shape (lib/sculpt.ts, lib/client/sculpture.js) */}
-        <section className="band" aria-labelledby="ov-h">
-          <div className="wrap ov-grid">
-            <div className="ov-copy rv">
-              <p className="label" id="ov-h">
-                Overview
-              </p>
-              <div className="prose">
-                {s.overview.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
+        <section className="section service-overview" aria-labelledby="ov-h">
+          <div className="service-overview__copy rv">
+            <p className="section__label" id="ov-h">
+              Overview
+            </p>
+            <div className="prose service-overview__prose">
+              {s.overview.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
             </div>
-            <div className="sculpt" data-shape={SHAPE[s.key] ?? "globe"} aria-hidden="true">
-              <span className="sculpt-hint">Move through it, or click to scatter it</span>
-            </div>
+          </div>
+          <div className="sculpt" data-shape={SHAPE[s.key] ?? "globe"} aria-hidden="true">
+            <span className="service-overview__hint">Move through it, or click to scatter it</span>
           </div>
         </section>
 
-        <section className="band" aria-labelledby="in-h">
-          <div className="wrap">
-            <div className="sec-head rv">
-              <p className="label">What&apos;s included</p>
-              <h2 id="in-h">{s.includedHeading}</h2>
-            </div>
-            <ul className="incl rv">
-              {s.included.map((x, i) => {
-                const item = x && typeof x === "object" && "id" in x ? x : { id: undefined, text: x };
-                return (
-                  <li className="beam" id={item.id} key={i}>
-                    <Icon>{TICK}</Icon>
-                    <span>{item.text}</span>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="fit beam rv">
-              <p className="label">Best for</p>
-              <p className="fit-t">{s.bestFor}</p>
-            </div>
+        <section className="section" aria-labelledby="in-h">
+          <div className="sec-head rv">
+            <p className="label section__label">What&apos;s included</p>
+            <h2 className="section__title" id="in-h">
+              {s.includedHeading}
+            </h2>
+          </div>
+          <ul className="service-ticks rv">
+            {s.included.map((x, i) => {
+              const item = x && typeof x === "object" && "id" in x ? x : { id: undefined, text: x };
+              return (
+                <li className="service-ticks__item card beam" id={item.id} key={i}>
+                  <Icon>{TICK}</Icon>
+                  <span>{item.text}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="service-fit card beam rv">
+            <p className="tag service-fit__label">Best for</p>
+            <p className="fit-t service-fit__text">{s.bestFor}</p>
           </div>
         </section>
 
@@ -135,63 +140,63 @@ export default function ServicePage({ s }: { s: Service }) {
             ))}
           </>
         ) : (
-          <section className="band" aria-labelledby="st-h">
-            <div className="wrap">
-              <div className="sec-head rv">
-                <p className="label">Our process, step by step</p>
-                <h2 id="st-h">{s.stepsHeading}</h2>
-              </div>
-              <ol className="steps">
-                {s.steps.map((st, i) => (
-                  <li className="rv" key={i}>
-                    <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                    <h3>{st.title}</h3>
-                    <p>{st.text}</p>
-                    <span className="get">{`You get: ${st.get}`}</span>
-                  </li>
-                ))}
-              </ol>
+          <section className="section" aria-labelledby="st-h">
+            <div className="sec-head rv">
+              <p className="label section__label">Our process, step by step</p>
+              <h2 className="section__title" id="st-h">
+                {s.stepsHeading}
+              </h2>
             </div>
+            <ol className="steps service-steps">
+              {s.steps.map((st, i) => (
+                <li className="service-steps__step card rv" key={i}>
+                  <span className="service-steps__num">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="service-steps__title">{st.title}</h3>
+                  <p className="service-steps__text">{st.text}</p>
+                  <span className="service-steps__get">{`You get: ${st.get}`}</span>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 
-        <section className="band" aria-labelledby="pr-h">
-          <div className="wrap">
-            <div className="sec-head rv">
-              <p className="label">Pairs well with</p>
-              <h2 id="pr-h">Services that work alongside it</h2>
-            </div>
-            <div className="pairs rv">
-              {s.pairs.map((p) => {
-                const t = SERVICE_BY_KEY[p.key];
-                return (
-                  <a className="pair beam" href={t.href} style={{ "--c": t.color }} key={p.key}>
-                    <span className="ico" aria-hidden="true">
-                      <Icon hidden={false}>{p.icon}</Icon>
-                    </span>
-                    <span className="pair-t">{p.title}</span>
-                    <span className="pair-l">{p.text}</span>
-                    <span className="pair-go">
-                      {`${p.cta} `}
-                      <span aria-hidden="true">&rarr;</span>
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
+        <section className="section" aria-labelledby="pr-h">
+          <div className="sec-head rv">
+            <p className="label section__label">Pairs well with</p>
+            <h2 className="section__title" id="pr-h">
+              Services that work alongside it
+            </h2>
+          </div>
+          <div className="service-pairs rv">
+            {s.pairs.map((p) => {
+              const t = SERVICE_BY_KEY[p.key];
+              return (
+                <a className="service-pairs__card card card--link beam" href={t.href} style={{ "--c": t.color }} key={p.key}>
+                  <span className="service-pairs__icon" aria-hidden="true">
+                    <Icon hidden={false}>{p.icon}</Icon>
+                  </span>
+                  <span className="service-pairs__title">{p.title}</span>
+                  <span className="service-pairs__text">{p.text}</span>
+                  <span className="arrow-link service-pairs__go">
+                    {`${p.cta} `}
+                    <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </section>
 
         <ClosingCall text={s.ctaText} href={`/contact?service=${s.key}`} contact />
 
-        <nav className="pager wrap" aria-label="More services">
-          <a href={prev.href} style={{ "--c": prev.color }}>
-            <small>Previous service</small>
-            <span>{`\u2190 ${prev.name}`}</span>
+        <nav className="service-pager" aria-label="More services">
+          <a className="service-pager__link card card--link" href={prev.href} style={{ "--c": prev.color }}>
+            <small className="tag service-pager__label">Previous service</small>
+            <span className="service-pager__name">{`\u2190 ${prev.name}`}</span>
           </a>
-          <a href={next.href} style={{ "--c": next.color }} className="next">
-            <small>Next service</small>
-            <span>{`${next.name} \u2192`}</span>
+          <a className="service-pager__link service-pager__link--next card card--link" href={next.href} style={{ "--c": next.color }}>
+            <small className="tag service-pager__label">Next service</small>
+            <span className="service-pager__name">{`${next.name} \u2192`}</span>
           </a>
         </nav>
       </main>
