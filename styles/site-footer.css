@@ -3,8 +3,8 @@
    Four columns in the page's column (.shell), under a hairline: who we are, quick links, contact and legal. Then every
    service under its four areas, then the copyright line with the social logos, then the sign-off: ENVISION written in
    light across the foot of the page (lib/client/grand-scenes.js, "sign", draws it on a canvas inside .site-footer__sign
-   and adds .ready). The word in type sits underneath in the logo's blues and gives way once the light is drawn; without
-   WebGL it simply stays.
+   and adds .live as the page loads and .ready once the light is drawn). The word in type, in the logo's blues, is what
+   shows where the light cannot be drawn (no WebGL, or no script).
    Below 960px every link is a full 44px row, so each is easy to tap.
 
    Built only from the design values in styles/tokens.css. */
@@ -97,6 +97,9 @@
   transition: opacity 0.9s ease;
 }
 .site-footer__sign.ready .site-footer__sign-word { opacity: 0; }
+/* the scene is on its way (.live, set as the page loads; taken off if it cannot be drawn): the word in type is put away
+   at once, so the two are never seen together */
+.site-footer__sign.live .site-footer__sign-word { opacity: 0; transition: none; }
 
 @media (max-width: 959.98px) {
   /* every link a full row to tap */

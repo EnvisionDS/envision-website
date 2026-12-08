@@ -98,8 +98,8 @@ export default function Footer({ onHome = false }: { onHome?: boolean }) {
           </span>
         </div>
         {/* the sign-off: ENVISION written in light across the foot of the page, gathering as you arrive and lit by the
-            cursor (lib/client/grand-scenes.js, "sign", which adds .ready once the light is drawn); the word in type shows
-            until the light takes over, or without it */}
+            cursor (lib/client/grand-scenes.js, "sign", which adds .live as the page loads and .ready once the light is
+            drawn); the word in type shows only where the light cannot be drawn */}
         <div className="site-footer__sign" data-scene="sign" aria-hidden="true">
           <span className="site-footer__sign-word">ENVISION</span>
         </div>
