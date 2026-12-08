@@ -12,7 +12,8 @@ const check = (name, ok, detail = '') => { results.push((ok ? 'PASS  ' : 'FAIL  
   await ctx.route('**/*', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));   // nothing here can send a form
   const page = await ctx.newPage();
   const bad = [];
-  page.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url().replace(base, '')); });
+  // a failed request counts, except Vercel's own scripts (/_vercel/…, the analytics): they exist only on the deployed site
+  page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/_vercel/')) bad.push(r.status() + ' ' + r.url().replace(base, '')); });
   page.on('pageerror', (e) => bad.push('PAGEERROR ' + page.url().replace(base, '') + ' ' + String(e).slice(0, 160)));
   const go = async (path, wait = 1500) => { await page.goto(base + path, { waitUntil: 'load' }); await page.waitForTimeout(wait); };
 
