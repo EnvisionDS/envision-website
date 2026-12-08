@@ -1,0 +1,87 @@
+/* Envision: what is inside the homepage's closing section, "Final step" (components/home/ContactSection.tsx), built only
+   from the design values in styles/tokens.css and the shared building blocks in styles/ui.css (the button, the card).
+   Its frame (label, heading, lead, the centring and the light from below) is .section--finale in styles/section.css.
+
+     <section class="block section section--finale" id="contact">
+       <div class="g-stage" data-scene="mark" …></div>       the Envision mark assembling out of light (grand-scenes.js)
+       <div class="g-veil centre" …></div>                    a soft shade behind the words, so they read over the light
+       … label, heading, lead …
+       <div class="cta-row reveal"> two .button--large </div>  the two calls, side by side; stacked on a phone
+       <p class="email reveal"> <a>email</a> <span class="email__dot">·</span> <a>phone</a> </p>   the address and the
+                                                              number, as plain links; one under the other on a phone
+       <div class="facts"> <div class="fact card reveal"> <b>…</b> <span>…</span> </div> ×3 </div>
+     </section>
+
+   The email and the button that opens with it open the contact pop-up (lib/client/home.js, styles/contact-form.css).
+   lib/client/home.js leaves .email out of the word-by-word motion; keep the class. */
+
+/* the shade behind the words: the ground, see-through, deepest in the middle */
+#contact > .g-veil {
+  pointer-events: none;
+  background: radial-gradient(60% 55% at 50% 50%, color-mix(in srgb, var(--color-ground) 70%, transparent), transparent 75%);
+}
+
+/* ---- the two calls ---- */
+#contact .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* ---- the address and the number, under the calls ---- */
+#contact .email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.25rem;
+  max-width: none;
+  margin: 1.25rem 0 0;
+  color: var(--color-ink-faint);
+  font: 400 var(--text-base) / 1.4 var(--font-sans);
+}
+#contact .email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;                         /* a full 44px to tap */
+  padding-inline: 0.25rem;
+  color: var(--color-ink-soft);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+#contact .email a:hover { color: var(--color-ink); text-decoration-color: var(--color-glow); }
+#contact .email a:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+
+/* ---- three facts, as cards across the page's column ---- */
+#contact .facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 4rem;
+  text-align: left;
+}
+#contact .fact { display: grid; align-content: start; gap: 0.5rem; padding: 1.5rem; }
+#contact .fact b { display: block; color: var(--color-ink); font: 600 var(--text-lg) / 1.3 var(--font-sans); letter-spacing: -0.01em; }
+#contact .fact span { display: block; color: var(--color-ink-soft); font: 400 var(--text-sm) / 1.6 var(--font-sans); }
+
+@media (max-width: 767.98px) {
+  #contact .facts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* on a phone the calls stack, the same width, and the facts sit closer */
+@media (max-width: 479.98px) {
+  #contact .cta-row { flex-direction: column; align-items: stretch; max-width: 20rem; margin-inline: auto; }
+  #contact .email { flex-direction: column; }
+  #contact .email__dot { display: none; }
+  #contact .facts { margin-top: 3rem; }
+  #contact .fact { padding: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contact .email a { transition: none; }
+}

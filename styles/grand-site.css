@@ -100,19 +100,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
   .hp-main, .hp-side, .ph-frame, .incl li, .fit, .col, .steps li, .pair, .pager a, .mcard, .cmp-col, .qt-panels, .clip, .ix-jump-a, .ix-card,
   .ix-goal, .ix-bundle, .ix-ghost, .legal-card, .legal-toc, .cs-stats, .frame) { border-radius: 3px; }
 :root .ph-hero::before { border-radius: 3px; }
-:root :is(.form input, .form select, .form textarea) { border-radius: 0; }
-:root .fact b, :root .fact strong { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; letter-spacing: 0; }
 /* the contact frame: a near-black panel with a gold hairline, over the scene */
-:root .frame { background: linear-gradient(160deg, color-mix(in srgb, #0f1e36 92%, transparent), color-mix(in srgb, #070f1e 94%, transparent));
-  border-color: color-mix(in srgb, var(--gold) 26%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-:root[data-theme="light"] .frame { background: color-mix(in srgb, #fbf8f2 92%, transparent); }
-:root .frame h2, :root.cx .frame h2 { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.02; font-weight: 700; letter-spacing: -.012em; }
-:root.cx h3, :root .frame h3 { font-family: var(--serif); font-weight: 700; }
-:root .send { border-radius: 0; background: var(--brand); color: #eaf3fa; font: 500 .8rem/1 var(--body, "Sora", sans-serif); letter-spacing: .18em; text-transform: uppercase; padding: 1.05rem 1.6rem; transition: background .4s; }
-:root .send:hover { background: var(--brand-2); color: #fff; transform: none; }
-:root[data-theme="light"] .send { color: #eaf3fa; }
-:root[data-theme="light"] .send:hover { background: var(--brand-2); color: #fff; }
-:root .form input:focus, :root .form select:focus, :root .form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent); }
 
 /* ---------------------------------------------------------------- three.js stages behind the openings (lib/client/grand-scenes.js) */
 .g-stage { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
@@ -129,8 +117,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 
 :root .cta-band { position: relative; isolation: isolate; overflow: hidden; }
 :root .cta-band > .g-stage { opacity: .8; }
-.cx-bg > .g-stage { z-index: 0; }
-.cx-bg > .g-stage canvas { transition-duration: 2.4s; }
 
 /* the homepage's hero scene sits behind the lens and the copy */
 
@@ -145,7 +131,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
    header sit on it like glass; the 3D scenes and their veils blend into it. On the light theme: warm paper with soft
    washes of the blue. */
 html { background-color: var(--bg); }
-:root body, :root body.cx { background: transparent; }
+:root body { background: transparent; }
 :root .ag { background-color: transparent; }
 body::before { content: ""; position: fixed; inset: -18vmax; z-index: -1; pointer-events: none;
   background:

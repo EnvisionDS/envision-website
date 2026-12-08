@@ -196,14 +196,6 @@
 
   /* FAQ */
   /* contact facts */
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2.4rem auto 0; max-width: 900px; text-align: left; }
-  .fact { padding: 1.2rem 1.3rem; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); }
-  .fact b { display: block; font-family: "Sora", sans-serif; font-weight: 600; margin-bottom: .3rem; }
-  .fact span { font-size: .92rem; color: var(--muted); }
-  .fact a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent-2); }
-  #contact p { margin-left: auto; margin-right: auto; }
-  .email { margin-top: 1.6rem; font-family: "Sora", sans-serif; font-size: 1.15rem; }
-  .email a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent-2); }
 
 
 
@@ -231,25 +223,9 @@
   /* ---------- CONTACT POP-UP ----------
      /contact is the contact page; links to it open its frame over this page instead (the script loads it in).
      Backdrop blurs the page; a pill grows from the clicked button into the frame. The frame and form are styled in contact.css. */
-  #modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px;
-           visibility: hidden; transition: visibility 0s linear .5s; }
-  #modal.open { visibility: visible; transition-delay: 0s; }
   /* the dark blurred backdrop fades on its own */
-  #modal .backdrop { position: absolute; inset: 0; background: rgba(4, 6, 9,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-                     opacity: 0; transition: opacity .45s ease; }
-  #modal.open .backdrop { opacity: 1; }
-  /* the morph: a white pill that starts exactly on the clicked button and grows into the frame's shape */
-  #morph { position: fixed; z-index: 1; background: #3d5a80; border-radius: 999px; border: 1px solid #1b2737; pointer-events: none; opacity: 0;
-           box-shadow: 0 40px 100px rgba(0, 0, 0,.6);
-           transition: top .6s cubic-bezier(.7,0,.2,1), left .6s cubic-bezier(.7,0,.2,1), width .6s cubic-bezier(.7,0,.2,1), height .6s cubic-bezier(.7,0,.2,1),
-                       border-radius .6s cubic-bezier(.7,0,.2,1), background .6s ease, opacity .25s ease; }
-  #modal .frame { opacity: 0; transition: opacity .25s ease; }   /* the frame itself is styled in contact.css */
-  #modal.show .frame { opacity: 1; }
+  /* the morph: a white pill that starts exactly on the clicked button and grows into the frame's shape */   /* the frame itself is styled in contact.css */
   /* the frame's contents rise in just after the morph lands */
-  #modal .frame > * { opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
-  #modal.show .frame > * { opacity: 1; transform: none; }
-  #modal.show .frame > :nth-child(3) { transition-delay: .08s; }
-  body.modal-open { overflow: hidden; }
 
   /* ---------- LAYER 2: reveal-on-scroll (CSS half): now styles/motion.css ---------- */
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -308,8 +284,7 @@
 
   /* Our work: client sites, then the example stories, then reviews, as one proof section */
 
-  /* contact: book (opens the enquiry pop-up) or call */
-  .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }   /* the space its buttons used to carry (ENV-461) */
+  /* contact: book (opens the enquiry pop-up) or call */   /* the space its buttons used to carry (ENV-461) */
 
   /* ---------- HERO TORCHLIGHT: the hero is a dark room and the cursor is a torch ----------
      A hidden map of Melbourne (streets, the river, suburbs, businesses) sits behind the copy. You only see the parts

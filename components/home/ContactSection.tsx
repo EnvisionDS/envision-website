@@ -1,6 +1,7 @@
 import "@/styles/ui.css";
 import "@/styles/section.css";
 import "@/styles/motion.css";
+import "@/styles/contact-section.css";
 
 export default function ContactSection() {
   return (
@@ -29,25 +30,25 @@ export default function ContactSection() {
       </div>
       <p className="email reveal">
         <a href="mailto:hello@envisionds.com.au">hello@envisionds.com.au</a>
-        {" \u00a0·\u00a0 "}
+        <span className="email__dot" aria-hidden="true">{" \u00a0·\u00a0 "}</span>
         <a href="tel:+61399693883">03 9969 3883</a>
       </p>
       <div className="facts">
-        <div className="fact reveal">
+        <div className="fact card reveal">
           <b>Book a strategy call</b>
           <span>
             Send us a quick brief and we will reply with a time that works for both of us, usually within one business
             day.
           </span>
         </div>
-        <div className="fact reveal">
+        <div className="fact card reveal">
           <b>Response time</b>
           <span>
             We reply to enquiries Monday to Friday, between 9am and 5pm AEST. Weekend messages get answered first thing
             Monday.
           </span>
         </div>
-        <div className="fact reveal">
+        <div className="fact card reveal">
           <b>Based in Melbourne</b>
           <span>We work with businesses across Melbourne, Victoria, and remotely throughout Australia.</span>
         </div>

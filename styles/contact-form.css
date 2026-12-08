@@ -1,0 +1,310 @@
+/* Envision: the enquiry form in its frame, built only from the design values in styles/tokens.css and the shared
+   building blocks in styles/ui.css (the button, the small label). The frame is written once, in
+   components/contact/ContactContent.tsx, and lives in two places:
+   - /contact shows it on its own page, over a still backdrop with the converging light (html.cx, .cx-bg, .cx-wrap);
+   - the homepage loads that same frame into its pop-up (components/home/ContactModal.tsx): lib/client/home.js fetches
+     /contact, swaps its #contactFrame in for the empty one, and opens it over the page.
+   The form's behaviour (checking, sending, the thank-you) is lib/client/contact-form.js, for both.
+
+     <div class="frame" id="contactFrame">                 something that opens over the page: square, raised, a shadow
+       <a class="close" id="contactClose">×</a>
+       <div> <p class="tag">…</p> <h2 id="contactTitle">…</h2> <p>…</p> <p class="prefer">…</p>
+             <button class="copy-email" id="copyEmail">…<small>copied</small></button> </div>   .copied for a moment
+       <form class="form" id="enquiry">                     .ok once sent (the thank-you), .done for the mail-app fallback
+         <label><span>Full name <span class="req">*</span></span><input …></label> …
+         <label class="full">… <textarea> <span class="err" id="errMsg"></span></label>
+         <input class="hp" …>                               a trap for bots, never seen
+         <button class="send button button--large">…</button>   .busy while sending
+         <div class="thanks">…</div>  <div class="sent">… <pre id="sentText"> <div class="row">two .button--ghost</div></div>
+       </form>
+     </div>
+   A field the script finds wanting gets .bad and aria-invalid.
+
+   The pop-up (#modal) grows out of the button that opened it: home.js sets #morph on that button's box, then moves it to
+   the frame's box while it turns from the button's blue into the frame's surface, and hides the button meanwhile (.lift
+   on it). .open shows the backdrop, .show fades the frame and its contents in; closing runs it backwards. */
+
+/* ---------------------------------------------------------------- the frame */
+.frame {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  width: min(var(--container-page), 100%);
+  max-height: calc(100vh - 3rem);
+  max-height: calc(100dvh - 3rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 3rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: var(--color-raised);
+  box-shadow: var(--shadow-panel);
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+  letter-spacing: normal;
+  text-align: left;
+}
+.frame *, .frame *::before, .frame *::after { box-sizing: border-box; }
+
+/* the pitch, on the left */
+.frame .tag { margin: 0 0 1rem; }
+.frame h2 {
+  max-width: 16ch;
+  margin: 0 0 1.25rem;
+  color: var(--color-ink);
+  font: 700 var(--text-3xl) / 1.1 var(--font-sans);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.frame p:not(.tag) { max-width: 46ch; margin: 0; color: var(--color-ink-soft); font: 400 var(--text-base) / 1.6 var(--font-sans); }
+.frame p.prefer { margin-top: 1.5rem; font-size: var(--text-sm); }
+
+/* the address, as a button that copies it; "copied" shows beside it for a moment */
+.copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: 500 var(--text-base) / 1.3 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.copy-email:hover { color: var(--color-ink); }
+.copy-email:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+.copy-email svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.copy-email small { color: var(--color-ink-faint); font: 400 var(--text-xs) / 1 var(--font-sans); opacity: 0; transition: opacity 0.25s; }
+.copy-email.copied small { opacity: 1; }
+
+/* the × in the top corner */
+.frame .close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
+  color: var(--color-ink-soft);
+  font: 300 var(--text-xl) / 1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+}
+.frame .close:hover { color: var(--color-ink); border-color: var(--color-accent); background: var(--color-hover); }
+.frame .close:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- the form, on the right */
+.frame .form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  align-content: start;
+  margin: 0;
+}
+.form .full { grid-column: 1 / -1; }
+.form label { display: grid; gap: 0.5rem; margin: 0; color: var(--color-ink); font: 500 var(--text-sm) / 1.4 var(--font-sans); }
+.form .req { color: var(--color-accent); }
+
+.form :where(input:not(.hp), select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--color-ground);
+  box-shadow: none;
+  color: var(--color-ink);
+  font: 400 var(--text-base) / 1.4 var(--font-sans);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form :is(input, textarea)::placeholder { color: var(--color-ink-faint); opacity: 1; }
+.form :where(input:not(.hp), select, textarea):hover { border-color: color-mix(in srgb, var(--color-accent) 60%, var(--color-line-strong)); }
+.form :where(input:not(.hp), select, textarea):focus { outline: 2px solid var(--color-glow); outline-offset: 3px; border-color: var(--color-glow); }
+.form select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-soft) 50%), linear-gradient(135deg, var(--color-ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 1.4rem) 55%, calc(100% - 1.025rem) 55%;
+  background-size: 0.375rem 0.375rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.form textarea { min-height: 9rem; resize: vertical; }
+
+/* a field that still needs filling in: a bar down its left edge, and the line under the message says why */
+.form .bad { border-color: var(--color-accent); box-shadow: inset 3px 0 0 var(--color-accent); }
+.form .err { color: var(--color-accent); font: 500 var(--text-sm) / 1.5 var(--font-sans); }
+.form .err:empty { display: none; }
+
+/* left empty by people; never seen */
+.form .hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+
+.form .send { grid-column: 1 / -1; justify-self: start; }
+.form .send.busy, .form .send:disabled { opacity: 0.6; cursor: progress; }
+
+/* sent straight to us: a thank-you in place of the form */
+.form .thanks { display: none; grid-column: 1 / -1; gap: 1rem; justify-items: start; padding: 1rem 0; outline: none; }
+.form.ok .thanks { display: grid; }
+.form.ok > :not(.thanks) { display: none; }
+.thanks-tick {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-glow) 50%, transparent);
+  border-radius: var(--radius-control);
+  color: var(--color-glow);
+}
+.thanks-tick svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* no access key: the message, composed for the visitor's own email app, to copy */
+.form .sent { display: none; grid-column: 1 / -1; gap: 1rem; }
+.form.done .sent { display: grid; }
+.form.done > :not(.sent) { display: none; }
+.form :is(.thanks, .sent) h3 { margin: 0; color: var(--color-ink); font: 600 var(--text-xl) / 1.3 var(--font-sans); letter-spacing: -0.01em; }
+.form :is(.thanks, .sent) p { margin: 0; }
+.form .sent b { color: var(--color-ink); font-weight: 600; }
+.form .sent pre {
+  max-height: 14rem;
+  margin: 0;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-ground);
+  color: var(--color-ink-soft);
+  font: 400 var(--text-sm) / 1.6 var(--font-sans);
+  white-space: pre-wrap;
+}
+.form .sent .row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------------------------------------------------------------- the homepage's pop-up */
+#modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  visibility: hidden;
+  transition: visibility 0s linear 0.5s;
+}
+#modal.open { visibility: visible; transition-delay: 0s; }
+body.modal-open { overflow: hidden; }          /* the page behind stays still */
+
+/* the page behind, dimmed towards the ground and blurred */
+#modal .backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-ground) 72%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+#modal.open .backdrop { opacity: 1; }
+
+/* the shape that grows out of the button into the frame (home.js sets its box and its colour as it goes) */
+#morph {
+  position: fixed;
+  z-index: 1;
+  box-sizing: border-box;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: var(--color-brand);
+  box-shadow: var(--shadow-panel);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    top 0.6s cubic-bezier(0.7, 0, 0.2, 1), left 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+    width 0.6s cubic-bezier(0.7, 0, 0.2, 1), height 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+    border-radius 0.6s cubic-bezier(0.7, 0, 0.2, 1), background-color 0.6s ease, opacity 0.25s ease;
+}
+/* the button it grew out of steps aside until it comes back */
+a.lift { opacity: 0; transition: opacity 0.1s; }
+
+/* the frame fades in once the shape has landed, and its contents rise in after it */
+#modal .frame { opacity: 0; transition: opacity 0.25s ease; }
+#modal.show .frame { opacity: 1; }
+#modal .frame > * { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+#modal.show .frame > * { opacity: 1; transform: none; }
+#modal.show .frame > :nth-child(3) { transition-delay: 0.08s; }
+
+/* ---------------------------------------------------------------- /contact: the frame on its own page */
+/* the backdrop stands in for the page behind a pop-up: the ground lit softly in two corners, the logo's rings faintly
+   across it, and the light spiralling in (grand-scenes.js, "converge") */
+.cx-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 30% 20%, var(--color-tint), transparent 70%),
+    radial-gradient(50% 45% at 80% 85%, color-mix(in srgb, var(--color-tint) 50%, transparent), transparent 70%),
+    var(--color-ground);
+}
+.cx-bg::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140vmax;
+  height: 140vmax;
+  border-radius: var(--radius-round);
+  background: repeating-radial-gradient(circle, transparent 0 calc(7vmax - 1px), color-mix(in srgb, var(--color-glow) 7%, transparent) calc(7vmax - 1px) 7vmax);
+  opacity: 0.5;
+  transform: translate(-50%, -50%);
+}
+.cx-bg > .g-stage { position: absolute; inset: 0; z-index: 0; }
+.cx-bg > .g-stage canvas { transition-duration: 2.4s; }
+
+html.cx body { min-height: 100vh; font-family: var(--font-sans); line-height: 1.55; }   /* the page's own text settings, as before */
+.cx-wrap {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
+  padding: 1.5rem;
+}
+html.cx .frame {
+  max-height: calc(100vh - var(--nav-height) - 3rem);
+  max-height: calc(100svh - var(--nav-height) - 3rem);
+  animation: contact-frame-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes contact-frame-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+
+/* ---------------------------------------------------------------- narrower screens: one column */
+@media (max-width: 859.98px) {
+  .frame { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 2rem 1.25rem; }
+  .frame .form { grid-template-columns: minmax(0, 1fr); }
+  .frame h2 { padding-right: 2.5rem; font-size: var(--text-2xl); }
+  #modal { padding: 0.75rem; }
+  #modal .frame { max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); }
+  .cx-wrap { place-items: start center; padding: 0.75rem; }
+  html.cx .frame { max-height: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-email, .copy-email small, .frame .close, .form :is(input, select, textarea) { transition: none; }
+  #modal .backdrop, #morph, #modal .frame, #modal .frame > * { transition: none; }
+  html.cx .frame { animation: none; }
+}

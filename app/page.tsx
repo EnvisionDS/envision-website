@@ -31,7 +31,6 @@ import HomeFooter from "@/components/home/HomeFooter";
 import HomeScripts from "@/components/scripts/HomeScripts";
 import "@/lib/fonts/home";
 import "@/styles/home-base.css";
-import "@/styles/contact.css";
 import "@/styles/home.css";
 import "@/styles/home-light.css";
 import "@/lib/fonts/grand";
