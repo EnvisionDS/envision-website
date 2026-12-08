@@ -107,6 +107,12 @@
   .icon-frame__flat { left: 70%; width: auto; height: 50%; }
   .icon-frame__flat svg { width: auto; height: 100%; }
 }
+/* on a phone the label no longer fits beside the icon, so it hangs from the card's lower edge instead of lying over
+   the icon; the frame keeps that much room under it */
+@media (max-width: 559.98px) {
+  .icon-frame { margin-bottom: 2.5rem; }
+  .icon-frame__chip { bottom: -2rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .icon-frame__chip, .icon-frame__card::after { animation: none; }
   .icon-frame__card canvas, .icon-frame__flat { transition: none; }
