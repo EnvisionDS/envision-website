@@ -32,6 +32,15 @@
   --color-night: #050b16;                        /* the dark room */
   --color-night-ink: #eaf3fa;                    /* words in the dark room */
   --color-night-glow: #8fd3f4;                   /* what is lit in the dark room: the ice blue */
+  /* the tones: the blues a 3D picture is tinted in. Each service and each value has one (its --c, set in lib/services.tsx,
+     lib/menu.tsx and the About page's values), and the scripts in lib/client/ draw in them. They are the same in both
+     themes, so light mode does not repeat them: on the light page the scripts deepen them themselves */
+  --color-tone-pale: #a9c7e8;                    /* the palest */
+  --color-tone-ice: #8fd3f4;                     /* the ice blue */
+  --color-tone-soft: #74afec;
+  --color-tone: #5b9be6;                         /* the usual one */
+  --color-tone-mid: #3f86dd;
+  --color-tone-deep: #2f80c9;                    /* the deepest */
 
   /* ---- type: Sora for everything, in nine sizes ---- */
   --font-*: initial;

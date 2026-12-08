@@ -83,7 +83,7 @@ type Value = { id: string; c: string; label: string; icon: ReactNode; tag: strin
 const VALUES: Value[] = [
   {
     id: "vw-mission",
-    c: "#5b9be6",
+    c: "var(--color-tone)",
     label: "Mission",
     icon: (
       <>
@@ -103,7 +103,7 @@ const VALUES: Value[] = [
   },
   {
     id: "vw-vision",
-    c: "#8fd3f4",
+    c: "var(--color-tone-ice)",
     label: "Vision",
     icon: (
       <>
@@ -118,7 +118,7 @@ const VALUES: Value[] = [
   },
   {
     id: "vw-customer",
-    c: "#5b9be6",
+    c: "var(--color-tone)",
     label: "Customer-centric",
     icon: (
       <>
@@ -137,7 +137,7 @@ const VALUES: Value[] = [
   },
   {
     id: "vw-integrity",
-    c: "#5b9be6",
+    c: "var(--color-tone)",
     label: "Integrity",
     icon: (
       <>
@@ -156,7 +156,7 @@ const VALUES: Value[] = [
   },
   {
     id: "vw-reliability",
-    c: "#3f86dd",
+    c: "var(--color-tone-mid)",
     label: "Reliability",
     icon: (
       <>
@@ -171,7 +171,7 @@ const VALUES: Value[] = [
   },
   {
     id: "vw-resilience",
-    c: "#a9c7e8",
+    c: "var(--color-tone-pale)",
     label: "Resilience",
     icon: <path d="M3 19l6.5-11 4 6.5 2.5-3.5L21 19z" />,
     tag: "Value 04 · Resilience",
@@ -181,7 +181,7 @@ const VALUES: Value[] = [
   },
   {
     id: "vw-adaptability",
-    c: "#8fd3f4",
+    c: "var(--color-tone-ice)",
     label: "Adaptability",
     icon: (
       <>
@@ -196,7 +196,7 @@ const VALUES: Value[] = [
   },
   {
     id: "vw-clarity",
-    c: "#2f80c9",
+    c: "var(--color-tone-deep)",
     label: "Clarity",
     icon: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />,
     tag: "Value 06 · Clarity",

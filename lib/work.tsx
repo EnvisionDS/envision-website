@@ -16,7 +16,6 @@ export type Case = {
   url: string;
   sector: string;
   place: string;
-  color: string;
   logo: React.ReactNode;
   shot: string;
   shotAlt: string;
@@ -40,7 +39,6 @@ export const CASES: Case[] = [
     url: "https://www.edencaredisability.org/",
     sector: "NDIS, aged care and allied health",
     place: "Melbourne",
-    color: "#1f9d57",
     // their logo is the mark and the name in type; its two colours are EdenCare's own, part of their artwork like the
     // image logos below (it sits on a light plate in both themes, styles/our-work.css)
     logo: (
@@ -81,7 +79,6 @@ export const CASES: Case[] = [
     url: "https://greater-health.com.au/",
     sector: "Mobile exercise physiology",
     place: "South East Melbourne",
-    color: "#2b99e8",
     logo: <img className="logo-gh" src="/img/work/gh-logo.png" alt="" width="102" height="36" />,
     shot: "/img/work/gh-home.jpg",
     shotAlt: "The Greater Health homepage: Exercise Physiology that comes to your local gym",
@@ -113,7 +110,6 @@ export const CASES: Case[] = [
     url: "https://macroplan.com.au/",
     sector: "Urban economics, property research and planning",
     place: "Melbourne, Sydney and Brisbane",
-    color: "#d4b477",
     logo: <img className="logo-macro" src="/img/work/macro-logo.png" alt="" width="100" height="26" />,
     shot: "/img/work/macro-home.jpg",
     shotAlt: "The Macroplan homepage: Know what a place can become, over a 3D map of Melbourne's CBD",

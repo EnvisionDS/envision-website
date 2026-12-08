@@ -23,7 +23,7 @@ export const GROUPS: MenuGroup[] = [
   {
     id: "web",
     name: "Web Design & Development",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     icon: (
       <>
         <rect x="3" y="4" width="18" height="12" rx="2" />
@@ -36,7 +36,7 @@ export const GROUPS: MenuGroup[] = [
   {
     id: "mkt",
     name: "Digital Marketing",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     icon: (
       <>
         <path d="M4 10v4h3l6 4V6l-6 4z" />
@@ -49,7 +49,7 @@ export const GROUPS: MenuGroup[] = [
   {
     id: "auto",
     name: "Automation & CRM",
-    color: "#2f80c9",
+    color: "var(--color-tone-deep)",
     icon: (
       <>
         <rect x="3" y="3" width="6" height="6" rx="1.5" />
@@ -64,7 +64,7 @@ export const GROUPS: MenuGroup[] = [
   {
     id: "consult",
     name: "Strategy & Consulting",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     icon: (
       <>
         <circle cx="12" cy="12" r="9" />
