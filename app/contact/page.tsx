@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import ContactContent from "@/components/contact/ContactContent";
 import SiteNav from "@/components/site/SiteNav";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
-import "@/lib/fonts/site";
 import "@/styles/base.css";
 
 export const metadata: Metadata = {

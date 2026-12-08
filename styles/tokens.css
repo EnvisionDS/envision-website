@@ -44,7 +44,7 @@
 
   /* ---- type: Sora for everything, in nine sizes ---- */
   --font-*: initial;
-  --font-sans: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-sora), "Sora Fallback", "Segoe UI", system-ui, sans-serif;   /* both from lib/fonts/ */
   --text-*: initial;
   --text-xs: 0.75rem;                            /* small labels */
   --text-sm: 0.875rem;                           /* nav links, buttons, notes */

@@ -5,7 +5,6 @@ import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 import { POSTS, POST_BY_SLUG } from "@/lib/blog";
-import "@/lib/fonts/site";
 import "@/styles/base.css";
 
 export function generateStaticParams() {
