@@ -1,0 +1,185 @@
+/* Envision: the About page's film of how we work (components/about/AboutContent.tsx, lib/client/about-grand.js): a
+   looping 3D scene in four chapters (listen, plan, build, improve), with a caption for each and a player's controls (a
+   pause button, a track that fills chapter by chapter, a timecode). Built only from the design tokens in
+   styles/tokens.css. The film plays in the dark in both themes, like the homepage's opening, so it uses the night
+   tokens (--color-night, --color-night-ink, --color-night-glow).
+
+     <section class="section film">
+       <div class="sec-head rv"> label, heading </div>
+       <figure class="film__screen rv" data-film="">
+         <div class="g-stage film__stage" data-scene="film"></div>         the scene (lib/client/grand-scenes.js)
+         <span class="film__vignette"></span>                              a soft vignette and a fine grain, like film
+         <figcaption class="film__captions">
+           <span class="film__caption ag-cap [on]"> <b class="film__chapter"><i class="film__number">01</i> Listen</b>
+             <span class="film__line">…</span> </span> …
+         </figcaption>
+         <div class="film__player">
+           <button class="film__play ag-play" aria-pressed="false|true"> pause and play icons (.pa, .pl) </button>
+           <ol class="film__track ag-track"> <li [class="on"]><i style="--p: 0…1"></i><span>Listen</span></li> … </ol>
+           <span class="film__time ag-tc">00:03 / 00:20</span>
+         </div>
+       </figure>
+     </section>
+
+   The script finds the film by [data-film] and its parts by the "ag-" names, gives the chapter playing .on (its
+   caption and its place on the track), sets how far each chapter's bar has filled (--p), and sets aria-pressed on the
+   button when the film is paused. */
+
+.film__screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-radius: var(--radius-surface);
+  background: var(--color-night);
+  color: var(--color-night-ink);
+}
+.film__stage { z-index: 0; }
+
+/* the vignette, and a fine grain drifting over it */
+.film__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 50%, transparent 55%, color-mix(in srgb, var(--color-night) 70%, transparent));
+}
+.film__vignette::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: film-grain 1s steps(6) infinite;
+}
+@keyframes film-grain { 0% { translate: 0 0; } 20% { translate: -4% 3%; } 40% { translate: 3% -2%; } 60% { translate: -2% -4%; } 80% { translate: 4% 2%; } 100% { translate: 0 0; } }
+
+/* ---- the captions: one at a time, rising out of a blur ---- */
+.film__captions {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(5.5rem, 9vw, 7rem);
+  max-width: 30rem;
+  margin: 0;
+}
+.film__caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: min(30rem, 78vw);
+  opacity: 0;
+  translate: 0 18px;
+  filter: blur(6px);
+  transition: opacity 0.9s ease, translate 1.2s var(--ease-out), filter 0.9s ease;
+}
+.film__caption.on { opacity: 1; translate: none; filter: none; transition-delay: 0.25s; }
+.film__chapter {
+  color: var(--color-night-ink);
+  font: 700 var(--text-4xl) / 1 var(--font-sans);
+  letter-spacing: -0.015em;
+}
+.film__number {
+  margin-right: 0.3rem;
+  color: var(--color-night-glow);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  font-style: normal;
+  letter-spacing: 0.2em;
+  vertical-align: super;
+}
+.film__line {
+  max-width: 36ch;
+  color: color-mix(in srgb, var(--color-night-ink) 75%, transparent);
+  font: 400 var(--text-base) / 1.55 var(--font-sans);
+}
+
+/* ---- the player ---- */
+.film__player {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--color-night) 70%, transparent));
+}
+.film__play {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-night-ink) 30%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-night) 40%, transparent);
+  color: var(--color-night-ink);
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.film__play:hover { border-color: var(--color-night-glow); background: color-mix(in srgb, var(--color-night-glow) 15%, transparent); }
+.film__play:focus-visible { outline: 2px solid var(--color-night-glow); outline-offset: 3px; }
+.film__play svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.film__play .pl { display: none; fill: currentColor; }
+.film__play[aria-pressed="true"] .pl { display: block; }
+.film__play[aria-pressed="true"] .pa { display: none; }
+
+.film__track {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.film__track li { display: grid; gap: 0.45rem; }
+.film__track i { position: relative; display: block; height: 2px; overflow: hidden; background: color-mix(in srgb, var(--color-night-ink) 20%, transparent); }
+.film__track i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-night-glow);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+.film__track span {
+  color: color-mix(in srgb, var(--color-night-ink) 55%, transparent);
+  font: 500 var(--text-xs) / 1.2 var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 0.4s;
+}
+.film__track li.on span { color: var(--color-night-ink); }
+
+.film__time {
+  flex: none;
+  color: color-mix(in srgb, var(--color-night-ink) 65%, transparent);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+/* a phone: a taller screen, the scene drawn in its upper part so the caption below it stays clear, and the track
+   without its words */
+@media (max-width: 767.98px) {
+  .film__screen { aspect-ratio: 4 / 5; }
+  .film__screen .film__stage { bottom: 42%; }   /* two classes, to win over .g-stage (styles/base.css) whichever loads last */
+  .film__captions { bottom: 6rem; }
+  .film__track span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film__vignette::after { animation: none; }
+  .film__caption, .film__track span, .film__play { transition: none; }
+}

@@ -1,0 +1,153 @@
+/* Envision: a service page's numbered points, as cards (components/services/More.tsx, the "cards" sections; the words
+   are in lib/service-more/). Each card is the shared card (.card in styles/ui.css) with the light that follows the
+   cursor (.beam); it is laid out like the homepage's answer cards (styles/topics.css): the number in the logo's lighter
+   blue, the heading in --text-xl, the words in --text-base, 1.75rem inside, 1rem between.
+
+   Three layouts, so the pages don't all look alike (lib/service-more/index.ts says which page gets which):
+
+     a grid: three or four across (--n4 for four)
+       <div class="service-cards [service-cards--n4] rv">
+         <article class="service-cards__card card beam">
+           <span class="service-cards__num">01</span>
+           <h3 class="service-cards__title">…</h3>
+           <p class="service-cards__text">…</p>
+         </article>
+         …
+       </div>
+
+     a bento: the same cards, the first one large beside the others
+       <div class="service-cards service-cards--bento [service-cards--n4] rv"> … </div>
+
+     a stack: each card slides up over the one before as the page scrolls (position: sticky)
+       <ol class="service-stack">
+         <li class="service-stack__item" style="--i: 0">
+           <article class="service-stack__card card beam">
+             <span class="service-stack__num">01</span>
+             <div><h3 class="service-stack__title">…</h3> <p class="service-stack__text">…</p></div>
+             <span class="service-stack__count" aria-hidden="true">01 / 04</span>
+           </article>
+         </li>
+       </ol>
+
+   A stacked card covers the one before it, so it is solid (--color-raised) rather than the card's see-through raised
+   surface. Built only from the design tokens in styles/tokens.css. */
+
+/* ---- the grid ---- */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+.service-cards--n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.service-cards__card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+}
+.service-cards__card > * { position: relative; }   /* above the light */
+
+.service-cards__num {
+  display: block;
+  margin: 0 0 1rem;
+  color: var(--color-accent);
+  font: 500 var(--text-sm) / 1.4 var(--font-sans);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.service-cards__title {
+  max-width: none;
+  margin: 0 0 0.75rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.service-cards__text {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+
+/* ---- the bento: the first point as one large card, the lit card (.card--lit in styles/ui.css), beside the smaller ones ---- */
+.service-cards--bento { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-auto-rows: minmax(12rem, auto); }
+.service-cards--bento.service-cards--n4 { grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); }
+.service-cards--bento .service-cards__card:first-child {
+  grid-row: span 2;
+  padding: 2.25rem;
+}
+.service-cards--bento .service-cards__card:first-child .service-cards__num { flex: 1; margin-bottom: 2rem; font: 700 var(--text-4xl) / 1 var(--font-sans); letter-spacing: -0.02em; }
+.service-cards--bento .service-cards__card:first-child .service-cards__title { font-size: var(--text-2xl); }
+.service-cards--bento .service-cards__card:first-child .service-cards__text { max-width: 40ch; font-size: var(--text-lg); }
+.service-cards--bento.service-cards--n4 .service-cards__card:last-child { grid-column: 2 / span 2; }
+
+/* ---- the stack ---- */
+.service-stack {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-stack__item { position: sticky; top: calc(var(--nav-height) + 1.5rem + var(--i) * 1.25rem); }
+.service-stack__card {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  min-height: 13rem;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.service-stack .service-stack__card { background: var(--color-raised); }   /* solid: it covers the card before it */
+.service-stack__card > * { position: relative; }   /* above the light */
+.service-stack__num {
+  color: var(--color-accent);
+  font: 700 var(--text-4xl) / 0.9 var(--font-sans);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.service-stack__title {
+  max-width: none;
+  margin: 0 0 0.75rem;
+  color: var(--color-ink);
+  font: 600 var(--text-2xl) / 1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.service-stack__text {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-lg) / 1.6 var(--font-sans);
+}
+.service-stack__count {
+  padding-top: 0.4rem;
+  color: var(--color-ink-faint);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 959.98px) {
+  .service-cards, .service-cards--n4, .service-cards--bento.service-cards--n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-cards:not(.service-cards--n4):not(.service-cards--bento) { grid-template-columns: minmax(0, 1fr); }
+  .service-cards--bento .service-cards__card:first-child { grid-row: auto; grid-column: 1 / -1; }
+  .service-cards--bento.service-cards--n4 .service-cards__card:last-child { grid-column: 1 / -1; }
+  .service-stack__card { grid-template-columns: 4.5rem minmax(0, 1fr) auto; }
+}
+@media (max-width: 767.98px) {
+  .service-cards, .service-cards--n4, .service-cards--bento, .service-cards--bento.service-cards--n4 { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .service-cards--bento .service-cards__card:first-child .service-cards__num { font-size: var(--text-3xl); }
+  .service-stack__item { top: calc(var(--nav-height) + 1rem + var(--i) * 0.875rem); }
+  .service-stack__card { grid-template-columns: auto minmax(0, 1fr); min-height: 0; }
+  .service-stack__num { font-size: var(--text-3xl); }
+  .service-stack__title { font-size: var(--text-xl); }
+  .service-stack__text { font-size: var(--text-base); }
+  .service-stack__count { display: none; }
+}
+@media (max-width: 479.98px) {
+  .service-cards__card, .service-cards--bento .service-cards__card:first-child { padding: 1.25rem; }
+  .service-stack__card { padding: 1.25rem; gap: 1rem; }
+}

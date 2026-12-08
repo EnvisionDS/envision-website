@@ -1,0 +1,65 @@
+/* Envision: the Services page's "Better together" (components/services/ServicesIndex.tsx): three bundles of services
+   often taken together, each a card with why, then its three services added up (styles/service-chip.css). Built only
+   from the design tokens in styles/tokens.css; each bundle is the shared card (.card in styles/ui.css) with its cursor
+   light (.beam).
+
+     <div class="service-bundles">
+       <article class="service-bundles__card card beam rv">
+         <h3 class="service-bundles__title">Launch a new website</h3>
+         <p class="service-bundles__text">…</p>
+         <div class="service-bundles__stack">
+           <span class="service-bundles__row"> <a class="service-chip">…</a> </span>
+           <span class="service-bundles__row"> <span class="service-bundles__plus" aria-hidden="true">+</span> <a class="service-chip">…</a> </span> …
+         </div>
+       </article> …
+     </div>
+
+   The cards keep the homepage's rhythm: 1rem between them, 1.75rem inside (1.25rem on a phone), the heading in
+   --text-xl. */
+
+.service-bundles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.service-bundles__card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-width: 0;
+  padding: 1.75rem;
+}
+
+.service-bundles__title {
+  max-width: none;
+  margin: 0 0 0.6rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.service-bundles__text {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+
+/* the services, added up under a hairline: a "+" in a narrow column before each but the first */
+.service-bundles__stack {
+  display: grid;
+  align-content: end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+.service-bundles__row { display: grid; grid-template-columns: 1rem minmax(0, 1fr); align-items: center; gap: 0.6rem; }
+.service-bundles__row > .service-chip { grid-column: 2; }
+.service-bundles__plus { color: var(--color-ink-faint); font: 400 var(--text-lg) / 1 var(--font-sans); text-align: center; }
+
+@media (max-width: 959.98px) {
+  .service-bundles { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479.98px) {
+  .service-bundles__card { padding: 1.25rem; }
+}

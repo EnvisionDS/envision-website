@@ -1,0 +1,156 @@
+/* Envision: the inside of the homepage's Our work section (components/home/OurWork.tsx), built only from the design
+   tokens in styles/tokens.css and the shared building blocks in styles/ui.css (.card, .tag, .button).
+
+     <div class="work">                                           the projects, three across, then two, then one
+       <article class="proj card card--link reveal">
+         <div class="body">
+           <span class="proj-logo">…the client's logo…</span>       on a plate that keeps it readable in both themes
+           <span class="tag">Website Design &amp; Development</span>
+           <h3>EdenCare</h3>
+           <p>…</p>
+           <button class="visit button" data-case="edencare">See how we helped <span>→</span></button>
+         </div>
+       </article>
+     </div>
+     <div class="proof-sub reveal" id="reviews"><h3>What our clients say about us</h3></div>
+     <div class="reviews">
+       <figure class="review card [slot] reveal">                  .slot: a review still to come, drawn dashed
+         <div class="stars">★★★★★</div>
+         <blockquote>…</blockquote>
+         <figcaption class="who"><span class="av">EC</span><span><b>EdenCare</b><span>…</span></span></figcaption>
+       </figure>
+     </div>
+
+   The button stretches over its whole card (.visit::after), so a click anywhere on the card opens the case study
+   (lib/client/work.js finds the card by .proj and the button by [data-case]). Keyboard focus stays on the button and
+   rings the card. The client logos (.logo-eden, .logo-gh, .logo-macro, from lib/work.tsx) are used inside the case-study
+   window too (styles/case-window.css). */
+
+.work {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+/* ---- a project ---- */
+.proj { position: relative; display: flex; flex-direction: column; }
+.proj .body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 2.4vw, 2.2rem);
+}
+.proj h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font: 700 var(--text-xl) / 1.2 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.proj p {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+.proj .visit { margin-top: 0.6rem; }
+.proj .visit::after { content: ""; position: absolute; inset: 0; }
+.proj:hover .visit { background: var(--color-brand-bright); border-color: var(--color-brand-bright); }
+.proj .visit span { display: inline-block; transition: transform 0.25s var(--ease-out); }
+.proj:hover .visit span { transform: translateX(3px); }
+/* the focus ring goes round the card the button covers, not the button alone */
+.proj .visit:focus-visible { outline: none; }
+.proj:has(.visit:focus-visible) { outline: 2px solid var(--color-glow); outline-offset: 3px; }
+
+/* ---- the client logos, on a plate: light for the dark logos, the night for Macroplan's white one. The plates stay the
+   same in both themes, because the logos do ---- */
+.proj-logo {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 4rem;
+  padding: 0 1.2rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: var(--color-night-ink);
+}
+.proj-logo:has(.logo-macro) {
+  border-color: color-mix(in srgb, var(--color-night-glow) 35%, transparent);
+  background: var(--color-night);
+}
+.logo-gh { display: block; width: auto; height: 40px; }
+.logo-macro { display: block; width: auto; height: 34px; }
+/* EdenCare's logo is its mark and its name in type; the name's two greens are the client's own, set in lib/work.tsx */
+.logo-eden {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 700 var(--text-xl) / 1 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.logo-eden img { display: block; width: auto; height: 30px; }
+.logo-eden b { font-weight: 700; }
+
+/* ---- the reviews ---- */
+.proof-sub { margin-top: 4.5rem; scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
+.proof-sub h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font: 700 var(--text-2xl) / 1.2 var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.8rem;
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  padding: clamp(1.5rem, 2.4vw, 2.2rem);
+}
+.review .stars { display: flex; gap: 0.2rem; color: var(--color-accent); font-size: var(--text-base); line-height: 1; letter-spacing: 0.05em; }
+.review blockquote {
+  flex: 1;
+  margin: 0;
+  color: var(--color-ink);
+  font: 400 var(--text-lg) / 1.5 var(--font-sans);
+}
+.review .who { display: flex; align-items: center; gap: 0.8rem; }
+.review .av {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-control);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+}
+.review .who b { display: block; color: var(--color-ink); font: 600 var(--text-sm) / 1.4 var(--font-sans); }
+.review .who b + span { display: block; color: var(--color-ink-faint); font: 400 var(--text-sm) / 1.4 var(--font-sans); }
+
+/* a review still to come: an outline only, its words quieter */
+.review.slot { border-style: dashed; background: transparent; }
+.review.slot .stars { color: var(--color-line-strong); }
+.review.slot blockquote { color: var(--color-ink-soft); font-style: italic; }
+
+@media (max-width: 1100px) {
+  .work, .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proj:last-child:nth-child(odd), .review:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .work, .reviews { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proj .visit span { transition: none; }
+}

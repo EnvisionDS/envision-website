@@ -1,0 +1,241 @@
+/* Envision: a service's page between its first screen and its closing call (components/services/ServicePage.tsx; the
+   wording is in lib/services.tsx): the overview beside its particle sculpture, what's included with who it is best for,
+   a service's own extra block (location strategy's "In detail"), and the previous / next service under the closing
+   call. Every section is the site's section frame (styles/section.css). The plain steps are styles/service-steps.css and
+   the two link cards styles/service-pairs.css. Built only from the design tokens in styles/tokens.css and the shared
+   building blocks in styles/ui.css (the card, the small label, the cursor light).
+
+     <section class="section service-overview" aria-labelledby="ov-h">
+       <div class="service-overview__copy rv">
+         <p class="section__label" id="ov-h">Overview</p>
+         <div class="prose service-overview__prose"> <p>…</p> <p>…</p> </div>    the first paragraph is the larger one
+       </div>
+       <div class="sculpt" data-shape="globe" aria-hidden="true">                lib/client/sculpture.js draws into it
+         <span class="service-overview__hint">Move through it, or click to scatter it</span>
+       </div>
+     </section>
+
+     <section class="section" aria-labelledby="in-h">
+       <div class="sec-head rv"> <p class="label section__label">What's included</p> <h2 class="section__title">…</h2> </div>
+       <ul class="service-ticks rv"> <li class="service-ticks__item card beam"> <svg>tick</svg> <span>…</span> </li> … </ul>
+       <div class="service-fit card beam rv"> <p class="tag service-fit__label">Best for</p> <p class="fit-t service-fit__text">…</p> </div>
+     </section>
+
+     a service's extra block, written in lib/services.tsx:
+     <section class="section" aria-labelledby="loc-h">
+       <div class="sec-head rv">…</div>
+       <div class="service-detail rv">
+         <div class="service-detail__col card beam"> <h3 class="service-detail__title">…</h3> <ul class="service-detail__list"> <li>…</li> </ul> </div> …
+       </div>
+     </section>
+
+     <nav class="service-pager" aria-label="More services">
+       <a class="service-pager__link card card--link" href="…"> <small class="tag service-pager__label">Previous service</small> <span class="service-pager__name">← …</span> </a>
+       <a class="service-pager__link service-pager__link--next card card--link" href="…">…</a>
+     </nav>
+
+   "sec-head", "label", "rv", "prose", "fit-t", "beam" and "sculpt" stay on the markup because lib/client/service.js and
+   lib/client/sculpture.js find what they animate by them. The inline --c on the page and on the links is the service's
+   own blue, read by the 3D scenes; nothing here reads it. */
+
+/* ---- the overview, beside the particle sculpture ---- */
+.service-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.service-overview:has(.sculpt.off) { grid-template-columns: minmax(0, 1fr); }   /* no WebGL: the words take the row */
+.service-overview__copy { min-width: 0; }
+.service-overview__copy .section__label { margin-bottom: 1.5rem; }
+
+.service-overview__prose { display: grid; gap: 1.2rem; margin: 0; padding: 0; }
+.service-overview__prose p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--color-ink);
+  font: 400 var(--text-xl) / 1.55 var(--font-sans);
+  letter-spacing: -0.005em;
+}
+.service-overview__prose p + p {
+  max-width: 62ch;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.7 var(--font-sans);
+  letter-spacing: 0;
+}
+
+/* the sculpture: a square the shape turns in, softly lit from inside; the canvas fades in once it is drawn (.ready), and
+   the box leaves the page if WebGL is missing (.off) */
+.sculpt {
+  position: relative;
+  width: 100%;
+  max-height: 460px;
+  aspect-ratio: 1;
+  justify-self: center;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.sculpt::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: var(--radius-round);
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 70%);
+  filter: blur(10px);
+}
+.sculpt canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
+.sculpt.ready canvas { opacity: 1; }
+.sculpt.off { display: none; }
+
+/* the hint under it, for a mouse only */
+.service-overview__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 0.2rem;
+  max-width: none;
+  margin: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--color-ink-faint);
+  font: 400 var(--text-xs) / 1.4 var(--font-sans);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s 0.8s;
+}
+.sculpt.ready .service-overview__hint { opacity: 1; }
+@media (hover: none) {
+  .service-overview__hint { display: none; }
+}
+
+/* ---- the ticked list: what's included, as cards in a grid ---- */
+.service-ticks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-ticks__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 1.75rem;
+  color: var(--color-ink);
+  font: 400 var(--text-base) / 1.55 var(--font-sans);
+  scroll-margin-top: calc(var(--nav-height) + 2rem);   /* a link to one item (#maintenance) lands clear of the nav bar */
+}
+.service-ticks__item svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- the card that stands out: who it is best for. It is the lit card (.card--lit in styles/ui.css); what is inside
+   it is below ---- */
+
+/* best for: the label in the first column, the sentence across the other two, in line with the cards above */
+.service-fit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: baseline;
+  gap: 1rem 2.5rem;
+  margin-top: 1rem;
+  padding: 1.75rem;
+}
+.service-fit__label { max-width: none; margin: 0; }
+.service-fit__text {
+  grid-column: span 2;
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-ink);
+  font: 400 var(--text-lg) / 1.55 var(--font-sans);
+}
+
+/* ---- a service's extra block: three cards of short lists ---- */
+.service-detail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.service-detail__col { padding: 1.75rem; }
+.service-detail__title {
+  max-width: none;
+  margin: 0 0 1rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.service-detail__list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.service-detail__list li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.55 var(--font-sans);
+}
+.service-detail__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+}
+
+/* ---- the previous and next service, under the closing call, in the page's column ---- */
+.service-pager {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-block: 2.5rem;
+  padding-inline: max(var(--page-inset), env(safe-area-inset-left, 0px)) max(var(--page-inset), env(safe-area-inset-right, 0px));
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 50%, transparent);
+}
+.service-pager__link {
+  display: grid;
+  align-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.service-pager__link--next { text-align: right; }
+.service-pager__label { display: block; max-width: none; margin: 0; }
+.service-pager__name { color: var(--color-ink); font: 600 var(--text-lg) / 1.3 var(--font-sans); letter-spacing: -0.005em; }
+
+/* ---- narrower screens ---- */
+@media (max-width: 959.98px) {
+  .service-overview { grid-template-columns: minmax(0, 1fr); }
+  .sculpt { max-width: 440px; aspect-ratio: 1.1; }
+  .service-ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-detail { grid-template-columns: minmax(0, 1fr); }
+  .service-fit { grid-template-columns: minmax(0, 1fr); }
+  .service-fit__text { grid-column: auto; }
+}
+@media (max-width: 767.98px) {
+  .service-ticks { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479.98px) {
+  .service-overview__prose p { font-size: var(--text-lg); }
+  .service-overview__prose p + p { font-size: var(--text-base); }
+  .service-ticks__item, .service-fit, .service-detail__col { padding: 1.25rem; }
+  .service-pager { grid-template-columns: minmax(0, 1fr); }
+  .service-pager__link--next { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpt canvas, .service-overview__hint { transition: none; }
+}

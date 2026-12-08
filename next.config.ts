@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // each page's stylesheets load as they are imported, in that order, and aren't merged with other pages' CSS
-  experimental: { cssChunking: "strict" },
+  // `next dev` would otherwise write an AGENTS.md here: its notes for coding agents, and its upgrade reminders
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+
+  // No `experimental.cssChunking` here: "strict" is a webpack-only setting. Turbopack, which builds this site, ignored
+  // it up to Next.js 16.2 and refuses it from 16.3. Stylesheet order is checked with scripts/remake/styles-snapshot.cjs.
 
   // the live site's pages that this version folds into the homepage
   async redirects() {

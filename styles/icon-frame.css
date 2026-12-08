@@ -1,0 +1,119 @@
+/* Envision: an icon in 3D in a framed card: the picture beside the title on a service's page and on a blog post. Built
+   only from the design tokens in styles/tokens.css.
+
+     <div class="icon-frame" aria-hidden="true">
+       <div class="icon-frame__card" data-icon3d="">
+         <span class="icon-frame__flat"> <svg>…</svg> </span>       the flat icon, shown until the 3D one is drawn
+       </div>
+       <span class="icon-frame__chip">                              a small card naming what the icon stands for
+         <i> <svg>…</svg> </i>
+         <span> <b>Website Design</b> Web Design & Development </span>
+       </span>
+     </div>
+
+   lib/client/icon3d.js finds the card by data-icon3d, turns the flat icon's lines into glossy tubes on a canvas it adds,
+   and marks the card .ready once the first frame is drawn. Without WebGL the flat icon stays. The 3D icon takes its
+   colour from the page (--c, set by the page for its scripts); the card around it is in the site's own blues. */
+
+.icon-frame { position: relative; width: 100%; max-width: 27.5rem; aspect-ratio: 4 / 5; justify-self: end; }
+
+/* a second outline, set off down and to the right */
+.icon-frame::before {
+  content: "";
+  position: absolute;
+  inset: 1.375rem -1.375rem -1.375rem 1.375rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-surface);
+  pointer-events: none;
+}
+
+/* the card: a raised surface with a soft light behind the icon */
+.icon-frame__card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: radial-gradient(70% 55% at 50% 44%, var(--color-tint), transparent 72%), var(--color-raised);
+}
+/* a faint ring behind the icon, and the shadow it floats above */
+.icon-frame__card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 74%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, transparent);
+  border-radius: var(--radius-round);
+  pointer-events: none;
+}
+.icon-frame__card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  width: 42%;
+  height: 7%;
+  translate: -50% 0;
+  border-radius: var(--radius-round);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-brand) 45%, transparent), transparent);
+  filter: blur(6px);
+  pointer-events: none;
+  animation: icon-frame-shadow 7s ease-in-out infinite;
+}
+@keyframes icon-frame-shadow { 50% { scale: 0.86; opacity: 0.7; } }
+
+.icon-frame__card canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
+.icon-frame__card.ready canvas { opacity: 1; }
+
+.icon-frame__flat { position: absolute; left: 50%; top: 45%; width: 44%; translate: -50% -50%; color: var(--color-accent); transition: opacity 0.5s ease; }
+.icon-frame__flat svg { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-frame__card.ready .icon-frame__flat { opacity: 0; }
+
+/* the small card that names it: glass, floating a little over the frame's corner */
+.icon-frame__chip {
+  position: absolute;
+  z-index: 3;
+  left: -1.75rem;
+  bottom: 9%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 1rem 0.65rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: var(--color-glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-panel);
+  color: var(--color-ink-soft);
+  font: 400 var(--text-xs) / 1.35 var(--font-sans);
+  animation: icon-frame-float 6s ease-in-out infinite;
+}
+.icon-frame__chip > i { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; background: color-mix(in srgb, var(--color-accent) 18%, transparent); color: var(--color-accent); }
+.icon-frame__chip svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-frame__chip b { display: block; color: var(--color-ink); font: 600 var(--text-sm) / 1.3 var(--font-sans); }
+@keyframes icon-frame-float { 50% { transform: translateY(-6px); } }
+
+/* under the words on a narrow screen: a wide card, the icon to the right of its middle */
+@media (max-width: 959.98px) {
+  .icon-frame { max-width: none; aspect-ratio: 16 / 11; justify-self: stretch; margin-top: 0.6rem; }
+  .icon-frame::before { inset: 0.875rem -0.625rem -0.875rem 0.875rem; }
+  .icon-frame__chip { left: 0.75rem; }
+  .icon-frame__card::before { left: 70%; width: auto; height: 74%; }
+  .icon-frame__card::after { left: 70%; bottom: 9%; width: 30%; }
+  .icon-frame__flat { left: 70%; width: auto; height: 50%; }
+  .icon-frame__flat svg { width: auto; height: 100%; }
+}
+/* on a phone the label no longer fits beside the icon, so it hangs from the card's lower edge instead of lying over
+   the icon; the frame keeps that much room under it */
+@media (max-width: 559.98px) {
+  .icon-frame { margin-bottom: 2.5rem; }
+  .icon-frame__chip { bottom: -2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-frame__chip, .icon-frame__card::after { animation: none; }
+  .icon-frame__card canvas, .icon-frame__flat { transition: none; }
+}

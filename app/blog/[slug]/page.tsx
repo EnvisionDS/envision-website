@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogPost } from "@/components/blog/Blog";
-import SiteHeader from "@/components/site/SiteHeader";
+import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 import { POSTS, POST_BY_SLUG } from "@/lib/blog";
 import "@/lib/fonts/site";
-import "@/styles/service.css";
-import "@/styles/mega.css";
-import "@/styles/blog.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import "@/styles/base.css";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -29,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <SiteHeader current="blog" />
+      <SiteNav current="blog" within />
       <BlogPost p={p} />
       <SiteFooter href="/blog" label="Back to all posts" />
       <ServiceScripts page="blog" />

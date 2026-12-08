@@ -1,0 +1,230 @@
+/* Envision: a service page's checklists (components/services/More.tsx, the "checklist" sections; the words are in
+   lib/service-more/): what to have ready, signs you need this, what a good one has. Every point carries a tick in the
+   logo's lighter blue. Three layouts, so the pages don't all look alike (lib/service-more/index.ts says which page gets
+   which):
+
+     tiles: each point a small card, three across
+       <ul class="service-ticks rv">
+         <li class="service-ticks__item card"><svg …/><span>…</span></li> …
+       </ul>
+
+     rows: a large numbered list between hairlines, its tick lighting when pointed at (the section is centred over it,
+     section--centred)
+       <ol class="service-rows rv">
+         <li class="service-rows__row">
+           <span class="service-rows__n">01</span> <span class="service-rows__text">…</span>
+           <span class="service-rows__tick" aria-hidden="true"><svg …/></span>
+         </li> …
+       </ol>
+
+     a clipboard: one card holding the section's heading, a count, and boxes that tick themselves one by one as it comes
+     into view while the count rolls up to match
+       <div class="service-clip card beam" data-play="" style="--n: 5">
+         <div class="service-clip__top">
+           <div class="sec-head rv"> … the label, heading and lead (styles/section.css) … </div>
+           <p class="service-clip__count" aria-hidden="true"><b><span>0</span><span>1</span>…</b> / 5</p>
+         </div>
+         <ul class="service-clip__list">
+           <li class="service-clip__item" style="--i: 0"><span class="service-clip__box" aria-hidden="true"><svg …/></span><span>…</span></li> …
+         </ul>
+       </div>
+
+   lib/client/service.js adds "play" to the clipboard as it comes into view (at once with reduced motion, when the boxes
+   are simply ticked and the count shows the total). The cards are the shared card (.card in styles/ui.css). Built only
+   from the design tokens in styles/tokens.css. */
+
+/* ---- tiles ---- */
+.service-ticks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-ticks__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.25rem 1.5rem;
+  font: 400 var(--text-base) / 1.55 var(--font-sans);
+}
+.service-ticks .service-ticks__item { color: var(--color-ink); }
+.service-ticks__item svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background: var(--color-tint);
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- rows ---- */
+.service-rows {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+  text-align: left;
+}
+.service-rows__row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+/* a soft wash of the logo blue sweeps in under the row that is pointed at */
+.service-rows__row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--color-tint), transparent 80%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+.service-rows__row:hover::before { transform: none; }
+.service-rows__n {
+  color: var(--color-accent);
+  font: 500 var(--text-sm) / 1.4 var(--font-sans);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.service-rows__text {
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.35 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.service-rows__tick {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  opacity: 0.55;
+  transition: opacity 0.35s, background-color 0.35s, border-color 0.35s;
+}
+.service-rows__tick svg { width: 1rem; height: 1rem; fill: none; stroke: var(--color-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.service-rows__row:hover .service-rows__tick { opacity: 1; border-color: var(--color-accent); background: var(--color-tint); }
+
+/* ---- the clipboard ---- */
+.service-clip {
+  --t: 0.38s;                                    /* how long each box takes to tick */
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+.service-clip.card {
+  border-color: color-mix(in srgb, var(--color-accent) 30%, var(--color-line));
+  background:
+    radial-gradient(70% 90% at 100% 0%, var(--color-tint), transparent 60%),
+    color-mix(in srgb, var(--color-raised) 70%, transparent);
+}
+.service-clip > * { position: relative; }   /* above the light */
+/* the clip at the top edge */
+.service-clip::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 7.5rem;
+  height: 0.75rem;
+  transform: translateX(-50%);
+  background: var(--color-line-strong);
+}
+.service-clip__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.service-clip__count {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink-faint);
+  font: 700 var(--text-3xl) / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+.service-clip__count b { display: block; height: 1em; overflow: hidden; color: var(--color-accent); font-weight: 700; }
+.service-clip__count b span { display: block; height: 1em; text-align: right; }
+.service-clip.play .service-clip__count b span { animation: service-clip-roll calc(var(--n) * var(--t)) steps(var(--n)) 0.5s forwards; }
+@keyframes service-clip-roll { to { transform: translateY(calc(var(--n) * -100%)); } }
+
+.service-clip__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-clip__item {
+  --d: calc(0.5s + var(--i) * var(--t) + 0.2s);  /* each box waits for the one before */
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--color-accent) 25%, var(--color-line));
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.55 var(--font-sans);
+  transition: color 0.4s var(--d);
+}
+.service-clip__box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.05rem;
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  background: transparent;
+  transition: background-color 0.3s var(--d), border-color 0.3s var(--d);
+}
+.service-clip__box svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: var(--color-on-brand);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.35s ease var(--d);
+}
+.service-clip.play .service-clip__item { color: var(--color-ink); }
+.service-clip.play .service-clip__box { border-color: var(--color-brand); background: var(--color-brand); }
+.service-clip.play .service-clip__box svg { stroke-dashoffset: 0; }
+
+@media (max-width: 959.98px) {
+  .service-ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .service-ticks { grid-template-columns: minmax(0, 1fr); }
+  .service-clip__top { flex-direction: column; gap: 0; }
+  .service-clip .service-clip__top .sec-head { margin-bottom: 1.25rem; }
+  .service-clip__count { margin-bottom: 1.5rem; font-size: var(--text-2xl); }
+  .service-clip__list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479.98px) {
+  .service-rows__row { grid-template-columns: 2.5rem minmax(0, 1fr); padding-inline: 0.25rem; }
+  .service-rows__text { font-size: var(--text-lg); }
+  .service-rows__tick { display: none; }
+  .service-ticks__item { padding: 1.1rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-rows__row::before, .service-rows__tick, .service-clip__item, .service-clip__box, .service-clip__box svg { transition: none; }
+  .service-clip.play .service-clip__count b span { animation: none; transform: translateY(calc(var(--n) * -100%)); }
+}

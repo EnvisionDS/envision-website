@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     key: "website-design",
     href: "/services/website-design-and-development",
     group: "web",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Website Design",
     metaTitle: "Website Design | Envision",
     description:
@@ -126,7 +126,7 @@ export const SERVICES: Service[] = [
     key: "website-development",
     href: "/services/website-development",
     group: "web",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Website Development",
     metaTitle: "Website Development | Envision",
     description: "A fast, secure website built properly, so it's easy to manage and ready to grow with you.",
@@ -211,7 +211,7 @@ export const SERVICES: Service[] = [
     key: "ecommerce",
     href: "/services/e-commerce-websites",
     group: "web",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "E-Commerce Websites",
     metaTitle: "E-Commerce Websites | Envision",
     description: "Online stores that are easy to browse, simple to buy from and straightforward for you to run.",
@@ -299,7 +299,7 @@ export const SERVICES: Service[] = [
     key: "ux-ui-design",
     href: "/services/ux-ui-design",
     group: "web",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "UX/UI Design",
     metaTitle: "UX/UI Design | Envision",
     description:
@@ -389,7 +389,7 @@ export const SERVICES: Service[] = [
     key: "conversion",
     href: "/services/conversion",
     group: "web",
-    color: "#a9c7e8",
+    color: "var(--color-tone-pale)",
     name: "Conversion Optimisation",
     metaTitle: "Conversion Optimisation | Envision",
     description: "Traffic that does not convert is wasted opportunity.",
@@ -473,7 +473,7 @@ export const SERVICES: Service[] = [
     key: "website-maintenance",
     href: "/services/website-maintenance",
     group: "web",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Website Maintenance & Support",
     metaTitle: "Website Maintenance & Support | Envision",
     description: "Ongoing care that keeps your website fast, secure and up to date, so you can focus on your business.",
@@ -557,7 +557,7 @@ export const SERVICES: Service[] = [
     key: "seo",
     href: "/services/seo-and-content-strategy",
     group: "mkt",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "SEO & Local Search",
     metaTitle: "SEO & Local Search | Envision",
     description: "If your ideal customers are searching online and not finding you, we fix that.",
@@ -642,7 +642,7 @@ export const SERVICES: Service[] = [
     key: "google-business-profile",
     href: "/services/google-business-profile",
     group: "mkt",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Google Business Profile",
     metaTitle: "Google Business Profile | Envision",
     description: "Show up in Google Maps and local searches, with a profile that makes people want to call.",
@@ -726,7 +726,7 @@ export const SERVICES: Service[] = [
     key: "paid-ads",
     href: "/services/paid-ads-management",
     group: "mkt",
-    color: "#3f86dd",
+    color: "var(--color-tone-mid)",
     name: "Google Ads & Meta Ads",
     metaTitle: "Google Ads & Meta Ads | Envision",
     description:
@@ -813,7 +813,7 @@ export const SERVICES: Service[] = [
     key: "content-creation",
     href: "/services/content-creation",
     group: "mkt",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Content Creation",
     metaTitle: "Content Creation | Envision",
     description: "Words, photos and videos that answer your customers' questions and help them choose you.",
@@ -898,7 +898,7 @@ export const SERVICES: Service[] = [
     key: "social-media",
     href: "/services/social-media",
     group: "mkt",
-    color: "#74afec",
+    color: "var(--color-tone-soft)",
     name: "Social Media Management",
     metaTitle: "Social Media Management | Envision",
     description: "Social media works when it is consistent, clear, and built around your audience.",
@@ -980,7 +980,7 @@ export const SERVICES: Service[] = [
     key: "call-form-tracking",
     href: "/services/call-form-tracking",
     group: "mkt",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Campaign Tracking & Reporting",
     metaTitle: "Campaign Tracking & Reporting | Envision",
     description: "Know exactly which campaigns, pages and searches are bringing in calls and enquiries.",
@@ -1065,7 +1065,7 @@ export const SERVICES: Service[] = [
     key: "crm-setup",
     href: "/services/crm-setup",
     group: "auto",
-    color: "#2f80c9",
+    color: "var(--color-tone-deep)",
     name: "CRM Setup & Optimisation",
     metaTitle: "CRM Setup & Optimisation | Envision",
     description: "Every enquiry in one place, so nothing slips through and your team always knows what's next.",
@@ -1151,7 +1151,7 @@ export const SERVICES: Service[] = [
     key: "email-crm",
     href: "/services/email-crm",
     group: "auto",
-    color: "#8fd3f4",
+    color: "var(--color-tone-ice)",
     name: "Email Follow-Up Sequences",
     metaTitle: "Email and CRM Nurture | Envision",
     description: "Most leads do not buy immediately.",
@@ -1235,7 +1235,7 @@ export const SERVICES: Service[] = [
     key: "lead-capture",
     href: "/services/lead-capture",
     group: "auto",
-    color: "#2f80c9",
+    color: "var(--color-tone-deep)",
     name: "Lead Capture & Follow-Ups",
     metaTitle: "Lead Capture & Follow-Ups | Envision",
     description:
@@ -1322,7 +1322,7 @@ export const SERVICES: Service[] = [
     key: "booking-reminders",
     href: "/services/booking-reminders",
     group: "auto",
-    color: "#2f80c9",
+    color: "var(--color-tone-deep)",
     name: "Booking Reminders & Review Requests",
     metaTitle: "Booking Reminders & Review Requests | Envision",
     description: "Automatic confirmations, reminders and review requests that cut no-shows and save your team time.",
@@ -1406,7 +1406,7 @@ export const SERVICES: Service[] = [
     key: "review-requests",
     href: "/services/review-requests",
     group: "auto",
-    color: "#2f80c9",
+    color: "var(--color-tone-deep)",
     name: "Review Requests",
     metaTitle: "Review Requests | Envision",
     description: "More reviews from happy customers, asked at the right moment, without you having to remember.",
@@ -1490,7 +1490,7 @@ export const SERVICES: Service[] = [
     key: "automation",
     href: "/services/automation",
     group: "auto",
-    color: "#2f80c9",
+    color: "var(--color-tone-deep)",
     name: "Workflow Automation",
     metaTitle: "Workflow Automation | Envision",
     description: "Smart automations that handle the repetitive parts of your marketing and follow-up process.",
@@ -1576,7 +1576,7 @@ export const SERVICES: Service[] = [
     key: "connecting-tools",
     href: "/services/connecting-tools",
     group: "auto",
-    color: "#2f80c9",
+    color: "var(--color-tone-deep)",
     name: "System Integrations",
     metaTitle: "System Integrations | Envision",
     description: "Your website, CRM, calendar, phone and email working together, instead of in separate boxes.",
@@ -1662,7 +1662,7 @@ export const SERVICES: Service[] = [
     key: "digital-strategy",
     href: "/services/digital-strategy-and-planning",
     group: "consult",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Digital Strategy & Planning",
     metaTitle: "Digital Strategy & Planning | Envision",
     description: "A clear plan for your website, marketing and systems, so your time and budget go to what matters most.",
@@ -1749,7 +1749,7 @@ export const SERVICES: Service[] = [
     key: "audits",
     href: "/services/website-and-marketing-audits",
     group: "consult",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Website & Marketing Audits",
     metaTitle: "Website & Marketing Audits | Envision",
     description: "An honest look at what's working, what isn't and what to fix first across your website and marketing.",
@@ -1837,7 +1837,7 @@ export const SERVICES: Service[] = [
     key: "software-selection",
     href: "/services/software-and-platform-selection",
     group: "consult",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Software & Platform Selection",
     metaTitle: "Software & Platform Selection | Envision",
     description: "Help choosing the right CRM, website platform or business tools, so you buy what fits and skip what you won't use.",
@@ -1924,7 +1924,7 @@ export const SERVICES: Service[] = [
     key: "process-reviews",
     href: "/services/business-process-reviews",
     group: "consult",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Business Process Reviews",
     metaTitle: "Business Process Reviews | Envision",
     description: "See how work really moves through your business, and where time, money and enquiries are being lost.",
@@ -2013,7 +2013,7 @@ export const SERVICES: Service[] = [
     key: "location-strategy",
     href: "/location-strategy",
     group: "consult",
-    color: "#5b9be6",
+    color: "var(--color-tone)",
     name: "Location Strategy",
     metaTitle: "Location Strategy | Envision",
     description: "Before spending on marketing, it pays to understand where your best opportunities actually are.",
@@ -2041,49 +2041,49 @@ export const SERVICES: Service[] = [
     bestFor:
       "Choosing a first premises, weighing up a second location, or deciding which nearby areas to advertise in first.",
     extra: (
-      <section className="band" aria-labelledby="loc-h">
-        <div className="wrap">
-          <div className="sec-head rv">
-            <p className="label">In detail</p>
-            <h2 id="loc-h">Who it suits, what we look at, what you get</h2>
+      <section className="section" aria-labelledby="loc-h">
+        <div className="sec-head rv">
+          <p className="label section__label">In detail</p>
+          <h2 className="section__title" id="loc-h">
+            Who it suits, what we look at, what you get
+          </h2>
+        </div>
+        <div className="service-detail rv">
+          <div className="service-detail__col card beam">
+            <h3 className="service-detail__title">Who it is for</h3>
+            <ul className="service-detail__list">
+              <li>Cafes and restaurants</li>
+              <li>Clinics and allied health providers</li>
+              <li>Gyms and fitness studios</li>
+              <li>Retail stores</li>
+              <li>Service-based businesses</li>
+              <li>Franchises</li>
+              <li>New business owners choosing their first location</li>
+              <li>Existing businesses looking to expand</li>
+            </ul>
           </div>
-          <div className="cols rv">
-            <div className="col beam">
-              <h3>Who it is for</h3>
-              <ul>
-                <li>Cafes and restaurants</li>
-                <li>Clinics and allied health providers</li>
-                <li>Gyms and fitness studios</li>
-                <li>Retail stores</li>
-                <li>Service-based businesses</li>
-                <li>Franchises</li>
-                <li>New business owners choosing their first location</li>
-                <li>Existing businesses looking to expand</li>
-              </ul>
-            </div>
-            <div className="col beam">
-              <h3>What we look at</h3>
-              <ul>
-                <li>Customer demographics</li>
-                <li>Nearby competitors</li>
-                <li>Local demand</li>
-                <li>Suburb and area trends</li>
-                <li>Accessibility and visibility</li>
-                <li>Search behaviour</li>
-                <li>Opportunity gaps</li>
-                <li>Local marketing potential</li>
-              </ul>
-            </div>
-            <div className="col beam">
-              <h3>What you receive</h3>
-              <ul>
-                <li>Location opportunity summary</li>
-                <li>Competitor and area insights</li>
-                <li>Suburb or area comparison</li>
-                <li>Recommended target areas</li>
-                <li>Marketing recommendations based on the location insights</li>
-              </ul>
-            </div>
+          <div className="service-detail__col card beam">
+            <h3 className="service-detail__title">What we look at</h3>
+            <ul className="service-detail__list">
+              <li>Customer demographics</li>
+              <li>Nearby competitors</li>
+              <li>Local demand</li>
+              <li>Suburb and area trends</li>
+              <li>Accessibility and visibility</li>
+              <li>Search behaviour</li>
+              <li>Opportunity gaps</li>
+              <li>Local marketing potential</li>
+            </ul>
+          </div>
+          <div className="service-detail__col card beam">
+            <h3 className="service-detail__title">What you receive</h3>
+            <ul className="service-detail__list">
+              <li>Location opportunity summary</li>
+              <li>Competitor and area insights</li>
+              <li>Suburb or area comparison</li>
+              <li>Recommended target areas</li>
+              <li>Marketing recommendations based on the location insights</li>
+            </ul>
           </div>
         </div>
       </section>

@@ -1,0 +1,77 @@
+/* Envision: the Services page's "What happens after you get in touch" (components/services/ServicesIndex.tsx): four
+   steps along one line, from the discovery call to measuring what works. The section is centred over them
+   (.section--centred in styles/section.css). Built only from the design tokens in styles/tokens.css.
+
+     <ol class="how-steps rv">
+       <li class="how-steps__step">
+         <span class="how-steps__number">01</span>
+         <b class="how-steps__title">A discovery call</b>
+         <p class="how-steps__text">…</p>
+       </li> …
+     </ol>
+
+   Each number sits in a square on the line that joins them; the last is filled with the logo blue, where the work
+   lands. Two across below 960px, without the line, then one. */
+
+.how-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+/* the line through the four squares, from the first to the last */
+.how-steps::before {
+  content: "";
+  position: absolute;
+  top: 1.375rem;
+  right: 12.5%;
+  left: 12.5%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 25%, transparent));
+}
+
+.how-steps__step { position: relative; display: grid; justify-items: center; align-content: start; min-width: 0; }
+
+.how-steps__number {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: var(--radius-control);
+  background: var(--color-ground);
+  box-shadow: 0 0 0 6px var(--color-ground);   /* the ground round the square, so the line stops short of it */
+  color: var(--color-accent);
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.how-steps__step:last-child .how-steps__number { border-color: var(--color-brand); background: var(--color-brand); color: var(--color-on-brand); }
+
+.how-steps__title {
+  display: block;
+  margin: 0 0 0.5rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.how-steps__text {
+  max-width: 30ch;
+  margin: 0 auto;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+
+@media (max-width: 959.98px) {
+  .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
+  .how-steps::before { display: none; }
+}
+@media (max-width: 479.98px) {
+  .how-steps { grid-template-columns: minmax(0, 1fr); }
+}

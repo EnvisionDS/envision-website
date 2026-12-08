@@ -1,0 +1,79 @@
+/* Envision: the About page's approach, three principles as rows between hairlines (components/about/AboutContent.tsx):
+   a number, the principle, and a sentence or two, with a line that draws across under each row as it arrives. Built only
+   from the design tokens in styles/tokens.css.
+
+     <ol class="principles">
+       <li class="principles__row rv">
+         <span class="principles__number">01</span>
+         <h3 class="principles__title">Strategy before spending</h3>
+         <p class="principles__text">…</p>
+         <span class="principles__rule"></span>
+       </li>
+       …
+     </ol>
+
+   lib/client/service.js gives each row .pre while it waits below the screen and .in as it arrives (styles/motion.css is
+   the rise itself); the line's drawing keys off the same two classes. */
+
+.principles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.principles__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem clamp(2rem, 5vw, 5rem);
+  margin: 0;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.principles__number {
+  color: var(--color-accent);
+  font: 700 var(--text-3xl) / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.principles__title {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink);
+  font: 700 var(--text-2xl) / 1.15 var(--font-sans);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.principles__text {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.65 var(--font-sans);
+}
+
+/* the line that draws across under the row as it arrives */
+.principles__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-glow) 40%, transparent);
+  transform-origin: 0 50%;
+}
+.principles__row.pre .principles__rule { transform: scaleX(0); }
+.principles__row.in .principles__rule { transition: transform 2s var(--ease-out) calc(var(--rd, 0ms) + 0.4s); }
+
+/* one column: the number beside the principle, the words under the principle */
+@media (max-width: 959.98px) {
+  .principles__row { grid-template-columns: 4rem minmax(0, 1fr); }
+  .principles__text { grid-column: 2; }
+}
+@media (max-width: 479.98px) {
+  .principles__row { grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; }
+  .principles__number { font-size: var(--text-2xl); }
+  .principles__title { font-size: var(--text-xl); }
+}

@@ -1,8 +1,20 @@
 import type { ReactNode } from "react";
 import type { MoreSection, ServiceMore, StairIcon } from "@/lib/service-more/types";
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
+import "@/styles/stairs.css";
+import "@/styles/service-cards.css";
+import "@/styles/faq.css";
+import "@/styles/service-questions.css";
+import "@/styles/service-compare.css";
+import "@/styles/service-checklist.css";
 
-// The extra parts of a service page (content in lib/service-more/, look in styles/service-more.css):
-// the staircase of steps, and the information sections, each kind with its own layout.
+// The extra parts of a service page (content in lib/service-more/): the staircase of steps (styles/stairs.css), and the
+// information sections, each kind with three layouts: cards (styles/service-cards.css), questions
+// (styles/service-questions.css), comparisons (styles/service-compare.css) and checklists (styles/service-checklist.css).
+// Each section is the site's section frame (styles/section.css); the moving parts (the staircase, tabs, the switch, the
+// things that play as they come into view) are run by lib/client/service.js.
 
 const ICONS: Record<StairIcon, ReactNode> = {
   search: (<><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></>),
@@ -40,150 +52,160 @@ const svg = (d: ReactNode) => (
 );
 
 // the steps, as a staircase that rises left to right: one line draws the treads and risers as it comes into view, each
-// step's icon sits on its tread with the words just under it, and a soft fill below makes the stairs solid
+// step's icon sits on its tread with the words just under it, and a soft fill below makes the stairs solid.
+// "stairs" and "stair" stay on the markup: lib/client/service.js finds the staircase and each step's body by them.
 export function Stairs({ m }: { m: ServiceMore }) {
   return (
-    <section className="band" aria-labelledby="st-h">
-      <div className="wrap">
-        <div className="sec-head rv">
-          <p className="label">Step by step</p>
-          <h2 id="st-h">{m.stairsHeading}</h2>
-          <p className="sec-intro">{m.stairsIntro}</p>
-        </div>
-        <ol className="stairs" style={{ "--n": m.stairs.length }}>
-          {m.stairs.map((st, i) => (
-            <li style={{ "--i": i }} key={st.title}>
-              <span className="stair-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <div className="stair">
-                <span className="stair-ico">{svg(ICONS[st.icon] ?? ICONS.check)}</span>
-                <b>{st.title}</b>
-                <small>{st.text}</small>
-              </div>
-            </li>
-          ))}
-        </ol>
+    <section className="section" data-more="stairs" aria-labelledby="st-h">
+      <div className="sec-head rv">
+        <p className="label section__label">Step by step</p>
+        <h2 className="section__title" id="st-h">
+          {m.stairsHeading}
+        </h2>
+        <p className="section__lead">{m.stairsIntro}</p>
       </div>
+      <ol className="stairs" style={{ "--n": m.stairs.length }}>
+        {m.stairs.map((st, i) => (
+          <li className="stairs__step" style={{ "--i": i }} key={st.title}>
+            <span className="stairs__n" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div className="stair stairs__body">
+              <span className="stairs__icon">{svg(ICONS[st.icon] ?? ICONS.check)}</span>
+              <h3 className="stairs__title">{st.title}</h3>
+              <p className="stairs__text">{st.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
 
-function Head({ s, id, center }: { s: MoreSection; id: string; center?: boolean }) {
+// a section's opening: its label (numbered by styles/section.css), heading and the line under it. "sec-head", "rv" and
+// "label" stay on the markup: lib/client/service.js brings the opening in piece by piece by them.
+function Head({ s, id }: { s: MoreSection; id: string }) {
   return (
-    <div className={`sec-head rv${center ? " center" : ""}`}>
-      <p className="label">{s.label}</p>
-      <h2 id={id}>{s.heading}</h2>
-      {"intro" in s && s.intro ? <p className="sec-intro">{s.intro}</p> : null}
+    <div className="sec-head rv">
+      <p className="label section__label">{s.label}</p>
+      <h2 className="section__title" id={id}>
+        {s.heading}
+      </h2>
+      {"intro" in s && s.intro ? <p className="section__lead">{s.intro}</p> : null}
     </div>
   );
 }
 
 const nn = (i: number) => String(i + 1).padStart(2, "0");
-const band = (id: string, kind: string, layout: string | undefined, body: ReactNode) => (
-  <section className={`band more more-${kind}-${layout}`} aria-labelledby={id}>
+// the section frame; a section whose content is one narrow column down the middle has its opening centred over it
+const frame = (id: string, s: MoreSection, centred: boolean, body: ReactNode) => (
+  <section className={`section${centred ? " section--centred" : ""}`} data-more={`${s.kind}-${s.layout}`} aria-labelledby={id}>
     {body}
   </section>
 );
 
-// One information section. Each kind has three layouts (see lib/service-more/types.ts); the look of each is in
-// styles/service-more.css, and the moving parts (tabs, the switch, the boxes ticking) in lib/client/service.js.
+// One information section. Each kind has three layouts (see lib/service-more/types.ts); the look of each is in the
+// kind's own stylesheet (imported above), and the moving parts (tabs, the switch, the boxes ticking) in
+// lib/client/service.js.
 export function MoreBlock({ s, n }: { s: MoreSection; n: number }) {
   const id = `more-${n}`;
 
   if (s.kind === "cards") {
+    const four = s.items.length === 4 ? " service-cards--n4" : "";
     // cards that stack on top of one another as you scroll down
     if (s.layout === "stack")
-      return band(id, s.kind, s.layout,
-        <div className="wrap">
+      return frame(id, s, false,
+        <>
           <Head s={s} id={id} />
-          <ol className="mstack" style={{ "--n": s.items.length }}>
+          <ol className="service-stack" style={{ "--n": s.items.length }}>
             {s.items.map((it, i) => (
-              <li style={{ "--i": i }} key={it.title}>
-                <div className="mstack-card beam">
-                  <span className="mstack-n">{nn(i)}</span>
+              <li className="service-stack__item" style={{ "--i": i }} key={it.title}>
+                <article className="service-stack__card card beam">
+                  <span className="service-stack__num">{nn(i)}</span>
                   <div>
-                    <h3>{it.title}</h3>
-                    <p>{it.text}</p>
+                    <h3 className="service-stack__title">{it.title}</h3>
+                    <p className="service-stack__text">{it.text}</p>
                   </div>
-                  <span className="mstack-of" aria-hidden="true">{`${nn(i)} / ${nn(s.items.length - 1)}`}</span>
-                </div>
+                  <span className="service-stack__count" aria-hidden="true">{`${nn(i)} / ${nn(s.items.length - 1)}`}</span>
+                </article>
               </li>
             ))}
           </ol>
-        </div>);
+        </>);
     // one large card (the first point) beside the smaller ones; the plain grid otherwise
-    return band(id, s.kind, s.layout,
-      <div className="wrap">
+    return frame(id, s, false,
+      <>
         <Head s={s} id={id} />
-        <div className={`mcards rv n${s.items.length}${s.layout === "bento" ? " bento" : ""}`}>
+        <div className={`service-cards${s.layout === "bento" ? " service-cards--bento" : ""}${four} rv`}>
           {s.items.map((it, i) => (
-            <div className="mcard beam" key={it.title}>
-              <span className="mcard-n">{nn(i)}</span>
-              <h3>{it.title}</h3>
-              <p>{it.text}</p>
-            </div>
+            <article className={`service-cards__card card${s.layout === "bento" && i === 0 ? " card--lit" : ""} beam`} key={it.title}>
+              <span className="service-cards__num">{nn(i)}</span>
+              <h3 className="service-cards__title">{it.title}</h3>
+              <p className="service-cards__text">{it.text}</p>
+            </article>
           ))}
         </div>
-      </div>);
+      </>);
   }
 
   if (s.kind === "faq") {
     // a conversation: the customer asks, we answer
     if (s.layout === "chat")
-      return band(id, s.kind, s.layout,
-        <div className="wrap">
-          <Head s={s} id={id} center />
-          <dl className="chat" data-play="">
+      return frame(id, s, true,
+        <>
+          <Head s={s} id={id} />
+          <dl className="service-chat" data-play="">
             {s.items.map((it, i) => (
-              <div className="chat-pair" style={{ "--i": i }} key={it.q}>
-                <dt className="bub q">{it.q}</dt>
-                <dd className="bub a">
-                  <span className="chat-av" aria-hidden="true">E</span>
+              <div className="service-chat__pair" style={{ "--i": i }} key={it.q}>
+                <dt className="service-chat__q">{it.q}</dt>
+                <dd className="service-chat__a">
+                  <span className="service-chat__avatar" aria-hidden="true">E</span>
                   <span>{it.a}</span>
                 </dd>
               </div>
             ))}
           </dl>
-        </div>);
+        </>);
     // the questions as tabs, with one answer showing at a time
     if (s.layout === "tabs")
-      return band(id, s.kind, s.layout,
-        <div className="wrap">
+      return frame(id, s, false,
+        <>
           <Head s={s} id={id} />
-          <div className="qtabs rv" data-tabs="">
-            <div className="qt-list" role="tablist" aria-orientation="vertical" aria-labelledby={id}>
+          <div className="service-tabs rv" data-tabs="">
+            <div className="service-tabs__list" role="tablist" aria-orientation="vertical" aria-labelledby={id}>
               {s.items.map((it, i) => (
-                <button type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} aria-label={it.q} key={it.q}>
-                  <span className="qt-n">{nn(i)}</span>
-                  <span>{it.q}</span>
+                <button type="button" role="tab" className="service-tabs__tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} aria-label={it.q} key={it.q}>
+                  <span className="service-tabs__n">{nn(i)}</span>
+                  <span className="service-tabs__q">{it.q}</span>
                 </button>
               ))}
             </div>
-            <div className="qt-panels beam">
+            <div className="service-tabs__panels card beam">
               {s.items.map((it, i) => (
-                <div role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== 0} className="qt-panel" key={it.q}>
-                  <span className="qt-mark" aria-hidden="true">{nn(i)}</span>
-                  <p className="qt-q">{it.q}</p>
-                  <p className="qt-a">{it.a}</p>
+                <div role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== 0} className="service-tabs__panel" key={it.q}>
+                  <span className="service-tabs__mark" aria-hidden="true">{nn(i)}</span>
+                  <p className="service-tabs__question">{it.q}</p>
+                  <p className="service-tabs__answer">{it.a}</p>
                 </div>
               ))}
             </div>
           </div>
-        </div>);
-    return band(id, s.kind, s.layout,
-      <div className="wrap faq-grid">
+        </>);
+    // each question opens its answer: the same list as the homepage's common questions (styles/faq.css)
+    return frame(id, s, false,
+      <>
         <Head s={s} id={id} />
         <div className="faq rv">
           {s.items.map((it, i) => (
-            <details key={it.q} open={i === 0}>
-              <summary>
+            <details className="faq__item" key={it.q} open={i === 0}>
+              <summary className="faq__question">
                 <span>{it.q}</span>
-                <i aria-hidden="true"></i>
               </summary>
-              <p>{it.a}</p>
+              <p className="faq__answer">{it.a}</p>
             </details>
           ))}
         </div>
-      </div>);
+      </>);
   }
 
   if (s.kind === "compare") {
@@ -191,140 +213,131 @@ export function MoreBlock({ s, n }: { s: MoreSection; n: number }) {
     const mark = (side: "l" | "r") => svg(opt ? DOT : side === "l" ? CROSS : TICK);
     // a switch between the two sides, one showing at a time
     if (s.layout === "toggle")
-      return band(id, s.kind, s.layout,
-        <div className="wrap">
-          <Head s={s} id={id} center />
-          <div className={`flip rv${opt ? " even" : ""}`} data-flip="">
-            <div className="flip-sw" role="tablist" aria-labelledby={id}>
-              <span className="flip-knob" aria-hidden="true"></span>
+      return frame(id, s, true,
+        <>
+          <Head s={s} id={id} />
+          <div className={`service-switch${opt ? " service-switch--even" : ""} rv`} data-flip="">
+            <div className="service-switch__control" role="tablist" aria-labelledby={id}>
+              <span className="service-switch__knob" aria-hidden="true"></span>
               {[s.left, s.right].map((side, i) => (
-                <button type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} key={side.title}>
+                <button type="button" role="tab" className="service-switch__option" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} key={side.title}>
                   {side.title}
                 </button>
               ))}
             </div>
             {[s.left, s.right].map((side, i) => (
-              <ul role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== 0} className={`flip-p ${i ? "now" : "was"}`} key={side.title}>
+              <ul role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== 0} className={`service-switch__panel service-switch__panel--${i ? "now" : "was"}`} key={side.title}>
                 {side.items.map((t, k) => (
-                  <li style={{ "--k": k }} key={t}>
+                  <li className="service-switch__item card" style={{ "--k": k }} key={t}>
                     {mark(i ? "r" : "l")}
                     <span>{t}</span>
                   </li>
                 ))}
               </ul>
             ))}
-            <p className="flip-hint" aria-hidden="true">{`Switch to see ${opt ? "the other option" : "the difference"}`}</p>
+            <p className="service-switch__hint" aria-hidden="true">{`Switch to see ${opt ? "the other option" : "the difference"}`}</p>
           </div>
-        </div>);
+        </>);
     // matched rows: each point on the left set against its partner on the right
     if (s.layout === "table") {
       const rows = Math.max(s.left.items.length, s.right.items.length);
-      return band(id, s.kind, s.layout,
-        <div className="wrap">
+      return frame(id, s, false,
+        <>
           <Head s={s} id={id} />
-          <table className={`vs rv${opt ? " even" : ""}`}>
+          <table className={`service-vs${opt ? " service-vs--even" : ""} rv`}>
             <thead>
               <tr>
-                <th scope="col">{s.left.title}</th>
+                <th scope="col" className="service-vs__head service-vs__head--was">{s.left.title}</th>
                 <td aria-hidden="true"></td>
-                <th scope="col">{s.right.title}</th>
+                <th scope="col" className="service-vs__head service-vs__head--now">{s.right.title}</th>
               </tr>
             </thead>
             <tbody>
               {Array.from({ length: rows }, (_, i) => (
                 <tr style={{ "--i": i }} key={i}>
-                  <td className="was" data-h={s.left.title}>{s.left.items[i] ? <>{mark("l")}<span>{s.left.items[i]}</span></> : null}</td>
-                  <td className="vs-mid" aria-hidden="true"><span>{opt ? "or" : "\u2192"}</span></td>
-                  <td className="now" data-h={s.right.title}>{s.right.items[i] ? <>{mark("r")}<span>{s.right.items[i]}</span></> : null}</td>
+                  <td className="service-vs__cell service-vs__cell--was card" data-h={s.left.title}>{s.left.items[i] ? <>{mark("l")}<span>{s.left.items[i]}</span></> : null}</td>
+                  <td className="service-vs__mid" aria-hidden="true"><span>{opt ? "or" : "→"}</span></td>
+                  <td className="service-vs__cell service-vs__cell--now card" data-h={s.right.title}>{s.right.items[i] ? <>{mark("r")}<span>{s.right.items[i]}</span></> : null}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>);
+        </>);
     }
-    return band(id, s.kind, s.layout,
-      <div className="wrap">
+    // two columns side by side
+    return frame(id, s, false,
+      <>
         <Head s={s} id={id} />
-        <div className={`cmp rv${opt ? " even" : ""}`}>
-          <div className="cmp-col was beam">
-            <h3>{s.left.title}</h3>
-            <ul>
-              {s.left.items.map((t) => (
-                <li key={t}>
-                  {mark("l")}
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="cmp-col now beam">
-            <h3>{s.right.title}</h3>
-            <ul>
-              {s.right.items.map((t) => (
-                <li key={t}>
-                  {mark("r")}
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className={`service-compare${opt ? " service-compare--even" : ""} rv`}>
+          {[s.left, s.right].map((side, i) => (
+            <div className={`service-compare__col service-compare__col--${i ? "now" : "was"} card beam`} key={side.title}>
+              <h3 className="service-compare__title">{side.title}</h3>
+              <ul className="service-compare__list">
+                {side.items.map((t) => (
+                  <li className="service-compare__item" key={t}>
+                    {mark(i ? "r" : "l")}
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </div>);
+      </>);
   }
 
   // checklist: a large numbered list
   if (s.layout === "rows")
-    return band(id, s.kind, s.layout,
-      <div className="wrap">
-        <Head s={s} id={id} center />
-        <ol className="mrows rv">
+    return frame(id, s, true,
+      <>
+        <Head s={s} id={id} />
+        <ol className="service-rows rv">
           {s.items.map((t, i) => (
-            <li key={t}>
-              <span className="mrows-n">{nn(i)}</span>
-              <span className="mrows-t">{t}</span>
-              <span className="mrows-tick" aria-hidden="true">{svg(TICK)}</span>
+            <li className="service-rows__row" key={t}>
+              <span className="service-rows__n">{nn(i)}</span>
+              <span className="service-rows__text">{t}</span>
+              <span className="service-rows__tick" aria-hidden="true">{svg(TICK)}</span>
             </li>
           ))}
         </ol>
-      </div>);
+      </>);
   // a card whose boxes tick themselves one by one as it comes into view
   if (s.layout === "clipboard")
-    return band(id, s.kind, s.layout,
-      <div className="wrap">
-        <div className="clip beam" data-play="" style={{ "--n": s.items.length }}>
-          <div className="clip-top">
-            <Head s={s} id={id} />
-            <p className="clip-count" aria-hidden="true">
-              <b>
-                {[0, ...s.items].map((_, i) => (
-                  <span key={i}>{i}</span>
-                ))}
-              </b>
-              {` / ${s.items.length}`}
-            </p>
-          </div>
-          <ul className="clip-list">
-            {s.items.map((t, i) => (
-              <li style={{ "--i": i }} key={t}>
-                <span className="clip-box" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">{TICK}</svg>
-                </span>
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
+    return frame(id, s, false,
+      <div className="service-clip card beam" data-play="" style={{ "--n": s.items.length }}>
+        <div className="service-clip__top">
+          <Head s={s} id={id} />
+          <p className="service-clip__count" aria-hidden="true">
+            <b>
+              {[0, ...s.items].map((_, i) => (
+                <span key={i}>{i}</span>
+              ))}
+            </b>
+            {` / ${s.items.length}`}
+          </p>
         </div>
+        <ul className="service-clip__list">
+          {s.items.map((t, i) => (
+            <li className="service-clip__item" style={{ "--i": i }} key={t}>
+              <span className="service-clip__box" aria-hidden="true">
+                <svg viewBox="0 0 24 24">{TICK}</svg>
+              </span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
       </div>);
-  return band(id, s.kind, s.layout,
-    <div className="wrap chk-grid">
+  // ticked points, each in a small card
+  return frame(id, s, false,
+    <>
       <Head s={s} id={id} />
-      <ul className="chk rv">
+      <ul className="service-ticks rv">
         {s.items.map((t) => (
-          <li key={t}>
+          <li className="service-ticks__item card" key={t}>
             {svg(TICK)}
             <span>{t}</span>
           </li>
         ))}
       </ul>
-    </div>);
+    </>);
 }

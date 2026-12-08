@@ -1,0 +1,71 @@
+/* Envision: "Pairs well with" on a service's page (components/services/ServicePage.tsx): two services that work
+   alongside this one, each a card that links to its page. Each card is the shared card (.card card--link in
+   styles/ui.css) with the shared arrow link at its foot (.arrow-link); only the layout inside it lives here. Built only
+   from the design tokens in styles/tokens.css.
+
+     <div class="service-pairs rv">
+       <a class="service-pairs__card card card--link beam" href="/services/…">
+         <span class="service-pairs__icon" aria-hidden="true"><svg>…</svg></span>
+         <span class="service-pairs__title">SEO & local search</span>
+         <span class="service-pairs__text">…</span>
+         <span class="arrow-link service-pairs__go">Read about SEO and content <span aria-hidden="true">→</span></span>
+       </a>
+       …
+     </div>
+
+   "beam" stays on each card: lib/client/service.js moves a soft light across it under the cursor (styles/ui.css). The
+   cards share the homepage's rhythm: 1rem between them, 1.75rem inside (1.25rem on a phone), the heading in --text-xl. */
+
+.service-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+.service-pairs__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 1.75rem;
+  color: var(--color-ink-soft);
+}
+
+/* the other service's icon, in a square edged in the lighter blue */
+.service-pairs__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 0 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-control);
+  color: var(--color-accent);
+}
+.service-pairs__icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.service-pairs__title {
+  margin: 0 0 0.75rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.service-pairs__text {
+  margin: 0 0 1.5rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+/* the link's words sit at the foot of the card, so the two line up */
+.service-pairs__go { margin-top: auto; }
+
+@media (max-width: 959.98px) {
+  .service-pairs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479.98px) {
+  .service-pairs__card { padding: 1.25rem; }
+}

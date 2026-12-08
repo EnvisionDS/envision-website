@@ -1,0 +1,139 @@
+/* Envision: what every section of the site shares, on the homepage (components/home/*.tsx) and on every other page,
+   built only from the design values in styles/tokens.css. Each section's own content keeps its own styles; this is the
+   frame around it.
+
+     <section class="block section [section--panel | section--finale | section--bleed]" id="…">
+       <p class="eyebrow section__label reveal">Our work</p>        the label: the section's number, the words, a short rule
+       <h2 class="section__title reveal">Businesses we have <span class="grad">helped grow</span></h2>
+       <p class="section__lead reveal">…</p>
+       … the section's own content …
+     </section>
+
+   "block" and "eyebrow" stay on the markup because lib/client/home.js finds what it animates by them (the headings in
+   section.block > h2, the paragraphs in section.block > p:not(.eyebrow)). The motion itself is styles/motion.css.
+
+   On the other pages the script is lib/client/service.js, which brings a section's opening in piece by piece when the
+   label, heading and lead sit in a box it knows (.sec-head, or .cta in the closing call), so they keep that box:
+
+     <section class="section" aria-labelledby="in-h">
+       <div class="sec-head rv">
+         <p class="label section__label">What's included</p>
+         <h2 class="section__title" id="in-h">…</h2>
+         <p class="section__lead">…</p>
+       </div>
+       … the section's own content …
+     </section>
+
+   A page numbers its sections' labels (01, 02, …) by itself. A page with only one or two labelled sections is not a
+   walk through numbered steps: give those sections section--unnumbered.
+
+   The section's side padding puts its content in the page's column (the same as .shell in styles/ui.css), so it lines up
+   with the nav bar's wordmark on the left and its call button on the right at every width. */
+
+.section {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding-block: 12vh;
+  padding-inline: max(var(--page-inset), env(safe-area-inset-left, 0px)) max(var(--page-inset), env(safe-area-inset-right, 0px));
+  scroll-margin-top: var(--nav-height);        /* a link to a section lands with its label just under the nav bar */
+  counter-increment: section;
+}
+
+/* a faint hairline between two sections; a panel draws its own edges instead */
+.section + .section { border-top: 1px solid color-mix(in srgb, var(--color-line) 50%, transparent); }
+
+/* a panel: a raised band edge to edge, lit softly from the top */
+.section--panel {
+  background:
+    radial-gradient(60% 40% at 50% 0%, var(--color-tint), transparent 70%),
+    color-mix(in srgb, var(--color-raised) 60%, transparent);
+}
+.section--panel + .section { border-top: 0; }
+.section.section--panel { border-block: 1px solid var(--color-line); }
+
+/* the closing call: centred, over the Envision mark assembling out of light (lib/client/grand-scenes.js), lit from below */
+.section--finale {
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(70% 55% at 50% 100%, var(--color-tint), transparent 70%),
+    var(--color-ground);
+}
+.section--finale > .g-stage, .section--finale > .g-veil { position: absolute; inset: 0; z-index: -1; }
+.section--finale > .g-stage { opacity: 0.55; }
+
+/* a section that lays out its own full width (Who we are, held on screen as it scrolls): no padding of its own */
+.section--bleed { padding: 0; }
+
+/* ---- the label: the section's number, the words in spaced capitals, a short rule fading out ---- */
+.section__label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: none;
+  margin: 0 0 1rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-xs) / 1.55 var(--font-sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.section__label::before {
+  content: counter(section, decimal-leading-zero);
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+  letter-spacing: 0;
+}
+.section__label::after {
+  content: "";
+  flex: none;
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+}
+
+/* ---- the heading (its lit words are .grad, styles/ui.css) ---- */
+.section__title {
+  max-width: 18ch;
+  margin: 0 0 1.2rem;
+  color: var(--color-ink);
+  font: 700 var(--text-4xl) / 1.02 var(--font-sans);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ---- the sentence or two under the heading ---- */
+.section__lead {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-lg) / 1.55 var(--font-sans);
+}
+
+/* the box the other pages keep a section's opening in (.sec-head, see the top of this file): it sets the space under
+   the opening, before the section's own content */
+.section .sec-head { display: block; margin: 0 0 2.5rem; }
+.section .sec-head > :last-child { margin-bottom: 0; }
+
+.section--finale .section__label { justify-content: center; }
+.section--finale .section__title { margin-inline: auto; font-size: var(--text-5xl); line-height: 0.98; }
+.section--finale .section__lead { margin-inline: auto; }
+
+/* a section whose content is one narrow column down the middle of the page (a list of questions, a row of steps):
+   its label, heading and lead are centred over it. Everything else starts at the left edge of the page's column */
+.section--centred { text-align: center; }
+.section--centred .section__label { justify-content: center; }
+.section--centred .section__title, .section--centred .section__lead { margin-inline: auto; }
+
+/* a section that is not one of a page's numbered steps: its label has no number, and it does not count */
+.section--unnumbered { counter-increment: none; }
+.section--unnumbered .section__label::before { content: none; }
+
+/* the contact pop-up grows out of the button that opened it, and hides that button while it does (lib/client/home.js
+   adds .lift) */
+.section .button.lift { opacity: 0; transition: opacity 0.1s; }
+
+@media (max-width: 479.98px) {
+  .section__lead { font-size: var(--text-base); }
+}

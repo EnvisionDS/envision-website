@@ -1,0 +1,80 @@
+/* Envision: the homepage's "From the blog" (components/home/FromTheBlog.tsx): the three newest posts as cards that link
+   to each post, then the button into the blog. Each card is the shared card (.card card--link in styles/ui.css) with its
+   topic as the shared label (.tag); only the spacing inside it lives here.
+
+     <div class="home-posts">
+       <a class="home-posts__card card card--link reveal" href="/blog/…">
+         <span class="home-posts__topic tag">Websites</span>
+         <h3 class="home-posts__title">…</h3>
+         <p class="home-posts__excerpt">…</p>
+         <span class="home-posts__meta"><time>…</time> · 4 min read</span>
+         <span class="home-posts__go">Read the article <span aria-hidden="true">→</span></span>
+       </a>
+       …
+     </div>
+     <div class="home-posts__all reveal"><a class="button button--large" href="/blog">See all posts</a></div>
+
+   The cards share one rhythm with the answer cards below them (styles/topics.css) and the questions (styles/faq.css):
+   2.5rem under the lead, 1rem between cards, 1.75rem inside a card (1.25rem on a phone), the heading in --text-xl.
+
+   Built only from the design values in styles/tokens.css. */
+
+.home-posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.home-posts__card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  padding: 1.75rem;
+}
+
+.home-posts__topic { margin-bottom: 1rem; }
+
+.home-posts__title {
+  margin: 0 0 0.75rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.home-posts__excerpt {
+  max-width: none;
+  margin: 0 0 1.5rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+
+.home-posts__meta {
+  margin-bottom: 1rem;
+  color: var(--color-ink-faint);
+  font: 400 var(--text-sm) / 1.4 var(--font-sans);
+}
+
+/* "Read the article", in sentence case like the nav bar; the arrow steps forward when the card is hovered */
+.home-posts__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-accent);
+  font: 600 var(--text-sm) / 1.4 var(--font-sans);
+}
+.home-posts__go span { display: inline-block; transition: transform 0.25s var(--ease-out); }
+.home-posts__card:hover .home-posts__go span { transform: translateX(3px); }
+
+.home-posts__all { margin-top: 2rem; }
+
+@media (max-width: 959.98px) {
+  .home-posts { grid-template-columns: 1fr; }
+}
+@media (max-width: 479.98px) {
+  .home-posts__card { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-posts__go span { transition: none; }
+  .home-posts__card:hover .home-posts__go span { transform: none; }
+}

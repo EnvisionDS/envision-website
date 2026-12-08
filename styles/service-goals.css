@@ -1,0 +1,69 @@
+/* Envision: the Services page's "Start with your goal" (components/services/ServicesIndex.tsx): eight goals a customer
+   might come with, each in a card with the two services to try (styles/service-chip.css), then a line pointing to the
+   Finder on the homepage. Built only from the design tokens in styles/tokens.css; each goal is the shared card (.card in
+   styles/ui.css) with its cursor light (.beam), and "Try" the shared small label (.tag).
+
+     <ul class="service-goals rv">
+       <li class="service-goals__card card beam">
+         <b class="service-goals__title">More enquiries from my website</b>
+         <p class="service-goals__text">…</p>
+         <span class="service-goals__try tag">Try</span>
+         <span class="service-goals__links"> two <a class="service-chip"> </span>
+       </li> …
+     </ul>
+     <p class="service-goals__more rv">Still not sure? … <a class="arrow-link" href="/#finder">… <span>→</span></a></p>
+
+   The cards keep the homepage's rhythm: 1rem between them, 1.75rem inside (1.25rem on a phone), the heading in
+   --text-xl. */
+
+.service-goals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-goals__card {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-width: 0;
+  padding: 1.75rem;
+}
+
+.service-goals__title {
+  display: block;
+  margin: 0 0 0.6rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.service-goals__text {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+.service-goals__try { display: block; margin: 1.5rem 0 0.6rem; }
+.service-goals__links { display: grid; gap: 0.5rem; }
+
+/* the line under the cards, pointing to the Finder */
+.service-goals__more {
+  max-width: none;
+  margin: 2rem 0 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+.service-goals__more .arrow-link { vertical-align: middle; }
+
+@media (max-width: 1199.98px) {
+  .service-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .service-goals { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479.98px) {
+  .service-goals__card { padding: 1.25rem; }
+}

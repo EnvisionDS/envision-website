@@ -1,0 +1,125 @@
+/* Envision: the first screen of every page but the homepage (Services, each service, About, the blog, a post, the
+   legal pages), built only from the design tokens in styles/tokens.css and the shared building blocks in styles/ui.css
+   (the page column, the viewfinder label, the button). The homepage's own first screen is styles/hero.css.
+
+     <section class="hero page-hero [page-hero--screen]">
+       <div class="g-stage" data-scene="…" aria-hidden="true"></div>   a 3D scene behind it all (lib/client/grand-scenes.js)
+       <div class="g-veil left" aria-hidden="true"></div>             the ground laid over the scene, where the words are
+       <div class="shell page-hero__grid">                            just "shell" when no picture sits beside the words
+         <div class="page-hero__copy">
+           <p class="page-hero__crumbs"> <a href="/">Home</a> <span aria-hidden="true">/</span> <span>About us</span> </p>
+           <p class="viewfinder">…</p>                                 the label (styles/ui.css)
+           <h1 class="page-hero__title [page-hero__title--long]">…</h1>
+           <p class="lede page-hero__lead">…</p>
+           <div class="page-hero__actions"> .button [, .button--ghost] </div>     and / or  <p class="page-hero__meta">…</p>
+         </div>
+         <div>the page's own picture: a service's icon in 3D (styles/icon-frame.css), the four service areas, the topics</div>
+       </div>
+     </section>
+
+   "hero" and "lede" stay on the markup because lib/client/service.js finds the title and the line under it by them: it
+   splits both into words that rise into place (the motion itself is styles/motion.css).
+
+   The section runs up behind the nav bar, which is clear at the top of a page, so the scene shows behind the bar. The
+   words start at the left edge of the page's column, in line with the nav bar's wordmark. */
+
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  box-sizing: border-box;
+  margin-top: calc(-1 * var(--nav-height));
+  padding-block: calc(var(--nav-height) + clamp(2rem, 6vw, 4.5rem)) clamp(3rem, 7vw, 5.5rem);
+}
+
+/* an opening that fills the first screen (About) */
+.page-hero--screen { display: grid; align-items: center; min-height: 100vh; min-height: 100svh; }
+
+/* the scene, and the veil that keeps the words readable over it: the ground, see-through, fading out to the right */
+.page-hero > .g-stage, .page-hero > .g-veil { position: absolute; inset: 0; pointer-events: none; }
+.page-hero > .g-stage { z-index: -2; overflow: hidden; }
+.page-hero > .g-veil {
+  z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-ground) 85%, transparent) 0%, color-mix(in srgb, var(--color-ground) 55%, transparent) 34%, transparent 64%);
+}
+
+/* the words on the left, the page's picture on the right */
+.page-hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.page-hero__grid--even { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }   /* a wide picture: Services' four areas */
+/* the words keep to the left part of the column, with or without a picture beside them, so they stay clear of the scene */
+.page-hero__copy { min-width: 0; max-width: 43rem; }
+
+/* ---- where the page sits in the site: Home / Services / … ---- */
+.page-hero__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+  max-width: none;
+  margin: 0 0 0.5rem;
+  color: var(--color-ink-faint);
+  font: 400 var(--text-sm) / 1.4 var(--font-sans);
+}
+.page-hero__crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;                         /* a full 44px to tap */
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.page-hero__crumbs a:hover { color: var(--color-ink); }
+.page-hero__crumbs a:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+
+/* ---- the page's title: the opening headline's size; --long is for a title that is a whole sentence (a blog post) ---- */
+.page-hero__title {
+  max-width: 14ch;
+  margin: 1.5rem 0 0;
+  color: var(--color-ink);
+  font: 700 var(--text-5xl) / 0.98 var(--font-sans);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.page-hero__title--long { max-width: 22ch; font-size: var(--text-4xl); line-height: 1.04; letter-spacing: -0.015em; }
+
+/* a soft shadow in the ground's colour keeps the words clear of the scene behind them, as in the homepage's first
+   screen; lit words (.grad) are painted through their own shape, so they take none */
+.page-hero__crumbs, .page-hero__title, .page-hero__lead, .page-hero__meta { text-shadow: 0 0 30px var(--color-ground), 0 0 12px var(--color-ground); }
+.page-hero__title .grad { text-shadow: none; }
+
+/* ---- the line under it ---- */
+.page-hero__lead {
+  max-width: 46ch;
+  margin: 1.5rem 0 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-lg) / 1.7 var(--font-sans);
+}
+
+/* ---- the calls under the line, and a quiet line of facts (a post's date and reading time) ---- */
+.page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1rem; margin-top: 2.2rem; }
+.page-hero__meta {
+  max-width: none;
+  margin: 1.5rem 0 0;
+  color: var(--color-ink-faint);
+  font: 400 var(--text-sm) / 1.5 var(--font-sans);
+}
+
+/* one column: the picture goes under the words, and the scene dims behind them. The veil keeps some of the ground all
+   the way up, because the first lines (where the page sits in the site, the label) now lie over the scene too */
+@media (max-width: 959.98px) {
+  .page-hero__grid, .page-hero__grid--even { grid-template-columns: minmax(0, 1fr); }
+  .page-hero > .g-stage { opacity: 0.55; }
+  .page-hero > .g-veil {
+    background: linear-gradient(0deg, color-mix(in srgb, var(--color-ground) 85%, transparent) 10%, color-mix(in srgb, var(--color-ground) 55%, transparent) 60%, color-mix(in srgb, var(--color-ground) 35%, transparent) 100%);
+  }
+  /* About's mark is one dense shape, and on a narrow screen it sits right behind those first lines: fainter still */
+  .page-hero > .g-stage[data-scene="mark"] { opacity: 0.3; }
+}
+@media (max-width: 479.98px) {
+  .page-hero__lead { font-size: var(--text-base); }
+  .page-hero__actions .button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-hero__crumbs a { transition: none; }
+}

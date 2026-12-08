@@ -1,0 +1,155 @@
+/* Envision: the homepage's "Before you get in touch" (components/home/Topics.tsx): three questions, each answered in a
+   card. Each card is the shared card (.card in styles/ui.css), its topic the shared label (.tag); only the layout inside
+   it lives here.
+
+     <div class="topics">
+       <article class="topics__card bq card lit reveal">
+         <div class="topics__head"><span class="topics__num">01</span> <span class="tag">Fit</span></div>
+         <h3 class="topics__question">Is this right for my business?</h3>
+         <div class="topics__body">
+           <p class="topics__lead">…</p>
+           <h4>A good fit if</h4> <ul><li>…</li></ul>   (one or two lists, each under its small heading)
+           <a class="topics__ask" href="/contact">Ask us about this <span>→</span></a>
+         </div>
+       </article>
+       …
+     </div>
+
+   "bq" stays on each card because lib/client/home.js finds the cards by it: it follows the cursor inside a card and sets
+   --x and --y, where a soft light sits under the words (::before). "lit" is on every card in the markup (all three
+   answers are always open) and needs no look of its own.
+
+   The cards share one rhythm with the posts above them (styles/home-posts.css) and the questions below (styles/faq.css):
+   2.5rem under the lead, 1rem between cards, 1.75rem inside a card (1.25rem on a phone), the heading in --text-xl.
+
+   Built only from the design values in styles/tokens.css. */
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.topics__card {
+  --x: -999px;
+  --y: -999px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+}
+.topics__card > * { position: relative; }       /* above the light */
+
+/* the light that follows the cursor (lib/client/home.js sets --x and --y) */
+.topics__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle 240px at var(--x) var(--y), color-mix(in srgb, var(--color-glow) 12%, transparent), transparent 70%);
+  transition: opacity 0.35s;
+}
+.topics__card:hover::before { opacity: 1; }
+
+.topics__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.topics__num {
+  color: var(--color-accent);
+  font: 500 var(--text-sm) / 1.4 var(--font-sans);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.topics__question {
+  margin: 0;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* the answer, under a hairline */
+.topics__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+.topics__lead {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+.topics__body h4 {
+  margin: 1.5rem 0 0.6rem;
+  color: var(--color-ink);
+  font: 600 var(--text-sm) / 1.4 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.topics__body ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.topics__body ul:last-of-type { margin-bottom: 1.5rem; }
+.topics__body li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-sm) / 1.55 var(--font-sans);
+}
+.topics__body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+}
+
+/* "Ask us about this": a text link at the foot of the card, a full 44px to tap; the arrow steps forward on hover */
+.topics__ask {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  color: var(--color-accent);
+  font: 600 var(--text-sm) / 1.4 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.topics__ask:hover { color: var(--color-ink); }
+.topics__ask:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+.topics__ask span { display: inline-block; transition: transform 0.25s var(--ease-out); }
+.topics__ask:hover span { transform: translateX(3px); }
+
+@media (max-width: 959.98px) {
+  .topics { grid-template-columns: 1fr; }
+}
+@media (max-width: 479.98px) {
+  .topics__card { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topics__card::before, .topics__ask, .topics__ask span { transition: none; }
+  .topics__ask:hover span { transform: none; }
+}

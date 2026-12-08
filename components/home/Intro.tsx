@@ -1,14 +1,10 @@
-// BEGINNER'S GUIDE — read the comments top to bottom.
-// A simple dark landing page:
-// LAYER 0: Intro — the Envision logo builds itself, then its eight rings fly out and become the eight
-// letters of "envision", and the word shrinks and docks onto the logo in the top-left of the nav.
-// NAV:     logo (home) · Services / Our work / About / Contact · discovery-call button
-// HERO:    big centred headline with gradient words, pill CTA, and the company logo built from
-// ~2,000 tiny cubes (three.js) rising from the bottom of the screen.
-// SERVICES: one large card per service; scrolling stacks them into a deck under the nav.
-// ABOUT:   includes "What we stand for", the logo as a wheel holding the mission, vision and six values.
-// LAYER 2: Reveal-on-scroll for the sections below.
-// LAYER 0: INTRO
+import "@/styles/intro.css";
+
+// The homepage's opening: in a dark room the Envision mark builds itself, its eight rings fly out and become the eight
+// letters of "envision", and the word docks onto the nav bar's wordmark. The look is styles/intro.css; the motion is
+// lib/client/home.js, which finds the pieces by id (intro, stage, introWord), builds the mark and the rings inside the
+// stage, and marks each step on #intro (mark-on, mark-still, docking, unveil, gone). Coming back from another page, or
+// arriving on a link to a section, skips it (app/page.tsx sets data-skip-intro on <html> before the first paint).
 export default function Intro() {
   return (
     <div id="intro" aria-hidden="true">

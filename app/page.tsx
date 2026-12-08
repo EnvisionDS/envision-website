@@ -12,8 +12,13 @@
    ================================================================
 */
 import type { Metadata } from "next";
+// the page's base (styles/base.css): what every element starts from; each part's own stylesheet, imported by its
+// component, builds on it
+import "@/lib/fonts/site";
+import "@/styles/base.css";
 import Intro from "@/components/home/Intro";
-import HomeNav from "@/components/home/HomeNav";
+import SiteNav from "@/components/site/SiteNav";
+import Torch from "@/components/site/Torch";
 import CaseWindow from "@/components/home/CaseWindow";
 import ContactModal from "@/components/home/ContactModal";
 import Hero from "@/components/home/Hero";
@@ -28,17 +33,6 @@ import ContactSection from "@/components/home/ContactSection";
 import BackToTop from "@/components/home/BackToTop";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeScripts from "@/components/scripts/HomeScripts";
-import "@/lib/fonts/home";
-import "@/styles/home-base.css";
-import "@/styles/contact.css";
-import "@/styles/mega.css";
-import "@/styles/home.css";
-import "@/styles/home-light.css";
-import "@/styles/work.css";
-import "@/styles/home-blog.css";
-import "@/styles/home-who.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
 
 export const metadata: Metadata = {
   title: "Envision Digital",
@@ -55,14 +49,11 @@ export default function Home() {
     <>
       <script dangerouslySetInnerHTML={{ __html: SKIP_INTRO }} />
       <Intro />
-      <div id="torch" aria-hidden="true">
-        <div className="torch-glow"></div>
-        <div className="torch-grid"></div>
-      </div>
+      <Torch home />
       <a className="skip" href="#who">
         Skip to content
       </a>
-      <HomeNav />
+      <SiteNav onHome intro />
       <ContactModal />
       <CaseWindow />
       <Hero />

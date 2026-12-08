@@ -1,0 +1,61 @@
+/* Envision: the torch, a soft light that follows the cursor (components/site/Torch.tsx). Both kinds ignore the pointer, so
+   nothing underneath changes behaviour, and neither shows on touch screens. The scripts set where the light is (--mx, --my).
+
+   On the homepage (#torch; lib/client/home.js): two full-screen layers. .torch-glow is a soft light that brightens what
+   it passes over; .torch-grid is a faint dot grid seen only inside the beam. It goes out (.off) inside the first screen.
+   On the other pages (.torch; lib/client/service.js): one soft light, lit (.on) while the cursor is on the page.
+
+   The light is the ice blue (--color-glow). On the dark page it is added to what is under it (screen); on the light page
+   it tints what is under it (multiply), and more gently, which is the one thing set per theme below.
+
+   Built only from the design values in styles/tokens.css. */
+
+:root {
+  --torch-blend: screen;
+  --torch-near: 22%;   /* the homepage's light at its centre */
+  --torch-far: 8%;     /* … and halfway out */
+  --torch-dots: 55%;   /* the homepage's dot grid */
+  --torch-page: 14%;   /* the other pages' light at its centre */
+}
+:root[data-theme="light"] {
+  --torch-blend: multiply;
+  --torch-near: 10%;
+  --torch-far: 4%;
+  --torch-dots: 35%;
+  --torch-page: 8%;
+}
+
+/* ---- the homepage */
+#torch { --mx: -1000px; --my: -1000px; position: fixed; inset: 0; z-index: 4; pointer-events: none; transition: opacity 0.6s ease; }
+#torch.off { opacity: 0; }
+.torch-glow {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: var(--torch-blend);
+  background: radial-gradient(circle 230px at var(--mx) var(--my), color-mix(in srgb, var(--color-glow) var(--torch-near), transparent), color-mix(in srgb, var(--color-glow) var(--torch-far), transparent) 45%, transparent 70%);
+}
+/* the grid's mask only reads how opaque each colour is: solid at the centre of the beam, fading to nothing */
+.torch-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-glow) var(--torch-dots), transparent) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(circle 180px at var(--mx) var(--my), var(--color-ink) 0, color-mix(in srgb, var(--color-ink) 35%, transparent) 50%, transparent 100%);
+  mask-image: radial-gradient(circle 180px at var(--mx) var(--my), var(--color-ink) 0, color-mix(in srgb, var(--color-ink) 35%, transparent) 50%, transparent 100%);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  #torch { display: none; }
+}
+
+/* ---- the other pages */
+.torch {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  mix-blend-mode: var(--torch-blend);
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--color-glow) var(--torch-page), transparent), transparent 70%);
+}
+.torch.on { opacity: 1; }

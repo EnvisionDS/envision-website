@@ -1,10 +1,12 @@
 import { GROUPS } from "@/lib/menu";
 import { SERVICE_BY_KEY } from "@/lib/services";
+import "@/styles/ui.css";
+import "@/styles/contact-form.css";
 
 // Web3Forms access key for the enquiry form (can be overridden with NEXT_PUBLIC_WEB3FORMS_KEY in Vercel)
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "2d57c18c-5738-4cce-8334-4ca63e5f06e4";
 
-// The contact page: the enquiry form in a frame over a dim backdrop, like the homepage pop-up (styles/contact.css,
+// The contact page: the enquiry form in a frame over a dim backdrop, like the homepage pop-up (styles/contact-form.css,
 // lib/client/contact-form.js). The homepage pop-up loads this page and takes its frame.
 export default function ContactContent() {
   return (
@@ -22,7 +24,7 @@ export default function ContactContent() {
             ×
           </a>{" "}
           <div>
-            <p className="eyebrow">Get in touch</p>
+            <p className="tag">Get in touch</p>
             <h2 id="contactTitle">Send us a brief and we will take it from there.</h2>
             <p>
               Whether you are starting fresh, rebuilding something that is not working, or looking to expand into new
@@ -86,7 +88,7 @@ export default function ContactContent() {
             </label>{" "}
             {/* left empty by people; a bot that ticks it is quietly ignored */}
             <input className="hp" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <button className="send" type="submit">
+            <button className="send button button--large" type="submit">
               Send Enquiry{" "}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -109,10 +111,10 @@ export default function ContactContent() {
               </p>
               <pre id="sentText"></pre>
               <div className="row">
-                <button className="ghost" type="button" id="copyMsg">
+                <button className="button button--ghost" type="button" id="copyMsg">
                   Copy message
                 </button>
-                <a className="ghost" id="mailAgain" href="#">
+                <a className="button button--ghost" id="mailAgain" href="#">
                   Open email app again
                 </a>
               </div>

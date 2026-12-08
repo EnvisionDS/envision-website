@@ -1,0 +1,210 @@
+/* Envision: the Services page's four groups of services (components/services/ServicesIndex.tsx). Each group opens with
+   its count among the four areas, its icon and its name, with a line drawing in under them; then its services as a
+   bento: the first one tall beside two rows of two, on the left in the first group, on the right in the next, and so on.
+   Built only from the design tokens in styles/tokens.css; each service is the shared card (.card card--link in
+   styles/ui.css) with its cursor light (.beam), and the opening uses the section frame (styles/section.css).
+
+     <section class="section section--unnumbered service-group" id="web" aria-labelledby="web-h">
+       <header class="sec-head rv service-group__head">
+         <span class="label section__label service-group__count">01<span aria-hidden="true"> / 04</span></span>
+         <div class="service-group__name">
+           <span class="service-group__icon" aria-hidden="true">icon</span>
+           <h2 class="section__title service-group__title" id="web-h">Web Design &amp; Development</h2>
+         </div>
+         <p class="section__lead service-group__lead">…</p>
+         <span class="service-group__rule" aria-hidden="true"></span>
+       </header>
+       <ul class="service-bento [service-bento--flip]">
+         <li class="service-bento__item service-bento__item--lead">       the first service: the tall card
+           <a class="service-card card card--link beam rv" href="/services/…">
+             <span class="service-card__top"> <span class="service-card__icon">icon</span> <span class="service-card__go">arrow</span> </span>
+             <b class="service-card__name">…</b>
+             <span class="service-card__text">…</span>
+             <small class="service-card__for"><em class="service-card__for-label">Best for</em> …</small>
+             <span class="service-card__mark" aria-hidden="true">icon</span>          on the tall card only
+           </a>
+         </li> …
+       </ul>
+     </section>
+
+   The count is the page's one count: the four areas, shown the same way in "Four areas, one system"
+   (styles/service-story.css). The page's sections are not numbered, so the count takes the place where a section's
+   number would be, in the same look: the number in the lighter blue, then "/ 04" quieter, then the label's short rule.
+   lib/client/service.js brings the opening in piece by piece (it finds it by "sec-head" and "rv"), and the line under
+   it draws across as it arrives (.pre, then .in). */
+
+/* a link to a group lands with its opening clear of the nav bar and the bar of service areas under it */
+.service-group { scroll-margin-top: calc(var(--nav-height) + 3.75rem); }
+
+/* ---- the opening ---- */
+.service-group .service-group__head { position: relative; padding-bottom: 2rem; }
+
+.service-group .service-group__count { gap: 0.5rem; color: var(--color-accent); font-size: var(--text-lg); letter-spacing: 0; }
+.service-group__count > span { color: var(--color-ink-faint); font-size: var(--text-xs); letter-spacing: 0.3em; }
+
+/* the icon beside the name, level with its first line of words */
+.service-group__name {
+  --service-group-icon: 3.25rem;
+  display: grid;
+  grid-template-columns: var(--service-group-icon) minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: start;
+  margin: 0 0 1.2rem;
+}
+.service-group__icon {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--service-group-icon);
+  height: var(--service-group-icon);
+  margin-top: calc((1.02em - var(--service-group-icon)) / 2);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
+  color: var(--color-accent);
+  font-size: var(--text-4xl);                  /* the name's size, so 1.02em is the height of its first line */
+}
+.service-group__icon svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.service-group .service-group__title { max-width: 18ch; margin: 0; overflow-wrap: break-word; }
+
+/* the line under the opening, drawing itself across once the opening arrives */
+.service-group__rule {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-line) 45%);
+  transform-origin: 0 50%;
+  transition: transform 1.1s var(--ease-out) 0.25s;
+}
+.service-group__rule.pre { transform: scaleX(0); }
+
+/* ---- the bento ---- */
+.service-bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-bento__item { display: grid; min-width: 0; }
+.service-bento__item--lead { grid-column: 1; grid-row: 1 / span 2; }
+.service-bento--flip .service-bento__item--lead { grid-column: 3; }
+
+/* ---- a service ---- */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  padding: 1.75rem;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+
+.service-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.service-card__icon,
+.service-card__go {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-control);
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.3s var(--ease-out);
+}
+.service-card__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  color: var(--color-accent);
+}
+.service-card__go {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-faint);
+}
+.service-card__icon svg { width: 1.25rem; height: 1.25rem; }
+.service-card__go svg { width: 1rem; height: 1rem; }
+.service-card svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.service-card__name {
+  display: block;
+  margin: 0 0 0.6rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.service-card__text {
+  display: block;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+
+/* who it suits, under a hairline */
+.service-card__for {
+  display: block;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink-faint);
+  font: 400 var(--text-sm) / 1.55 var(--font-sans);
+}
+.service-card__for-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--color-accent);
+  font: 500 var(--text-xs) / 1.4 var(--font-sans);
+  font-style: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* hovered: the icon lights, and the arrow fills with the logo blue and turns to point out of the card */
+.service-card:hover .service-card__icon { border-color: var(--color-accent); background: var(--color-hover); }
+.service-card:hover .service-card__go { border-color: var(--color-brand); background: var(--color-brand); color: var(--color-on-brand); transform: rotate(-45deg); }
+
+/* ---- the tall first card: larger words, the soft light of a panel from its top corner, and its icon drawn large and
+   faint behind the words ---- */
+.service-bento .service-bento__item--lead .service-card {
+  background-image: radial-gradient(110% 70% at 0% 0%, var(--color-tint), transparent 65%);
+}
+.service-bento__item--lead .service-card__icon { width: 3.25rem; height: 3.25rem; }
+.service-bento__item--lead .service-card__icon svg { width: 1.5rem; height: 1.5rem; }
+.service-bento__item--lead .service-card__name { font-size: var(--text-2xl); line-height: 1.2; }
+.service-bento__item--lead .service-card__text { max-width: 34ch; font-size: var(--text-lg); }
+.service-card .service-card__mark {
+  position: absolute;
+  top: 50%;
+  right: -1.5rem;
+  width: 11rem;
+  height: 11rem;
+  margin-top: -5.5rem;
+  color: var(--color-accent);
+  opacity: 0.08;
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.6s var(--ease-out);
+}
+.service-card__mark svg { display: block; width: 100%; height: 100%; stroke-width: 1; }
+.service-card:hover .service-card__mark { opacity: 0.14; transform: rotate(-6deg) scale(1.04); }
+
+/* ---- smaller screens: two across with the tall card on top, then one ---- */
+@media (max-width: 959.98px) {
+  .service-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-bento__item--lead, .service-bento--flip .service-bento__item--lead { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 767.98px) {
+  .service-bento { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479.98px) {
+  .service-group__name { --service-group-icon: 2.5rem; column-gap: 0.9rem; }
+  .service-group__icon svg { width: 1.15rem; height: 1.15rem; }
+  .service-card { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-group__rule, .service-card__icon, .service-card__go, .service-card .service-card__mark { transition: none; }
+  .service-card:hover .service-card__go, .service-card:hover .service-card__mark { transform: none; }
+}

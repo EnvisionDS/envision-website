@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { CASES, type Case, type Results, type StatIcon } from "@/lib/work";
+import "@/styles/ui.css";
+import "@/styles/our-work.css";
+import "@/styles/case-window.css";
 
 // the animated icon beside each figure: drawn in as its section arrives, then its accent (.ca) keeps moving
-// (styles/work.css)
+// (styles/case-window.css)
 const ICONS: Record<StatIcon, ReactNode> = {
   pages: (<><rect x="5" y="3" width="11" height="14" rx="1.5" /><rect className="ca" x="8" y="7" width="11" height="14" rx="1.5" /></>),
   paths: (<><path d="M12 21v-8M12 13L6 7M12 13l6-6" /><circle className="ca" cx="6" cy="6" r="1.8" /><circle className="ca" cx="18" cy="6" r="1.8" /></>),
@@ -35,14 +38,14 @@ function Study({ c }: { c: Case }) {
       <div className="cs-hero">
         <div className="cs-intro">
           <span className="cs-logo">{c.logo}</span>
-          <p className="cs-ey">{`${c.sector} · ${c.place}`}</p>
+          <p className="cs-ey tag">{`${c.sector} · ${c.place}`}</p>
           <h2 id={`cs-h-${c.id}`}>{`How we helped ${c.name}`}</h2>
           <p className="cs-lede">{c.lede}</p>
           <div className="cs-ctas">
-            <a className="cs-btn" href={c.url} target="_blank" rel="noopener">
+            <a className="button" href={c.url} target="_blank" rel="noopener">
               Visit the live site <span aria-hidden="true">&#8599;</span>
             </a>
-            <a className="cs-btn ghost" href="/contact">
+            <a className="button button--ghost" href="/contact">
               Book a discovery call <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -65,7 +68,7 @@ function Study({ c }: { c: Case }) {
 
       {/* HOW WE APPROACHED IT, as a checklist that plays like a video while you scroll: the chapter holds still inside the
           window, a cursor works down the list and ticks each item off, the bar fills, and it ends on the site going live
-          (lib/client/work.js; styles/work.css) */}
+          (lib/client/work.js; styles/case-window.css) */}
       <section className="cs-ch cs-flow" aria-labelledby={`cs-p-${c.id}`} style={{ "--n": c.built.length }}>
         <div className="cs-flow-pin">
           <div className="cs-flow-copy">
@@ -122,7 +125,7 @@ function Study({ c }: { c: Case }) {
 
       <div className="cs-next">
         <p>Want a website that does this for your business?</p>
-        <a className="cs-btn" href="/contact">
+        <a className="button" href="/contact">
           Book a discovery call <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
@@ -184,7 +187,7 @@ function Progress({ c, r }: { c: Case; r: Results }) {
                 <em className="cs-up">
                   <span aria-hidden="true">&uarr;</span> {x.change}
                 </em>
-                <span className="cs-sr">{r.months.map((m, i) => `${m}: ${fmt(x.series[i], x.unit)}`).join(", ")}.</span>
+                <span className="visually-hidden">{r.months.map((m, i) => `${m}: ${fmt(x.series[i], x.unit)}`).join(", ")}.</span>
               </div>
             ))}
           </div>
@@ -205,8 +208,9 @@ function Head({ n, id, t }: { n: string; id: string; t: string }) {
 }
 
 // OUR WORK, THE WINDOW: "See how we helped" opens that project's case study in what looks like a single browser window
-// that fills the screen. It grows out of the card you clicked and shrinks back into it when you close it with the red
-// button, Esc or a click outside. Behaviour in lib/client/work.js; look in styles/work.css.
+// that fills the screen. It grows out of the card you clicked and shrinks back into it when you close it with the close
+// control (the first light, .cw-light.red), Esc or a click outside. Behaviour in lib/client/work.js; look in
+// styles/case-window.css.
 // It sits at the top level of the page (app/page.tsx), outside the sections, so it covers the nav bar too.
 export default function CaseWindow() {
   return (
@@ -234,16 +238,16 @@ export default function CaseWindow() {
               <rect x="5" y="11" width="14" height="10" rx="2" />
               <path d="M8 11V8a4 4 0 0 1 8 0v3" />
             </svg>
-            <em>Case study</em>
+            <em className="tag">Case study</em>
             <span className="cw-domain">{CASES[0].domain}</span>
           </span>
-          <a className="cw-live" href={CASES[0].url} target="_blank" rel="noopener">
+          <a className="cw-live button button--ghost" href={CASES[0].url} target="_blank" rel="noopener">
             Visit live site <span aria-hidden="true">&#8599;</span>
           </a>
         </div>
         <div className="cw-view">
           {CASES.map((c) => (
-            <div className="cw-pane" data-pane={c.id} data-domain={c.domain} data-url={c.url} style={{ "--c": c.color }} hidden key={c.id}>
+            <div className="cw-pane" data-pane={c.id} data-domain={c.domain} data-url={c.url} hidden key={c.id}>
               <Study c={c} />
             </div>
           ))}

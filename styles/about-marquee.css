@@ -1,0 +1,43 @@
+/* Envision: the About page's band of what we do (components/about/AboutContent.tsx): the services' names in large type,
+   drifting slowly across the page edge to edge, every other one in outline, and pausing under the cursor. The moving
+   band is hidden from screen readers; one plain sentence of the same names is read instead. It is not one of the
+   page's numbered sections, so it is not a .section: it sets its own space. Built only from the design tokens in
+   styles/tokens.css.
+
+     <section class="marquee" aria-label="What we do">
+       <div class="marquee__track" aria-hidden="true">
+         <span class="marquee__run"> <span class="marquee__item">Strategy<i class="marquee__star">✦</i></span> … </span>
+         <span class="marquee__run"> … the same again, so the loop has no seam … </span>
+       </div>
+       <p class="visually-hidden">Strategy, Websites, …</p>
+     </section> */
+
+.marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: clamp(3rem, 8vh, 5rem) 0;
+  border-block: 1px solid var(--color-line);
+}
+
+.marquee__track { display: flex; width: max-content; animation: marquee-drift 46s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee-drift { to { transform: translateX(-50%); } }
+
+.marquee__run { display: flex; flex: none; }
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+  padding-right: clamp(1.4rem, 3vw, 2.6rem);
+  color: var(--color-ink);
+  font: 700 var(--text-5xl) / 1.1 var(--font-sans);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.marquee__item:nth-child(even) { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 55%, transparent); }
+.marquee__star { color: var(--color-accent); font-size: var(--text-xl); font-style: normal; -webkit-text-stroke: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+}

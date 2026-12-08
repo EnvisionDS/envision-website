@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import AboutContent from "@/components/about/AboutContent";
-import SiteHeader from "@/components/site/SiteHeader";
+import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 import "@/lib/fonts/site";
-import "@/styles/service.css";
-import "@/styles/mega.css";
-import "@/styles/about.css";
-import "@/styles/about-grand.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import "@/styles/base.css";
 
 export const metadata: Metadata = {
   title: "About us | Envision",
@@ -23,7 +18,7 @@ export default function Page() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <SiteHeader current="about" />
+      <SiteNav current="about" />
       <AboutContent />
       <SiteFooter href="/" label="Back to the homepage" />
       <ServiceScripts page="about" />

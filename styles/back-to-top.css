@@ -1,0 +1,53 @@
+/* Envision: the back-to-top button on the homepage (components/home/BackToTop.tsx; its behaviour is lib/client/home.js).
+
+   A round button in the bottom-right corner, on a see-through ground, with an arrow inside a ring. It rises into view
+   once the first screen has scrolled away (.on), and the ring fills with the logo's lighter blue as you go down the page
+   (--p, from 0 at the top to 1 at the bottom). It is round because the ring is.
+
+   Built only from the design values in styles/tokens.css. */
+
+.back-to-top {
+  --p: 0;
+  position: fixed;
+  right: max(18px, 2.2vw);
+  bottom: max(18px, 3vh);
+  z-index: 6;
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--color-ground) 82%, transparent);
+  color: var(--color-ink);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s var(--ease-out), box-shadow 0.3s;
+}
+.back-to-top.on { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top:hover { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-brand) 14%, transparent), 0 0 26px color-mix(in srgb, var(--color-brand) 45%, transparent); }
+.back-to-top:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; }
+
+/* the ring starts at the top (the drawing is turned a quarter back, and the arrow a quarter forward again) */
+.back-to-top svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.back-to-top__track { fill: none; stroke: color-mix(in srgb, var(--color-accent) 25%, transparent); stroke-width: 1.5; }
+.back-to-top__fill {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p) * 100);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-brand) 60%, transparent));
+  transition: stroke-dashoffset 0.15s linear;
+}
+.back-to-top__arrow { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transform-origin: 24px 24px; transition: transform 0.3s; }
+.back-to-top:hover .back-to-top__arrow { transform: rotate(90deg) translateX(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top, .back-to-top__fill { transition: none; }
+}

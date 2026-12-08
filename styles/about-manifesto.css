@@ -1,0 +1,46 @@
+/* Envision: the About page's manifesto (components/about/AboutContent.tsx), the first section under the first screen: one
+   large statement, lit word by word as it arrives, then two short paragraphs side by side under a hairline. Built only
+   from the design tokens in styles/tokens.css; the lit words are the shared .grad (styles/ui.css).
+
+     <section class="section manifesto" id="ag-manifesto" aria-label="Who we are">
+       <div class="sec-head rv"><p class="label section__label">Who we are</p></div>
+       <p class="manifesto__statement wr">Most businesses spend on marketing … <em class="grad">We fix that first.</em></p>
+       <div class="manifesto__columns">
+         <p class="manifesto__text wr">…</p>
+         <p class="manifesto__text wr">…</p>
+       </div>
+     </section>
+
+   "wr" stays on the paragraphs: lib/client/service.js splits them into words that rise in turn (styles/motion.css). */
+
+.manifesto__statement {
+  max-width: 24ch;
+  margin: 0;
+  color: var(--color-ink);
+  font: 700 var(--text-4xl) / 1.1 var(--font-sans);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.manifesto__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.manifesto__text {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-lg) / 1.65 var(--font-sans);
+}
+
+@media (max-width: 959.98px) {
+  .manifesto__columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479.98px) {
+  .manifesto__text { font-size: var(--text-base); }
+}

@@ -1,0 +1,118 @@
+/* Envision: the footer on every page (components/site/Footer.tsx).
+
+   Four columns in the page's column (.shell), under a hairline: who we are, quick links, contact and legal. Then every
+   service under its four areas, then the copyright line with the social logos, then the sign-off: ENVISION written in
+   light across the foot of the page (lib/client/grand-scenes.js, "sign", draws it on a canvas inside .site-footer__sign
+   and adds .live as the page loads and .ready once the light is drawn). The word in type, in the logo's blues, is what
+   shows where the light cannot be drawn (no WebGL, or no script).
+   Below 960px every link is a full 44px row, so each is easy to tap.
+
+   Built only from the design values in styles/tokens.css. */
+
+.site-footer {
+  display: block;
+  padding-bottom: 2rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-sm) / 1.55 var(--font-sans);
+  letter-spacing: normal;
+  text-align: left;
+}
+.site-footer *, .site-footer *::before, .site-footer *::after { box-sizing: border-box; }
+.site-footer p { margin: 0; max-width: none; font-size: inherit; line-height: inherit; }
+
+.site-footer a { color: var(--color-ink-soft); text-decoration: none; transition: color 0.25s; }
+.site-footer a:hover { color: var(--color-ink); }
+.site-footer a:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 2px; border-radius: var(--radius-control); }
+
+/* the first row: who we are, then three lists */
+.site-footer__cols {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--color-line);
+}
+.site-footer__brand { margin-bottom: 0.7rem; color: var(--color-ink); font: 700 var(--text-lg) / 1 var(--font-sans); letter-spacing: -0.02em; }
+.site-footer .site-footer__place { margin-top: 0.4rem; }
+
+.site-footer__heading { margin: 0 0 0.9rem; color: var(--color-ink); font: 500 var(--text-xs) / 1.2 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; }
+.site-footer__list { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+
+/* every service, under its area; the area's name in the logo's lighter blue */
+.site-footer__services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.6rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--color-line);
+}
+.site-footer__services .site-footer__heading a { color: var(--color-accent); }
+.site-footer__services .site-footer__heading a:hover { color: var(--color-ink); }
+
+/* the copyright line, with the social logos on the right */
+.site-footer__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-xs);
+}
+.site-footer__social { display: inline-flex; gap: 0.6rem; }
+.site-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-ink-soft);
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+}
+.site-footer__social a:hover { color: var(--color-on-brand); background: var(--color-brand); border-color: var(--color-brand); }
+.site-footer__social svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.site-footer__social .site-footer__solid { fill: currentColor; stroke: none; }
+
+/* the sign-off */
+.site-footer__sign { position: relative; isolation: isolate; margin-top: clamp(2rem, 5vw, 3.6rem); aspect-ratio: 5.6 / 1; }
+.site-footer__sign canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.site-footer__sign.ready canvas { opacity: 1; }
+/* a display size, not a text size: the word is sized to fill the width of the column, like the light that replaces it */
+.site-footer__sign-word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 min(15.6vw, 188px) / 1 var(--font-sans);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  background: linear-gradient(100deg, var(--color-brand), var(--color-accent) 45%, var(--color-glow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: opacity 0.9s ease;
+}
+.site-footer__sign.ready .site-footer__sign-word { opacity: 0; }
+/* the scene is on its way (.live, set as the page loads; taken off if it cannot be drawn): the word in type is put away
+   at once, so the two are never seen together */
+.site-footer__sign.live .site-footer__sign-word { opacity: 0; transition: none; }
+
+@media (max-width: 959.98px) {
+  /* every link a full row to tap */
+  .site-footer__list { gap: 0; }
+  .site-footer__list a, .site-footer__heading a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .site-footer__heading:has(a) { margin-bottom: 0.2rem; }
+}
+@media (max-width: 860px) {
+  .site-footer__cols, .site-footer__services { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .site-footer__sign { margin-bottom: 3.2rem; }   /* room under the back-to-top button */
+}
+@media (max-width: 480px) {
+  .site-footer__services { grid-template-columns: 1fr; }
+}

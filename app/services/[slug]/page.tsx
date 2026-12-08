@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServicePage from "@/components/services/ServicePage";
 import "@/lib/fonts/site";
-import "@/styles/service.css";
-import "@/styles/mega.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import "@/styles/base.css";
 import { SERVICES } from "@/lib/services";
 
 type Props = { params: Promise<{ slug: string }> };

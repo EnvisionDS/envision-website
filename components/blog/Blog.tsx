@@ -1,11 +1,21 @@
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import ClosingCall from "@/components/site/ClosingCall";
 import Icon from "@/components/site/Icon";
-import { Ctas } from "@/components/services/ServicePage";
 import { GROUPS } from "@/lib/menu";
 import { POSTS, postDate, type Post } from "@/lib/blog";
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
+import "@/styles/page-hero.css";
+import "@/styles/icon-frame.css";
+import "@/styles/home-posts.css";
+import "@/styles/blog-list.css";
+import "@/styles/blog-post.css";
 
-// The blog (/blog) and each post (/blog/<slug>). The posts are in lib/blog.tsx; the look in styles/blog.css; the topic
-// filter on /blog in lib/client/blog.js.
+// The blog (/blog) and each post (/blog/<slug>). The posts are in lib/blog.tsx. The look: styles/page-hero.css (the
+// first screen), styles/blog-list.css (the topic buttons and the grid of cards; each card is the homepage's, from
+// styles/home-posts.css) and styles/blog-post.css (the reading line, the article and the panel beside it). The topic
+// filter, the reading line and the contents' current link are lib/client/blog.js.
 
 // each topic takes the icon and colour of the service area it belongs to
 const AREA: Record<Post["topic"], string> = { Websites: "web", Marketing: "mkt", Automation: "auto", Strategy: "consult" };
@@ -21,68 +31,62 @@ const ARROW = (
   </svg>
 );
 
-// a post as a card: its topic, title, a line about it, when it was written and how long it takes to read
+// a post as a card, the same card as the homepage's "From the blog": its topic, title, a line about it, when it was
+// written and how long it takes to read. "bl-card" (and "bl-grid" on the grid) is how lib/client/blog.js finds it.
 export function PostCard({ p, big = false }: { p: Post; big?: boolean }) {
   return (
-    <a className={`bl-card beam rv${big ? " big" : ""}`} href={`/blog/${p.slug}`} data-topic={p.topic}>
-      <span className="bl-topic">{p.topic}</span>
-      <h3>{p.title}</h3>
-      <p>{p.excerpt}</p>
-      <span className="bl-meta">
+    <a className={`bl-card home-posts__card card card--link beam rv${big ? " card--lit blog-cards__card--big" : ""}`} href={`/blog/${p.slug}`} data-topic={p.topic}>
+      <span className="home-posts__topic tag">{p.topic}</span>
+      <h3 className="home-posts__title">{p.title}</h3>
+      <p className="home-posts__excerpt">{p.excerpt}</p>
+      <span className="home-posts__meta">
         <time dateTime={p.date}>{postDate(p.date)}</time> · {p.minutes} min read
       </span>
-      <span className="bl-go">Read the article {ARROW}</span>
+      <span className="home-posts__go">
+        Read the article <span aria-hidden="true">{ARROW}</span>
+      </span>
     </a>
   );
 }
 
+// the closing call on the blog and on each post; these pages are too short to number their sections
 function CtaBand() {
-  return (
-    <section className="cta-band" aria-labelledby="cta-h">
-      <div className="g-stage" data-scene="dust" aria-hidden="true"></div>
-      <div className="wrap cta rv">
-        <p className="label">Next step</p>
-        <h2 id="cta-h">Book a discovery call</h2>
-        <p>Tell us what you&apos;re working on and we&apos;ll point you to what will make the biggest difference first.</p>
-        <Ctas href="/contact" />
-      </div>
-    </section>
-  );
+  return <ClosingCall text="Tell us what you&apos;re working on and we&apos;ll point you to what will make the biggest difference first." numbered={false} />;
 }
 
 export function BlogIndex() {
   const [first, ...rest] = POSTS;
   return (
     <main id="main">
-      <section className="hero bl-hero">
+      <section className="hero page-hero">
         <div className="g-stage" data-scene="dust" aria-hidden="true"></div>
         <div className="g-veil left" aria-hidden="true"></div>
-        <div className="wrap hero-grid">
-          <div>
-          <p className="crumbs">
-            <a href="/" data-home="">
-              Home
-            </a>
-            <span aria-hidden="true">/</span>
-            <span>Blogs</span>
-          </p>
-          <p className="vf">
-            <span className="vf-ret" aria-hidden="true">
-              <i></i>
-            </span>
-            <span>The Envision blog</span>
-          </p>
-          <h1>Plain-English guides to growing online</h1>
-          <p className="lede">
-            Practical advice on websites, search, ads and follow-up for local businesses, written the way we&apos;d explain it
-            across the table.
-          </p>
+        <div className="shell page-hero__grid">
+          <div className="page-hero__copy">
+            <p className="page-hero__crumbs">
+              <a href="/" data-home="">
+                Home
+              </a>
+              <span aria-hidden="true">/</span>
+              <span>Blogs</span>
+            </p>
+            <p className="viewfinder">
+              <span className="viewfinder__reticle" aria-hidden="true">
+                <i></i>
+              </span>
+              <span className="viewfinder__text">The Envision blog</span>
+            </p>
+            <h1 className="page-hero__title">Plain-English guides to growing online</h1>
+            <p className="lede page-hero__lead">
+              Practical advice on websites, search, ads and follow-up for local businesses, written the way we&apos;d explain
+              it across the table.
+            </p>
           </div>
           {/* browse by topic: picks which posts show below */}
-          <nav className="bl-topics" aria-label="Browse by topic">
-            <p className="label">Browse by topic</p>
-            <button type="button" className="bl-topic-btn on" data-filter="" aria-pressed="true">
-              <span className="bl-topic-ico" aria-hidden="true">
+          <nav className="blog-topics card" aria-label="Browse by topic">
+            <p className="tag blog-topics__label">Browse by topic</p>
+            <button type="button" className="bl-topic-btn blog-topics__button on" data-filter="" aria-pressed="true">
+              <span className="blog-topics__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
                   <path d="M4 6h16M4 12h16M4 18h10" />
                 </svg>
@@ -91,8 +95,8 @@ export function BlogIndex() {
               <i>{POSTS.length}</i>
             </button>
             {TOPICS.filter((x) => x.n > 0).map((x) => (
-              <button type="button" className="bl-topic-btn" data-filter={x.t} aria-pressed="false" style={{ "--c": x.g.color }} key={x.t}>
-                <span className="bl-topic-ico" aria-hidden="true">
+              <button type="button" className="bl-topic-btn blog-topics__button" data-filter={x.t} aria-pressed="false" key={x.t}>
+                <span className="blog-topics__icon" aria-hidden="true">
                   <Icon>{x.g.icon}</Icon>
                 </span>
                 <b>{x.t}</b>
@@ -102,14 +106,12 @@ export function BlogIndex() {
           </nav>
         </div>
       </section>
-      <section className="band" aria-label="All posts">
-        <div className="wrap">
-          <div className="bl-grid">
-            <PostCard p={first} big />
-            {rest.map((p) => (
-              <PostCard p={p} key={p.slug} />
-            ))}
-          </div>
+      <section className="section section--unnumbered" aria-label="All posts">
+        <div className="bl-grid blog-cards">
+          <PostCard p={first} big />
+          {rest.map((p) => (
+            <PostCard p={p} key={p.slug} />
+          ))}
         </div>
       </section>
       <CtaBand />
@@ -134,15 +136,15 @@ export function BlogPost({ p }: { p: Post }) {
   return (
     <main id="main" style={{ "--c": g.color }}>
       {/* how far through the article the reader is (lib/client/blog.js) */}
-      <div className="bl-progress" aria-hidden="true">
+      <div className="bl-progress blog-progress" aria-hidden="true">
         <i></i>
       </div>
-      <section className="hero bl-hero">
+      <section className="hero page-hero">
         <div className="g-stage" data-scene="dust" aria-hidden="true"></div>
         <div className="g-veil left" aria-hidden="true"></div>
-        <div className="wrap hero-grid">
-          <div className="bl-head">
-            <p className="crumbs">
+        <div className="shell page-hero__grid">
+          <div className="page-hero__copy">
+            <p className="page-hero__crumbs">
               <a href="/" data-home="">
                 Home
               </a>
@@ -151,26 +153,26 @@ export function BlogPost({ p }: { p: Post }) {
               <span aria-hidden="true">/</span>
               <span>{p.topic}</span>
             </p>
-            <p className="vf">
-              <span className="vf-ret" aria-hidden="true">
+            <p className="viewfinder">
+              <span className="viewfinder__reticle" aria-hidden="true">
                 <i></i>
               </span>
-              <span>{p.topic}</span>
+              <span className="viewfinder__text">{p.topic}</span>
             </p>
-            <h1>{p.title}</h1>
-            <p className="lede">{p.excerpt}</p>
-            <p className="bl-meta">
+            <h1 className="page-hero__title page-hero__title--long">{p.title}</h1>
+            <p className="lede page-hero__lead">{p.excerpt}</p>
+            <p className="page-hero__meta">
               <time dateTime={p.date}>{postDate(p.date)}</time> · {p.minutes} min read · The Envision team
             </p>
           </div>
           {/* the cover: the topic's icon in 3D (lib/client/icon3d.js), with a card naming the topic */}
-          <div className="ph-hero bl-cover" aria-hidden="true">
-            <div className="ph-frame i3" data-icon3d="">
-              <span className="i3-flat">
+          <div className="icon-frame" aria-hidden="true">
+            <div className="icon-frame__card" data-icon3d="">
+              <span className="icon-frame__flat">
                 <Icon>{g.icon}</Icon>
               </span>
             </div>
-            <span className="ph-chip">
+            <span className="icon-frame__chip">
               <i>
                 <Icon hidden={false}>{g.icon}</Icon>
               </i>
@@ -182,56 +184,54 @@ export function BlogPost({ p }: { p: Post }) {
           </div>
         </div>
       </section>
-      <section className="band" aria-label="The article">
-        <div className="wrap bl-layout">
-          <article className="prose bl-body">{body}</article>
-          <aside className="bl-side">
-            <div className="bl-side-in">
-              {heads.length ? (
-                <nav className="bl-toc" aria-label="In this article">
-                  <p className="label">In this article</p>
-                  <ol>
-                    {heads.map((h) => (
-                      <li key={h.id}>
-                        <a href={`#${h.id}`}>{h.t.replace(/^\d+\.\s*/, "")}</a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              ) : null}
-              <div className="bl-by">
-                <span className="bl-by-mark" aria-hidden="true">
-                  e
-                </span>
-                <span>
-                  <b>The Envision team</b>
-                  <time dateTime={p.date}>{postDate(p.date)}</time>
-                </span>
-              </div>
-              <div className="bl-ask">
-                <p>Want a hand with this for your business?</p>
-                <a className="btn" href="/contact">
-                  Book a discovery call <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-              <a className="bl-all" href="/blog">
-                <span aria-hidden="true">&larr;</span> All posts
+      <section className="section section--unnumbered blog-article" aria-label="The article">
+        <article className="prose bl-body blog-prose">{body}</article>
+        <aside className="blog-side">
+          <div className="blog-side__panel card">
+            {heads.length ? (
+              <nav className="bl-toc blog-side__contents" aria-label="In this article">
+                <p className="tag">In this article</p>
+                <ol>
+                  {heads.map((h) => (
+                    <li key={h.id}>
+                      <a href={`#${h.id}`}>{h.t.replace(/^\d+\.\s*/, "")}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
+            <div className="blog-side__by">
+              <span className="blog-side__mark" aria-hidden="true">
+                e
+              </span>
+              <span>
+                <b>The Envision team</b>
+                <time dateTime={p.date}>{postDate(p.date)}</time>
+              </span>
+            </div>
+            <div className="blog-side__ask">
+              <p>Want a hand with this for your business?</p>
+              <a className="button" href="/contact">
+                Book a discovery call <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
-          </aside>
-        </div>
+            <a className="arrow-link blog-side__all" href="/blog">
+              <span aria-hidden="true">&larr;</span> All posts
+            </a>
+          </div>
+        </aside>
       </section>
-      <section className="band" aria-labelledby="more-h">
-        <div className="wrap">
-          <div className="sec-head rv">
-            <p className="label">Keep reading</p>
-            <h2 id="more-h">More from the blog</h2>
-          </div>
-          <div className="bl-grid three">
-            {more.map((x) => (
-              <PostCard p={x} key={x.slug} />
-            ))}
-          </div>
+      <section className="section section--unnumbered" aria-labelledby="more-h">
+        <div className="sec-head rv">
+          <p className="label section__label">Keep reading</p>
+          <h2 className="section__title" id="more-h">
+            More from the blog
+          </h2>
+        </div>
+        <div className="bl-grid blog-cards">
+          {more.map((x) => (
+            <PostCard p={x} key={x.slug} />
+          ))}
         </div>
       </section>
       <CtaBand />

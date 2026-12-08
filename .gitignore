@@ -27,3 +27,6 @@ next-env.d.ts
 
 # working files
 /_proto/
+
+# worktrees that subagents work in
+/.claude/worktrees/

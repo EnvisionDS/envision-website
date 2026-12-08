@@ -1,0 +1,190 @@
+/* Envision: a service page's common questions (components/services/More.tsx, the "faq" sections; the words are in
+   lib/service-more/). Three layouts, so the pages don't all look alike (lib/service-more/index.ts says which page gets
+   which):
+
+     a list: each question opens its answer. It is the homepage's list (.faq, styles/faq.css), not a copy of it, so
+     nothing for it is written here
+
+     a conversation: the customer asks (on the right, in the logo's lighter blue), we answer (on the left, on the
+     card's surface, beside our initial). The section is centred over it (section--centred)
+       <dl class="service-chat" data-play="">
+         <div class="service-chat__pair" style="--i: 0">
+           <dt class="service-chat__q">…</dt>
+           <dd class="service-chat__a"><span class="service-chat__avatar" aria-hidden="true">E</span><span>…</span></dd>
+         </div>
+         …
+       </dl>
+
+     tabs: the questions in a list, the chosen one's answer large in a card beside it
+       <div class="service-tabs rv" data-tabs="">
+         <div class="service-tabs__list" role="tablist">
+           <button class="service-tabs__tab" role="tab" aria-selected="true">
+             <span class="service-tabs__n">01</span><span class="service-tabs__q">…</span>
+           </button> …
+         </div>
+         <div class="service-tabs__panels card beam">
+           <div class="service-tabs__panel" role="tabpanel">
+             <span class="service-tabs__mark" aria-hidden="true">01</span>
+             <p class="service-tabs__question">…</p> <p class="service-tabs__answer">…</p>
+           </div> …
+         </div>
+       </div>
+
+   lib/client/service.js runs the tabs (a click or the arrow keys pick one; it sets aria-selected and hidden), and adds
+   "play" to the conversation as it comes into view, when its bubbles rise in one after another. Only while motion is
+   on (html.mo) does a bubble wait unseen for that, so the words are all there without the script. Built only from the
+   design tokens in styles/tokens.css. */
+
+/* ---- the conversation ---- */
+.service-chat {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+}
+.service-chat__pair { display: grid; gap: 0.6rem; }
+.service-chat__q,
+.service-chat__a {
+  max-width: min(80%, 35rem);
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-surface);
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.service-chat__q {
+  justify-self: end;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-ink);
+  font: 600 var(--text-base) / 1.45 var(--font-sans);
+  transform-origin: 100% 100%;
+}
+.service-chat__a {
+  justify-self: start;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-raised) 70%, transparent);
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+  transform-origin: 0 100%;
+}
+.service-chat__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-control);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+}
+html.mo .service-chat:not(.play) :is(.service-chat__q, .service-chat__a) { opacity: 0; transform: translateY(14px) scale(0.96); }
+.service-chat.play .service-chat__q { transition-delay: calc(var(--i) * 0.55s); }
+.service-chat.play .service-chat__a { transition-delay: calc(var(--i) * 0.55s + 0.3s); }
+
+/* ---- the tabs ---- */
+.service-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+.service-tabs__list { display: grid; align-content: start; gap: 0.35rem; }
+.service-tabs__tab {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink-soft);
+  font: 600 var(--text-base) / 1.4 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s, background-color 0.25s, border-color 0.25s;
+}
+@media (hover: hover) {
+  .service-tabs__tab:hover { color: var(--color-ink); background: var(--color-hover); }
+}
+.service-tabs__tab[aria-selected="true"] { color: var(--color-ink); border-color: var(--color-line); background: color-mix(in srgb, var(--color-raised) 70%, transparent); }
+/* the chosen question: a bar of the logo's lighter blue down its left edge */
+.service-tabs__tab::before { content: none; }
+.service-tabs__tab[aria-selected="true"]::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; background: var(--color-accent); }
+.service-tabs__tab:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+.service-tabs__n {
+  flex: none;
+  color: var(--color-accent);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+.service-tabs__q { min-width: 0; }
+
+.service-tabs__panels {
+  overflow: hidden;
+  min-height: 20rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+.service-tabs__panel { position: relative; }
+.service-tabs__panel[hidden] { display: none; }
+.service-tabs__panel:not([hidden]) { animation: service-tabs-in 0.45s var(--ease-out); }
+.service-tabs__mark {
+  display: block;
+  margin: 0 0 1.25rem;
+  color: var(--color-accent);
+  font: 500 var(--text-sm) / 1.4 var(--font-sans);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.service-tabs__question {
+  max-width: 26ch;
+  margin: 0 0 1rem;
+  color: var(--color-ink);
+  font: 600 var(--text-2xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.service-tabs__answer {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-lg) / 1.6 var(--font-sans);
+}
+@keyframes service-tabs-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* one column: the questions become a row of numbered squares, with the question and its answer in the card below
+   (each tab keeps the question as its name for screen readers, aria-label) */
+@media (max-width: 959.98px) {
+  .service-tabs { grid-template-columns: minmax(0, 1fr); }
+  .service-tabs__list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .service-tabs__tab { width: auto; min-width: 2.75rem; padding: 0.7rem 1rem; border-color: var(--color-line-strong); }
+  .service-tabs__q { display: none; }
+  .service-tabs__n { color: inherit; font-size: var(--text-sm); }
+  .service-tabs__tab[aria-selected="true"] { border-color: var(--color-brand); background: var(--color-brand); color: var(--color-on-brand); }
+  .service-tabs__tab[aria-selected="true"]::before { content: none; }
+  .service-tabs__panels { min-height: 0; }
+}
+@media (max-width: 767.98px) {
+  .service-chat__q, .service-chat__a { max-width: 92%; }
+}
+@media (max-width: 479.98px) {
+  .service-tabs__panels { padding: 1.25rem; }
+  .service-tabs__question { font-size: var(--text-xl); }
+  .service-tabs__answer { font-size: var(--text-base); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-chat__q, .service-chat__a, .service-tabs__tab { transition: none; }
+  .service-tabs__panel:not([hidden]) { animation: none; }
+}

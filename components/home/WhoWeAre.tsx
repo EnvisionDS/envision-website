@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
+import "@/styles/who.css";
 
-// WHO WE ARE: held on screen while the visitor scrolls through it (styles/home-who.css). One line at a time, One Team,
+// WHO WE ARE: held on screen while the visitor scrolls through it (styles/who.css). One line at a time, One Team,
 // One Plan, One Goal, beside a 3D scene that follows the scroll (lib/client/grand-scenes.js, "team"): scattered
 // clusters of light (the team) line up into paths meeting at one point (the plan), then form the Envision mark (the goal).
-const STEPS: { c: string; t: string; grad?: boolean; d: string; p: string; icon: ReactNode }[] = [
+const STEPS: { t: string; grad?: boolean; d: string; p: string; icon: ReactNode }[] = [
   {
-    c: "#5b9be6",
     t: "One Team.",
     d: "Strategy, design, build and marketing under one roof.",
     p: "We're a Melbourne team of strategists, designers, developers and marketers. One team from first call to launch, so nothing gets lost between agencies.",
@@ -23,7 +26,6 @@ const STEPS: { c: string; t: string; grad?: boolean; d: string; p: string; icon:
     ),
   },
   {
-    c: "#8fd3f4",
     t: "One Plan.",
     d: "Website, search, ads and follow-up, planned together.",
     p: "Your website, search, ads, social media and follow-up in one connected plan, built around your goals and budget so every channel pulls the same way.",
@@ -40,7 +42,6 @@ const STEPS: { c: string; t: string; grad?: boolean; d: string; p: string; icon:
     ),
   },
   {
-    c: "#5b9be6",
     t: "One Goal.",
     grad: true,
     d: "Real, measurable growth for your business.",
@@ -60,17 +61,17 @@ const STEPS: { c: string; t: string; grad?: boolean; d: string; p: string; icon:
 
 export default function WhoWeAre() {
   return (
-    <section className="block who wa" id="who">
+    <section className="block section section--bleed who wa" id="who">
       <div className="wa-pin">
         <div className="g-stage wa-stage" data-scene="team" aria-hidden="true"></div>
         <div className="wa-in">
           <div className="about-intro">
-            <p className="eyebrow reveal">Who we are</p>
-            <h2 className="st-vh">One Team. One Plan. One Goal.</h2>
+            <p className="eyebrow section__label reveal">Who we are</p>
+            <h2 className="section__title st-vh visually-hidden">One Team. One Plan. One Goal.</h2>
           </div>
           <ol className="wa-steps">
             {STEPS.map((s, i) => (
-              <li className={`wa-step${i === 0 ? " on" : ""}`} style={{ "--c": s.c }} key={s.t}>
+              <li className={`wa-step${i === 0 ? " on" : ""}`} key={s.t}>
                 <div className="wl-row">
                   <span className="wl-ico" aria-hidden="true">
                     <svg viewBox="0 0 24 24">{s.icon}</svg>
@@ -95,7 +96,7 @@ export default function WhoWeAre() {
             {STEPS.map((s, i) => (
               <li className={i === 0 ? "on" : undefined} key={s.t}>
                 <i></i>
-                <span>{s.t.replace(".", "")}</span>
+                <span className="tag">{s.t.replace(".", "")}</span>
               </li>
             ))}
           </ol>
