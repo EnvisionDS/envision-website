@@ -164,7 +164,19 @@ New work uses the design tokens by name and never a raw colour or size.
   its behaviour starts cleanly.
 - `lib/client/grand-scenes.js`: the three.js scenes behind the openings (the sea on the homepage, the rings on
   Services, a ribbon on each service, light converging on Contact, dust on the legal pages and the calls to book, the
-  mark and Melbourne on About). A stage is any element with `data-scene="<name>"`.
+  mark and Melbourne on About). A stage is any element with `data-scene="<name>"`. It also holds what every script
+  that draws shares, so a scene costs nothing it doesn't have to:
+  - a scene is drawn only while part of its stage is on screen (`SEEN`, `onScreen`), and with reduced motion it is
+    drawn once and left;
+  - where a stage is on the screen comes from `place(el)` and `travel(place)`, which work it out from the page's
+    scroll without making the browser lay the page out in the middle of a frame;
+  - easing is timed by the clock (`glide(k, n)`; a scene's `update(t, n)` gets `n`, the sixtieths of a second since
+    its last draw), so motion keeps its speed at any redraw rate;
+  - a scene with nothing new to show says so (`still()`: the footer's sign once its word has formed, the About film
+    while paused) and is not drawn until something changes; a scene whose look changes after it is built asks for
+    one more frame (`redraw` in the builder's context: the globe, once its land is placed);
+  - `SOFT` lists the scenes drawn without antialiasing (soft points, where it changes nothing anyone can see) and
+    says why the others keep it; `quiet(renderer)` switches off three.js's shader checks, which stalled the page.
 - `lib/client/rest.js`: whether anyone is using the page. A loop that draws on its own (a 3D scene, the homepage's
   hero lens) draws every frame while a visitor scrolls, moves the pointer, touches or types, and about 30 times a
   second once the page has been left alone for a moment.
