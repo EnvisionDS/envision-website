@@ -1,0 +1,174 @@
+/* Envision: a service's steps as a staircase (components/services/More.tsx, <Stairs>; the steps are in
+   lib/service-more/). The steps rise left to right: one line draws each tread and riser as the visitor scrolls, each
+   step's icon sits on its tread in a square, the words sit under it, and a soft fill below each tread makes the stairs
+   read as solid. On a narrow screen the steps run down the page along one line, a little further in each time.
+
+     <section class="section" aria-labelledby="st-h">
+       <div class="sec-head rv"> … the label, heading and lead (styles/section.css) … </div>
+       <ol class="stairs" style="--n: 6">
+         <li class="stairs__step" style="--i: 0">
+           <span class="stairs__n" aria-hidden="true">01</span>
+           <div class="stair stairs__body">
+             <span class="stairs__icon"><svg …/></span>
+             <h3 class="stairs__title">Discover</h3>
+             <p class="stairs__text">…</p>
+           </div>
+         </li>
+         …
+       </ol>
+     </section>
+
+   lib/client/service.js finds the staircase by "stairs" and each step's body by "stair". As the page scrolls it marks
+   each step "up" once the line reaches it (and takes it off again on the way back up), and sets html.js-sp while it
+   does: only then does a step wait unseen for its turn, so the steps are all there without the script and with reduced
+   motion. It sets --lx and --ly on a step's body, where a soft light follows the pointer, and on touch screens marks
+   each step "lit" for a moment as the light climbs the stairs once.
+
+   The line is the logo's lighter blue (--color-accent); what is lit glows in the ice blue (--color-glow). The top step,
+   where it all leads, has its icon in a solid square of the logo blue. Built only from the design tokens in
+   styles/tokens.css. */
+
+.stairs {
+  --rise: 2.75rem;                               /* the height of each riser */
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stairs__step {
+  --top: calc((var(--n) - 1 - var(--i)) * var(--rise));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--top) 0 0;
+}
+
+/* the tread (across the step) and the riser (up to the next step), drawn one after the other */
+.stairs__step::before,
+.stairs__step::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  display: block;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  transform: none;
+  transition: transform 0.3s cubic-bezier(0.5, 0, 0.5, 1);
+  transition-delay: 0s;
+}
+.stairs__step::before { left: 0; right: 0; top: var(--top); bottom: auto; width: auto; height: 2px; transform-origin: left; }
+.stairs__step::after { left: auto; right: 0; top: calc(var(--top) - var(--rise)); bottom: auto; width: 2px; height: calc(var(--rise) + 2px); transform-origin: bottom; transition-duration: 0.12s; }
+.stairs__step:last-child::after { display: none; }
+
+/* the step's number, just above its tread */
+.stairs__n {
+  position: absolute;
+  z-index: 2;
+  left: calc(1rem + 2.75rem + 0.75rem);
+  right: auto;
+  top: calc(var(--top) - 1.35rem);
+  color: var(--color-accent);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+
+/* the step: the icon on the tread, then the words; the fill below fades away */
+.stairs__body {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 2.4rem 1.25rem 2rem 1rem;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 75%);
+  transition: background-color 0.35s;
+}
+/* the light that follows the pointer (lib/client/service.js sets --lx and --ly) */
+.stairs__body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(220px circle at var(--lx, -999px) var(--ly, -999px), color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 70%);
+}
+
+.stairs__icon {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  background: var(--color-ground);
+  color: var(--color-accent);
+  box-shadow: 0 0 0 5px var(--color-ground);
+  transform: translateY(-50%);
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.35s;
+}
+.stairs__icon svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* the top step is where it all leads: its icon sits in a solid square of the logo blue */
+.stairs__step:last-child .stairs__icon { border-color: var(--color-brand); background: var(--color-brand); color: var(--color-on-brand); }
+
+.stairs__title {
+  position: relative;
+  max-width: none;
+  margin: 0.4rem 0 0;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.stairs__text {
+  position: relative;
+  max-width: 30ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-sm) / 1.55 var(--font-sans);
+}
+.stairs__title, .stairs__text { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.6s var(--ease-out); }
+
+/* pointing at a step (or the light climbing on touch screens) brightens it */
+.stairs__step:hover .stairs__body, .stairs__step.lit .stairs__body { background-color: color-mix(in srgb, var(--color-accent) 7%, transparent); }
+.stairs__step:hover .stairs__icon, .stairs__step.lit .stairs__icon { box-shadow: 0 0 0 5px var(--color-ground), 0 0 22px color-mix(in srgb, var(--color-glow) 55%, transparent); }
+
+/* while the script is drawing the stairs, a step waits unseen until the line reaches it ("up") */
+.js-sp .stairs__step:not(.up)::before { transform: scaleX(0); }
+.js-sp .stairs__step:not(.up)::after { transform: scaleY(0); }
+.stairs__step.up::after { transition-delay: 0.2s; }
+.js-sp .stairs__step:not(.up) .stairs__icon { transform: translateY(-50%) scale(0); }
+.js-sp .stairs__step:not(.up) .stairs__title,
+.js-sp .stairs__step:not(.up) .stairs__text,
+.js-sp .stairs__step:not(.up) .stairs__n { opacity: 0; transform: translateY(10px); }
+.stairs__step.up .stairs__title, .stairs__step.up .stairs__n { transition-delay: 0.1s; }
+.stairs__step.up .stairs__text { transition-delay: 0.18s; }
+
+/* one column: the steps run down the page along one line, a little further in each time */
+@media (max-width: 959.98px) {
+  .stairs { grid-template-columns: minmax(0, 1fr); }
+  .stairs__step { --top: 0px; padding: 0 0 0 calc(var(--i) * 10px); }
+  .stairs__step::before { left: calc(var(--i) * 10px + 1.375rem - 1px); right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform-origin: top; }
+  .stairs__step:last-child::before { bottom: auto; height: 1.375rem; }
+  .stairs__step::after { display: none; }
+  .js-sp .stairs__step:not(.up)::before { transform: scaleY(0); }
+  .stairs__n { left: auto; right: 0; top: 0.9rem; }
+  .stairs__body { padding: 0.5rem 0 1.75rem 3.75rem; background: none; }
+  .stairs__step:hover .stairs__body, .stairs__step.lit .stairs__body { background-color: transparent; }
+  .stairs__body::before { content: none; }
+  .stairs__icon { left: 0; transform: none; }
+  .js-sp .stairs__step:not(.up) .stairs__icon { transform: scale(0); }
+  .stairs__title { margin-top: 0.3rem; padding-right: 2rem; }
+  .stairs__text { max-width: 46ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stairs__step::before, .stairs__step::after, .stairs__n, .stairs__body, .stairs__icon, .stairs__title, .stairs__text { transition: none; }
+}

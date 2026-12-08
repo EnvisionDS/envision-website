@@ -1,0 +1,243 @@
+/* Envision: a service page's comparisons (components/services/More.tsx, the "compare" sections; the words are in
+   lib/service-more/). Two sides: by default the usual way on the left (quiet, crossed) and ours on the right (lit,
+   ticked): myths and facts, before and after. With --even (tone "options") they are two fair choices, shown alike with
+   plain dots. Three layouts, so the pages don't all look alike (lib/service-more/index.ts says which page gets which):
+
+     two columns side by side, each a card
+       <div class="service-compare [service-compare--even] rv">
+         <div class="service-compare__col service-compare__col--was card beam">
+           <h3 class="service-compare__title">…</h3>
+           <ul class="service-compare__list"><li class="service-compare__item"><svg …/><span>…</span></li> …</ul>
+         </div>
+         <div class="service-compare__col service-compare__col--now card beam"> … </div>
+       </div>
+
+     a switch between the two sides, one showing at a time (the section is centred over it, section--centred)
+       <div class="service-switch [service-switch--even] rv" data-flip="">
+         <div class="service-switch__control" role="tablist">
+           <span class="service-switch__knob" aria-hidden="true"></span>
+           <button class="service-switch__option" role="tab" aria-selected="true">…</button> <button …>…</button>
+         </div>
+         <ul class="service-switch__panel service-switch__panel--was" role="tabpanel">
+           <li class="service-switch__item card" style="--k: 0"><svg …/><span>…</span></li> …
+         </ul>
+         <ul class="service-switch__panel service-switch__panel--now" role="tabpanel" hidden> … </ul>
+         <p class="service-switch__hint" aria-hidden="true">Switch to see the difference</p>
+       </div>
+
+     a table: each point set against its partner, row by row (a stack of pairs on a phone, each cell naming its side)
+       <table class="service-vs [service-vs--even] rv">
+         <thead><tr><th class="service-vs__head service-vs__head--was">…</th><td></td><th class="service-vs__head service-vs__head--now">…</th></tr></thead>
+         <tbody><tr>
+           <td class="service-vs__cell service-vs__cell--was card" data-h="Myth"><svg …/><span>…</span></td>
+           <td class="service-vs__mid" aria-hidden="true"><span>→</span></td>
+           <td class="service-vs__cell service-vs__cell--now card" data-h="Fact"> … </td>
+         </tr> …</tbody>
+       </table>
+
+   lib/client/service.js runs the switch: a click or the arrow keys pick a side (it sets aria-selected and hidden), and
+   it adds "r" to the switch when the right side is chosen (the knob slides across) and "used" once it has been touched
+   (the hint fades). The boxes are the shared card (.card in styles/ui.css). Built only from the design tokens in
+   styles/tokens.css. */
+
+/* ---- what the three share: the crossed side is quiet, our side is lit in the logo's lighter blue ---- */
+.service-compare__item svg,
+.service-switch__item svg,
+.service-vs__cell svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.service-compare__col--was svg, .service-switch__panel--was svg, .service-vs__cell--was svg { stroke: var(--color-ink-faint); }
+/* two fair options: plain dots in the logo's lighter blue on both sides */
+:is(.service-compare--even, .service-switch--even, .service-vs--even) svg { fill: var(--color-accent); stroke: none; }
+
+/* ---- two columns ---- */
+.service-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.service-compare__col { padding: 1.75rem; }
+.service-compare__col > * { position: relative; }   /* above the light */
+.service-compare .service-compare__col--now {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
+  background: color-mix(in srgb, var(--color-accent) 7%, color-mix(in srgb, var(--color-raised) 70%, transparent));
+}
+.service-compare__title {
+  max-width: none;
+  margin: 0 0 1.25rem;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.service-compare__col--was .service-compare__title { color: var(--color-ink-soft); }
+.service-compare__list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.service-compare__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--color-ink);
+  font: 400 var(--text-base) / 1.55 var(--font-sans);
+}
+.service-compare__item svg { margin-top: 0.2rem; }
+.service-compare__col--was .service-compare__item { color: var(--color-ink-soft); }
+.service-compare--even .service-compare__col.service-compare__col--now { border-color: var(--color-line); background: color-mix(in srgb, var(--color-raised) 70%, transparent); }
+.service-compare--even .service-compare__col--was .service-compare__title,
+.service-compare--even .service-compare__col--was .service-compare__item { color: var(--color-ink); }
+
+/* ---- the switch ---- */
+.service-switch {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+.service-switch__control {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-raised) 70%, transparent);
+}
+.service-switch__knob {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: var(--radius-control);
+  background: var(--color-brand);
+  transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.service-switch.r .service-switch__knob { transform: translateX(100%); }
+.service-switch__option {
+  position: relative;
+  z-index: 1;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink-soft);
+  font: 600 var(--text-sm) / 1.3 var(--font-sans);
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.35s;
+}
+.service-switch__option:hover { color: var(--color-ink); }
+.service-switch__option[aria-selected="true"] { color: var(--color-on-brand); }
+.service-switch__option:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+
+.service-switch__panel { display: grid; gap: 0.65rem; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
+.service-switch__panel[hidden] { display: none; }
+.service-switch__panel .service-switch__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.1rem 1.35rem;
+  color: var(--color-ink);
+  font: 400 var(--text-base) / 1.55 var(--font-sans);
+  animation: service-switch-in 0.5s var(--ease-out) backwards calc(var(--k) * 70ms);
+}
+.service-switch__item svg { margin-top: 0.2rem; }
+.service-switch__panel--was .service-switch__item { color: var(--color-ink-soft); }
+.service-switch__panel--now .service-switch__item { border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line)); background: color-mix(in srgb, var(--color-accent) 7%, color-mix(in srgb, var(--color-raised) 70%, transparent)); }
+.service-switch--even .service-switch__item { color: var(--color-ink); border-color: var(--color-line); background: color-mix(in srgb, var(--color-raised) 70%, transparent); }
+@keyframes service-switch-in { from { opacity: 0; transform: translateY(10px); } }
+
+.service-switch__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink-faint);
+  font: 400 var(--text-sm) / 1.4 var(--font-sans);
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+.service-switch__hint::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: var(--radius-round); background: var(--color-accent); animation: service-switch-pulse 1.6s ease-in-out infinite; }
+.service-switch.used .service-switch__hint { opacity: 0; }
+@keyframes service-switch-pulse { 50% { opacity: 0.3; transform: scale(0.7); } }
+
+/* ---- the table ---- */
+.service-vs { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0 0.6rem; }
+.service-vs__head {
+  padding: 0 1.35rem 0.25rem;
+  color: var(--color-ink-soft);
+  font: 600 var(--text-lg) / 1.3 var(--font-sans);
+  text-align: left;
+}
+.service-vs__head--now, .service-vs--even .service-vs__head { color: var(--color-accent); }
+.service-vs .service-vs__cell {
+  position: relative;
+  width: 47%;
+  padding: 1.1rem 1.35rem 1.1rem 3.1rem;
+  color: var(--color-ink);
+  font: 400 var(--text-base) / 1.55 var(--font-sans);
+  text-align: left;
+  vertical-align: top;
+}
+.service-vs__cell svg { position: absolute; left: 1.2rem; top: 1.3rem; }
+.service-vs .service-vs__cell--was { color: var(--color-ink-soft); }
+.service-vs .service-vs__cell--now { border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-line)); background: color-mix(in srgb, var(--color-accent) 7%, color-mix(in srgb, var(--color-raised) 70%, transparent)); }
+.service-vs.service-vs--even .service-vs__cell { color: var(--color-ink); border-color: var(--color-line); background: color-mix(in srgb, var(--color-raised) 70%, transparent); }
+.service-vs thead td { padding: 0; }   /* the empty cell over the arrows */
+.service-vs__mid { width: 6%; padding: 0; text-align: center; vertical-align: middle; }
+.service-vs__mid span {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  color: var(--color-accent);
+  font: 500 var(--text-sm) / 1 var(--font-sans);
+}
+
+@media (max-width: 767.98px) {
+  .service-compare { grid-template-columns: minmax(0, 1fr); }
+  /* the table becomes a stack of pairs: each cell names its side, and the arrow points down */
+  .service-vs, .service-vs tbody, .service-vs tr, .service-vs td { display: block; width: auto; }
+  .service-vs .service-vs__cell, .service-vs .service-vs__mid { width: auto; }
+  .service-vs thead { display: none; }
+  .service-vs tr { margin: 0 0 1.25rem; }
+  .service-vs .service-vs__cell { padding-top: 2.6rem; }
+  .service-vs__cell::before {
+    content: attr(data-h);
+    position: absolute;
+    left: 1.35rem;
+    top: 1rem;
+    color: var(--color-ink-faint);
+    font: 500 var(--text-xs) / 1 var(--font-sans);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .service-vs__cell--now::before, .service-vs--even .service-vs__cell::before { color: var(--color-accent); }
+  .service-vs__cell svg { top: 2.8rem; }
+  .service-vs__mid { padding: 0.4rem 0; }
+  .service-vs__mid span { transform: rotate(90deg); }
+  .service-vs--even .service-vs__mid span { transform: none; }
+}
+@media (max-width: 479.98px) {
+  .service-compare__col { padding: 1.25rem; }
+  .service-switch__control { width: 100%; }
+  .service-switch__option { padding: 0.7rem 0.9rem; }
+  .service-switch__item { padding: 1rem 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-switch__knob, .service-switch__option, .service-switch__hint { transition: none; }
+  .service-switch__panel .service-switch__item, .service-switch__hint::before { animation: none; }
+}
