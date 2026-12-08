@@ -10,7 +10,7 @@ Team `ENV` (Envision), project **Envision website**. The remake is ENV-459, with
 
 ## Stack facts
 
-- Next.js 16.2 (App Router), React 19, TypeScript, Tailwind CSS v4 with its base reset (preflight) switched off.
+- Next.js 16.5 (App Router, built with Turbopack), React 19, TypeScript, Tailwind CSS v4 with its base reset (preflight) switched off.
   Every page is static.
 - Styles are hand-written CSS in `styles/`. Page behaviour is plain JavaScript in `lib/client/`, started by small
   client components. Links between pages are plain `<a>` tags, so every page loads fresh.
