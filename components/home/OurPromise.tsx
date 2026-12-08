@@ -1,6 +1,7 @@
 import "@/styles/ui.css";
 import "@/styles/section.css";
 import "@/styles/motion.css";
+import "@/styles/promise.css";
 
 // OUR PROMISE: the commitments behind every project, and how we measure our work (what counts as
 // success, and what doesn't)
@@ -16,7 +17,7 @@ export default function OurPromise() {
         whatever the size of the budget.
       </p>
       <ol className="pm-list">
-        <li className="pm-row reveal" style={{ "--c": "#5b9be6" }}>
+        <li className="pm-row reveal">
           <span className="pm-n" aria-hidden="true">
             01
           </span>
@@ -33,7 +34,7 @@ export default function OurPromise() {
             </svg>
           </span>
         </li>
-        <li className="pm-row reveal" style={{ "--c": "#8fd3f4" }}>
+        <li className="pm-row reveal">
           <span className="pm-n" aria-hidden="true">
             02
           </span>
@@ -48,7 +49,7 @@ export default function OurPromise() {
             </svg>
           </span>
         </li>
-        <li className="pm-row reveal" style={{ "--c": "#5b9be6" }}>
+        <li className="pm-row reveal">
           <span className="pm-n" aria-hidden="true">
             03
           </span>
@@ -64,7 +65,7 @@ export default function OurPromise() {
             </svg>
           </span>
         </li>
-        <li className="pm-row reveal" style={{ "--c": "#3f86dd" }}>
+        <li className="pm-row reveal">
           <span className="pm-n" aria-hidden="true">
             04
           </span>
@@ -83,30 +84,30 @@ export default function OurPromise() {
       </ol>
       <div className="pm-measure reveal">
         <div className="pm-head">
-          <p className="pm-label">How we measure our work</p>
+          <p className="pm-label tag">How we measure our work</p>
           <h3>If it doesn't bring in work, it doesn't count.</h3>
           <div className="pm-no">
-            <p className="pm-t">What we don't count</p>
+            <p className="pm-t tag">What we don't count</p>
             <ul>
-              <li>
+              <li className="card">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 7l10 10M17 7L7 17" />
                 </svg>
                 <span>Likes and followers on their own</span>
               </li>
-              <li>
+              <li className="card">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 7l10 10M17 7L7 17" />
                 </svg>
                 <span>Impressions nobody acts on</span>
               </li>
-              <li>
+              <li className="card">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 7l10 10M17 7L7 17" />
                 </svg>
                 <span>Traffic that never gets in touch</span>
               </li>
-              <li>
+              <li className="card">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 7l10 10M17 7L7 17" />
                 </svg>
@@ -115,7 +116,7 @@ export default function OurPromise() {
             </ul>
           </div>
         </div>
-        <div className="pm-report">
+        <div className="pm-report card">
           <div className="pr-top" aria-hidden="true">
             <span className="pr-dots">
               <i></i>
@@ -123,11 +124,11 @@ export default function OurPromise() {
               <i></i>
             </span>
             <b>Your monthly report</b>
-            <span className="pr-live">
+            <span className="pr-live tag">
               <i></i>Tracked
             </span>
           </div>
-          <p className="pm-t">What we count as success</p>
+          <p className="pm-t tag">What we count as success</p>
           <ul>
             <li>
               <span className="pr-ico" aria-hidden="true">

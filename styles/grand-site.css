@@ -63,9 +63,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 
 /* ---------------------------------------------------------------- the homepage */
 /* the bar stays dark glass past the hero, instead of turning blue */
-:root .wl-t { font-family: var(--serif); font-size: clamp(2.4rem, 3.8vw, 3.8rem); line-height: 1; }
-:root .pm-n { font-family: var(--serif); font-style: normal; font-weight: 700; -webkit-text-stroke: 1px color-mix(in srgb, var(--gold) 60%, transparent); }
-:root .pm-row h3, :root .pm-head h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.08; }
 :root .faq summary, :root .flow h3, :root .q b { font-family: var(--serif); font-weight: 700; }
 :root .faq summary { font-size: 1.35rem; }
 :root .fd-q { font-family: var(--serif); font-weight: 700; }
@@ -101,7 +98,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 
 /* ---------------------------------------------------------------- surfaces: squared off, like the About page's panels */
 :root :is(.scard, .card, .file, .pillar, .fixable, .snap, .story, .proj, .review, .faq details, .fact, .tl-card, .flow li, .bq, .sm-card, .gp-sum, .gp-plot,
-  .pm-report, .hp-main, .hp-side, .ph-frame, .incl li, .fit, .col, .steps li, .pair, .pager a, .mcard, .cmp-col, .qt-panels, .clip, .ix-jump-a, .ix-card,
+  .hp-main, .hp-side, .ph-frame, .incl li, .fit, .col, .steps li, .pair, .pager a, .mcard, .cmp-col, .qt-panels, .clip, .ix-jump-a, .ix-card,
   .ix-goal, .ix-bundle, .ix-ghost, .legal-card, .legal-toc, .cs-stats, .frame) { border-radius: 3px; }
 :root .ph-hero::before { border-radius: 3px; }
 :root :is(.form input, .form select, .form textarea) { border-radius: 0; }

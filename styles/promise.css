@@ -1,0 +1,196 @@
+/* Envision: the homepage's Our promise (components/home/OurPromise.tsx), built only from the design tokens in
+   styles/tokens.css and the shared building blocks in styles/ui.css (.card, .tag).
+
+   First the four commitments as a ledger: each row has a big outlined number, its title, its note and an icon. Hovering
+   a row fills the number, lights the icon, washes the row softly and draws a line along its foot. Then how we measure
+   our work: the heading and what we don't count on the left, a monthly report card on the right whose bars fill in when
+   it scrolls into view (lib/client/home.js adds .visible to .pm-measure).
+
+     <section class="block section section--panel promise" id="promise">
+       … label, heading and lead (styles/section.css) …
+       <ol class="pm-list">
+         <li class="pm-row"> <span class="pm-n">01</span> <h3>…</h3> <p>…</p> <span class="pm-ico">icon</span> </li> …
+       </ol>
+       <div class="pm-measure reveal">
+         <div class="pm-head">
+           <p class="pm-label tag">How we measure our work</p> <h3>…</h3>
+           <div class="pm-no"> <p class="pm-t tag">What we don't count</p> <ul> <li class="card"> ✕ <span>…</span> </li> … </ul> </div>
+         </div>
+         <div class="pm-report card">
+           <div class="pr-top"> <span class="pr-dots">…</span> <b>Your monthly report</b> <span class="pr-live tag">Tracked</span> </div>
+           <p class="pm-t tag">What we count as success</p>
+           <ul> <li> <span class="pr-ico">icon</span> <span class="pr-l">Phone calls</span> <span class="pr-track"><i style="--w: 84%"></i></span> <span class="pr-tr">arrow</span> </li> … </ul>
+         </div>
+       </div>
+     </section> */
+
+/* ---- the four commitments ---- */
+.pm-list { margin: clamp(2.2rem, 4vw, 3.2rem) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
+.pm-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: clamp(4.5rem, 8vw, 7.5rem) minmax(0, 1fr) minmax(0, 1.2fr) 3.5rem;
+  align-items: center;
+  gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  padding-block: clamp(1.4rem, 2.6vw, 2.1rem);
+  border-bottom: 1px solid var(--color-line);
+}
+.pm-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--color-tint), transparent 75%);
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.pm-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), transparent 85%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out);
+}
+.pm-row:hover::before { opacity: 1; }
+.pm-row:hover::after { transform: none; }
+
+.pm-n {
+  color: transparent;
+  font: 700 var(--text-4xl) / 1 var(--font-sans);
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1.2px var(--color-accent);
+  transition: color 0.45s;
+}
+.pm-row:hover .pm-n { color: var(--color-accent); }
+
+.pm-row h3 { margin: 0; color: var(--color-ink); font: 700 var(--text-2xl) / 1.15 var(--font-sans); letter-spacing: -0.015em; text-wrap: balance; }
+.pm-row p { max-width: 52ch; margin: 0; color: var(--color-ink-soft); font: 400 var(--text-base) / 1.6 var(--font-sans); }
+
+.pm-ico {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  border-radius: var(--radius-control);
+  color: var(--color-accent);
+  transition: background-color 0.45s, border-color 0.45s, color 0.45s;
+}
+.pm-row:hover .pm-ico { border-color: var(--color-brand); background: var(--color-brand); color: var(--color-on-brand); }
+
+.pm-ico svg, .pr-ico svg, .pr-tr svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pm-ico svg { width: 22px; height: 22px; }
+
+/* ---- how we measure our work ---- */
+.pm-measure {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+.pm-label { margin: 0 0 0.9rem; }
+.pm-head h3 { max-width: 14ch; margin: 0; color: var(--color-ink); font: 700 var(--text-3xl) / 1.12 var(--font-sans); letter-spacing: -0.015em; }
+
+.pm-no { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-line); }
+.pm-t { margin: 0 0 0.9rem; }
+.pm-no ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.pm-no li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.85rem 0.5rem 0.65rem; font: 400 var(--text-sm) / 1.4 var(--font-sans); }
+.pm-no li span { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--color-accent) 60%, transparent); text-decoration-thickness: 1px; }
+.pm-no svg { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--color-accent); stroke-width: 2.2; stroke-linecap: round; }
+
+/* the monthly report */
+.pm-report { overflow: hidden; }
+.pr-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+  font: 400 var(--text-sm) / 1.4 var(--font-sans);
+}
+.pr-top b { color: var(--color-ink); font-weight: 500; }
+.pr-dots { display: flex; gap: 5px; }
+.pr-dots i { width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--color-line-strong); }
+.pr-live { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: auto; }
+.pr-live i { width: 7px; height: 7px; border-radius: var(--radius-round); background: currentColor; animation: promise-pulse 2.2s ease-out infinite; }
+@keyframes promise-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+.pm-report .pm-t { margin: 0; padding: 1.25rem 1.25rem 0.25rem; }
+.pm-report ul { margin: 0; padding: 0 1.25rem 0.75rem; list-style: none; }
+.pm-report li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) minmax(0, 0.9fr) 1.25rem;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.pm-report li:last-child { border-bottom: 0; }
+
+.pr-ico {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--color-accent);
+}
+.pr-ico svg { width: 17px; height: 17px; }
+.pr-l { color: var(--color-ink); font: 400 var(--text-base) / 1.4 var(--font-sans); }
+
+/* each bar fills to its share (--w) once the report is in view, one after another (--d) */
+.pr-track { display: flex; gap: 3px; height: 6px; overflow: hidden; background: var(--color-line); }
+.pr-track i {
+  flex: none;
+  width: var(--w);
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.3s var(--ease-out) var(--d, 0.4s);
+}
+.pm-report li:nth-child(2) { --d: 0.55s; }
+.pm-report li:nth-child(3) { --d: 0.7s; }
+.pm-report li:nth-child(4) { --d: 0.85s; }
+.pm-report li:nth-child(5) { --d: 1s; }
+.pm-measure.visible .pr-track i { transform: none; }
+/* where the leads came from: three sources, told apart by three shades of the blues */
+.pr-src .pr-track i:nth-child(2) { background: var(--color-glow); }
+.pr-src .pr-track i:nth-child(3) { background: color-mix(in srgb, var(--color-glow) 45%, transparent); }
+
+.pr-tr { display: grid; place-items: center; color: var(--color-accent); }
+.pr-tr svg { width: 16px; height: 16px; stroke-width: 2; }
+
+@media (max-width: 960px) {
+  .pm-measure { grid-template-columns: minmax(0, 1fr); }
+  .pm-head h3 { max-width: 20ch; }
+}
+@media (max-width: 860px) {
+  .pm-row { grid-template-columns: 3.6rem minmax(0, 1fr) 2.75rem; row-gap: 0.6rem; }
+  .pm-n { font-size: var(--text-3xl); }
+  .pm-row h3 { font-size: var(--text-xl); }
+  .pm-ico { grid-column: 3; grid-row: 1; width: 2.75rem; height: 2.75rem; }
+  .pm-row p { grid-column: 2 / -1; grid-row: 2; }
+}
+@media (max-width: 520px) {
+  .pm-row p { grid-column: 1 / -1; }
+  .pm-report li { grid-template-columns: 2.25rem minmax(0, 1fr) 1.25rem; row-gap: 0.5rem; }
+  .pr-track { grid-column: 2 / 3; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-track i { transform: none; transition: none; }
+  .pr-live i { animation: none; }
+  .pm-row::before, .pm-row::after, .pm-n, .pm-ico { transition: none; }
+}

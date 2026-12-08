@@ -1,0 +1,166 @@
+/* Envision: the homepage's Who we are (components/home/WhoWeAre.tsx), built only from the design tokens in
+   styles/tokens.css and the shared building blocks in styles/ui.css (.grad, .tag).
+
+   The section is held on screen while the page scrolls through it. Behind the copy, a 3D scene follows the scroll
+   (lib/client/grand-scenes.js, "team"): scattered clusters of light (One Team) line up into paths (One Plan), then form
+   the Envision mark (One Goal). The same script shows one step at a time by giving it .on, and gives .on to each dot
+   up to that step.
+
+     <section class="block section section--bleed who wa" id="who">       330vh tall: the length of the scroll
+       <div class="wa-pin">                                                held on screen, one screen high
+         <div class="g-stage wa-stage" data-scene="team"></div>            the scene, behind everything
+         <div class="wa-in">                                               the copy, in the page's column
+           <div class="about-intro"> label, and the heading for screen readers (.st-vh) </div>
+           <ol class="wa-steps">
+             <li class="wa-step on">
+               <div class="wl-row"> <span class="wl-ico">icon</span> <div> <p class="wl-t">One Team.</p> <p class="wl-d">…</p> </div> </div>
+               <p class="wa-p">…</p>
+               <a class="who-more" href="/about">More about us →</a>       on the last step only
+             </li> …
+           </ol>
+           <ol class="wa-dots"> <li class="on"> <i></i> <span class="tag">One Team</span> </li> … </ol>
+         </div>
+       </div>
+     </section>
+
+   With reduced motion the section is not held: the three steps stand one under the other, the dots go, and the scene
+   rests on the mark. */
+
+.wa {
+  --wa-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);   /* the page's column, as .section has it */
+  --wl-ico: 3.25rem;                         /* the icon's square */
+  --wl-gap: 1.25rem;                         /* between the icon and its words */
+  height: 330vh;
+}
+
+.wa-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.wa-pin > .wa-stage { position: absolute; inset: 0; z-index: 0; }
+
+.wa-in {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: 1.5rem;
+  height: 100%;
+  padding-block: calc(var(--nav-height) + 7vh) 9vh;
+  padding-inline: max(var(--wa-gutter), env(safe-area-inset-left, 0px)) max(var(--wa-gutter), env(safe-area-inset-right, 0px));
+}
+.wa .about-intro { max-width: none; }
+
+/* the section's heading, for screen readers only: the three lines say it on screen */
+.wa .st-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- the steps: all in one grid cell, one shown at a time ---- */
+.wa-steps { display: grid; align-items: center; margin: 0; padding: 0; list-style: none; }
+.wa-step {
+  grid-area: 1 / 1;
+  max-width: 36rem;
+  opacity: 0;
+  translate: 0 30px;
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.6s ease, translate 0.8s var(--ease-out), filter 0.6s ease;
+}
+.wa-step.on { opacity: 1; translate: none; filter: none; pointer-events: auto; transition-delay: 0.1s; }
+
+/* the icon beside the step's line, level with the line's first row of words */
+.wl-row { display: grid; grid-template-columns: var(--wl-ico) minmax(0, 1fr); column-gap: var(--wl-gap); align-items: start; }
+.wl-ico {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--wl-ico);
+  height: var(--wl-ico);
+  margin-top: calc((1.02em - var(--wl-ico)) / 2);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-control);
+  background: var(--color-raised);
+  color: var(--color-accent);
+  font-size: var(--text-4xl);                /* the line's size, so 1.02em is the height of its first row */
+}
+.wl-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.wl-t { margin: 0; font: 700 var(--text-4xl) / 1.02 var(--font-sans); letter-spacing: -0.015em; }
+.wl-t:not(.grad) { color: var(--color-ink); }
+.wl-d { max-width: 44ch; margin: 0.6rem 0 0; color: var(--color-ink); font: 500 var(--text-lg) / 1.45 var(--font-sans); }
+
+/* a soft shadow in the ground's colour keeps the words clear of the scene's particles, as in the hero section */
+.wl-t:not(.grad), .wl-d, .wa-p { text-shadow: 0 0 24px var(--color-ground), 0 0 10px var(--color-ground); }
+
+.wa-p {
+  max-width: 46ch;
+  margin: 1.3rem 0 0 calc(var(--wl-ico) + var(--wl-gap));
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.7 var(--font-sans);
+}
+
+.who-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin: 0.8rem 0 0 calc(var(--wl-ico) + var(--wl-gap));
+  color: var(--color-accent);
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.who-more span { transition: transform 0.25s var(--ease-out); }
+.who-more:hover { color: var(--color-ink); }
+.who-more:hover span { transform: translateX(4px); }
+.who-more:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+
+/* ---- the dots: how far through the three steps, a short bar over each step's name ---- */
+.wa-dots { display: flex; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
+.wa-dots li { display: grid; gap: 0.6rem; opacity: 0.6; transition: opacity 0.4s; }
+.wa-dots li.on { opacity: 1; }
+.wa-dots i { position: relative; display: block; width: 2.75rem; height: 2px; overflow: hidden; background: var(--color-line-strong); }
+.wa-dots i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.wa-dots li.on i::after { transform: none; }
+
+/* on a phone the scene sits above the words, so the steps sit at the foot of the screen, without the indent */
+@media (max-width: 860px) {
+  .wa-steps { align-items: end; }
+  .wa-in { padding-bottom: 7vh; }
+  .wa-p, .who-more { margin-left: 0; }
+}
+@media (max-width: 559.98px) {
+  .wa { --wl-ico: 2.5rem; --wl-gap: 0.9rem; }
+  .wl-ico svg { width: 18px; height: 18px; }
+  .wl-d { font-size: var(--text-base); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa { height: auto; }
+  .wa-pin { position: relative; height: auto; min-height: 100svh; }
+  .wa-steps { gap: 3rem; }
+  .wa-step { grid-area: auto; opacity: 1; translate: none; filter: none; pointer-events: auto; transition: none; }
+  .who-more, .who-more span { transition: none; }
+  .wa-dots { display: none; }
+}
