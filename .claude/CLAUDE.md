@@ -1,0 +1,45 @@
+# Envision website: project rules
+
+Envision Digital Solutions' own site, live at envisiondigitalsolutions.com.au. `README.md` is the map of the code:
+read "The remake: one base for the whole site" and "Where things live" before changing anything.
+
+## Linear
+
+Team `ENV` (Envision), project **Envision website**. The remake is ENV-459, with its steps as sub-issues
+(ENV-460 to ENV-463). Wording work is tracked on its own (ENV-453, ENV-454).
+
+## Stack facts
+
+- Next.js 16.2 (App Router), React 19, TypeScript, Tailwind CSS v4 with its base reset (preflight) switched off.
+  Every page is static.
+- Styles are hand-written CSS in `styles/`. Page behaviour is plain JavaScript in `lib/client/`, started by small
+  client components. Links between pages are plain `<a>` tags, so every page loads fresh.
+- The repository is public on GitHub. Commit messages and pull request text give short, neutral reasons and nothing
+  private.
+
+## Shipping
+
+[override: this repo — global §5 "commit and push after every material, working change"]
+`main` is the live site: a push to `main` is a production deploy. Work goes on a branch and reaches `main` through a
+pull request that Danny merges. Never push to `main` directly.
+
+During the remake (Danny, 8 Dec 2026): nothing is pushed at all, not even the `remake` branch, until Danny says so.
+Commit locally. The remake lives on the local branch `remake`, in the worktree folder
+`~/dev/envision/apps/envision-website-remake`; the folder `~/dev/envision/apps/envision-website` stays on `main`.
+
+## The remake's rules
+
+1. **Design tokens only.** Every colour, text size, corner radius and layout width is named once in
+   `styles/tokens.css` and used by that name. No hex code, `rgb()` or named colour is typed into any other stylesheet.
+   A role that is missing gets a new token, for both themes, with a comment.
+2. **Light mode comes from the tokens.** The same names hold different values under `data-theme="light"`. No
+   per-theme override rules for colour.
+3. **One stylesheet per part**, imported by the component that owns it, with a header comment in plain words. Shared
+   building blocks (`.shell`, `.button`, `.viewfinder`) live in `styles/ui.css` and are not restyled locally.
+4. **Rebuild, don't layer.** When a part is rebuilt, its old rules are removed in the same change
+   (`scripts/remake/prune-css.cjs`). Old stylesheets stay wrapped in `@layer legacy` until they are deleted; a new
+   stylesheet is never put in a cascade layer.
+5. **Wording does not change in remake work.** Not one visible word. Wording changes are their own issues.
+6. **Scripts keep working.** Keep every id, and every class a script in `lib/client/` reads or adds.
+7. **A part is done when** `scripts/remake/verify.cjs` prints 30 PASS, a `styles-snapshot.cjs` recording before and
+   after shows only the changes that were meant (`styles-diff.cjs`), and the typecheck and production build pass.
