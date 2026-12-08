@@ -119,11 +119,15 @@
 .pr-top b { color: var(--color-ink); font-weight: 500; }
 .pr-dots { display: flex; gap: 5px; }
 .pr-dots i { width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--color-line-strong); }
-.pr-live { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: auto; }
-.pr-live i { width: 7px; height: 7px; border-radius: var(--radius-round); background: currentColor; animation: promise-pulse 2.2s ease-out infinite; }
+.pr-live { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 0.45rem; margin-left: auto; }
+.pr-live i { width: 7px; height: 7px; border-radius: var(--radius-round); background: currentColor; }
+/* the dot's pulse: a ring that grows out of it and fades, 9px past its edge. A layer of its own that only scales and
+   fades, so the compositor runs it without restyling the page every frame (a growing box-shadow would). It sits behind
+   the dot and the word (z-index -1, kept inside .pr-live by its isolation), where the shadow was. */
+.pr-live i::after { content: ""; position: absolute; z-index: -1; width: 7px; height: 7px; border-radius: inherit; background: color-mix(in srgb, var(--color-accent) 55%, transparent); opacity: 0; animation: promise-pulse 2.2s ease-out infinite; }
 @keyframes promise-pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent); }
-  100% { box-shadow: 0 0 0 9px transparent; }
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(calc(25 / 7)); opacity: 0; }
 }
 
 .pm-report .pm-t { margin: 0; padding: 1.25rem 1.25rem 0.25rem; }
@@ -191,6 +195,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pr-track i { transform: none; transition: none; }
-  .pr-live i { animation: none; }
+  .pr-live i::after { animation: none; }
   .pm-row::before, .pm-row::after, .pm-n, .pm-ico { transition: none; }
 }

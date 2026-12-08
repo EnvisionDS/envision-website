@@ -24,7 +24,10 @@
          </div>
          <div class="fd-nav"><button class="fd-back"> <span class="fd-tip"></div>
        </div>
-       <div class="fd-sky"><svg> the rings (.fd-ring, .d dashed), .beams, .fd-stars, .core-glow, .core, .core-t </svg></div>
+       <div class="fd-sky">
+         <svg> the rings (.fd-ring), .beams, .fd-stars, .core-glow, .core, .core-t </svg>
+         <div class="fd-turn"><svg> the dashed ring (.fd-ring.d) that turns </svg></div>
+       </div>
      </div>
 
    lib/client/home.js runs it: it builds each service on the ring (.fd-star > .halo, .win-ring, .dot, .lbl, and a .beam
@@ -188,7 +191,7 @@
 @keyframes finder-in { from { opacity: 0; translate: 0 14px; filter: blur(4px); } }
 
 /* ---- the ring of services ---- */
-.fd-sky { --x: 50%; --y: 50%; position: relative; justify-self: center; width: 100%; max-width: 520px; aspect-ratio: 1; }
+.fd-sky { --x: 50%; --y: 50%; position: relative; isolation: isolate; justify-self: center; width: 100%; max-width: 520px; aspect-ratio: 1; }
 /* the pointer's light inside the ring */
 .fd-sky::before {
   content: "";
@@ -200,9 +203,15 @@
 }
 /* color is the light's colour for the glow at the centre (its gradient's stops are currentColor) */
 .fd-sky svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; color: var(--color-glow); }
+/* the ring of services sits above the turning ring below it (.fd-sky's isolation keeps this inside the Finder) */
+.fd-sky > svg { z-index: 1; }
 
 .fd-sky .fd-ring { fill: none; stroke: var(--color-line); }
-.fd-sky .fd-ring.d { stroke: var(--color-line-strong); stroke-dasharray: 2 7; transform-origin: 200px 200px; animation: finder-turn 90s linear infinite; }
+.fd-sky .fd-ring.d { stroke: var(--color-line-strong); stroke-dasharray: 2 7; }
+/* the dashed ring turns slowly. It has an SVG of its own in .fd-turn, laid exactly over the ring of services and under
+   it, so what turns is an HTML element the compositor can rotate, without restyling the page every frame (a shape
+   turning inside an SVG cannot be handed to the compositor) */
+.fd-sky .fd-turn { position: absolute; inset: 0; pointer-events: none; animation: finder-turn 90s linear infinite; }
 
 /* a beam from the centre to each service: brighter and wider the more the answers point at it */
 .fd-sky .beam {
@@ -261,6 +270,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fd-q.on, .fd-res.on, .fd-sky .fd-ring.d, .fd-sky .fd-star.win .win-ring { animation: none; }
+  .fd-q.on, .fd-res.on, .fd-sky .fd-turn, .fd-sky .fd-star.win .win-ring { animation: none; }
   .fd-opt, .fd-opt::before, .fd-opt .k, .fd-prog i::after, .fd-sky .beam, .fd-sky .halo, .fd-sky .dot, .fd-sky .lbl { transition: none; }
 }

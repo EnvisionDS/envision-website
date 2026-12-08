@@ -209,8 +209,11 @@ a.arrow-link:focus-visible { outline: 2px solid var(--color-glow); outline-offse
 .viewfinder__reticle::before, .viewfinder__reticle::after { content: ""; position: absolute; background: var(--viewfinder-line); }
 .viewfinder__reticle::before { left: 50%; top: -4px; bottom: -4px; width: 1px; transform: translateX(-50%); }
 .viewfinder__reticle::after { top: 50%; left: -4px; right: -4px; height: 1px; transform: translateY(-50%); }
-.viewfinder__reticle i { position: absolute; z-index: 1; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: var(--radius-round); background: var(--color-accent); animation: viewfinder-beacon 2.4s ease-out infinite; }
-@keyframes viewfinder-beacon { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+.viewfinder__reticle i { position: absolute; z-index: 1; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: var(--radius-round); background: var(--color-accent); }
+/* the dot's pulse: a ring that grows out of it and fades. It is a layer of its own that only scales and fades, so the
+   browser's compositor runs it without restyling the page every frame (a growing box-shadow would) */
+.viewfinder__reticle i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--color-accent) 60%, transparent); opacity: 0; animation: viewfinder-beacon 2.4s ease-out infinite; }
+@keyframes viewfinder-beacon { 0% { transform: scale(1); opacity: 1; } 70%, 100% { transform: scale(5); opacity: 0; } }
 
 .viewfinder__rule { flex: none; width: 1px; height: 11px; background: var(--viewfinder-line); opacity: 0.55; }
 /* a light passes across the words once, shortly after they appear */
@@ -226,5 +229,5 @@ a.arrow-link:focus-visible { outline: 2px solid var(--color-glow); outline-offse
   .viewfinder__text ~ .viewfinder__text { flex-basis: 100%; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .viewfinder::before, .viewfinder__text, .viewfinder__reticle i { animation: none; transition: none; }
+  .viewfinder::before, .viewfinder__text, .viewfinder__reticle i::after { animation: none; transition: none; }
 }
