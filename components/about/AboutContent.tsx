@@ -491,7 +491,7 @@ export default function AboutContent() {
               </span>
             ))}
           </div>
-          <p className="marquee__sr">{MARQUEE.join(", ")}</p>
+          <p className="visually-hidden">{MARQUEE.join(", ")}</p>
         </section>
 
         {/* the close, on the closing call's frame (styles/section.css .section--finale, styles/closing.css), with its own

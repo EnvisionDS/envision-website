@@ -192,7 +192,6 @@
 
 /* ---- the previous and next service, under the closing call, in the page's column ---- */
 .service-pager {
-  --pager-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);
   position: relative;
   z-index: 1;
   box-sizing: border-box;
@@ -201,7 +200,7 @@
   gap: 1rem;
   margin: 0;
   padding-block: 2.5rem;
-  padding-inline: max(var(--pager-gutter), env(safe-area-inset-left, 0px)) max(var(--pager-gutter), env(safe-area-inset-right, 0px));
+  padding-inline: max(var(--page-inset), env(safe-area-inset-left, 0px)) max(var(--page-inset), env(safe-area-inset-right, 0px));
   border-top: 1px solid color-mix(in srgb, var(--color-line) 50%, transparent);
 }
 .service-pager__link {

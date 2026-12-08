@@ -187,7 +187,7 @@ function Progress({ c, r }: { c: Case; r: Results }) {
                 <em className="cs-up">
                   <span aria-hidden="true">&uarr;</span> {x.change}
                 </em>
-                <span className="cs-sr">{r.months.map((m, i) => `${m}: ${fmt(x.series[i], x.unit)}`).join(", ")}.</span>
+                <span className="visually-hidden">{r.months.map((m, i) => `${m}: ${fmt(x.series[i], x.unit)}`).join(", ")}.</span>
               </div>
             ))}
           </div>

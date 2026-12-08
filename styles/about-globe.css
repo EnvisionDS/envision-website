@@ -25,7 +25,6 @@
    other over the globe at rest. */
 
 .globe {
-  --globe-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);   /* the page's column, as .section has it */
   --globe-ink-soft: color-mix(in srgb, var(--color-night-ink) 72%, transparent);
   --globe-ink-faint: color-mix(in srgb, var(--color-night-ink) 45%, transparent);
   --globe-line: color-mix(in srgb, var(--color-night-ink) 14%, transparent);
@@ -63,7 +62,7 @@
   align-items: center;
   height: 100%;
   padding-block: var(--nav-height) 0;
-  padding-inline: max(var(--globe-gutter), env(safe-area-inset-left, 0px)) max(var(--globe-gutter), env(safe-area-inset-right, 0px));
+  padding-inline: max(var(--page-inset), env(safe-area-inset-left, 0px)) max(var(--page-inset), env(safe-area-inset-right, 0px));
 }
 
 /* ---- the three passages: all in one grid cell, one shown at a time ---- */

@@ -73,6 +73,9 @@
 
 :root {
   --page-gutter: clamp(1.25rem, 5vw, 4.5rem);    /* the space either side of the page's column */
+  /* the same space as side padding on a band that runs the full width of the screen: the gutter, or more once the screen
+     is wider than the column, so what is inside lines up with the column (100% is the band's own width) */
+  --page-inset: max(var(--page-gutter), (100% - var(--container-page)) / 2);
   --nav-height: 4.5rem;                          /* the nav bar */
 }
 @media (max-width: 959.98px) {

@@ -67,7 +67,7 @@ export default function WhoWeAre() {
         <div className="wa-in">
           <div className="about-intro">
             <p className="eyebrow section__label reveal">Who we are</p>
-            <h2 className="section__title st-vh">One Team. One Plan. One Goal.</h2>
+            <h2 className="section__title st-vh visually-hidden">One Team. One Plan. One Goal.</h2>
           </div>
           <ol className="wa-steps">
             {STEPS.map((s, i) => (

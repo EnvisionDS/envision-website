@@ -9,7 +9,7 @@
          <span class="marquee__run"> <span class="marquee__item">Strategy<i class="marquee__star">✦</i></span> … </span>
          <span class="marquee__run"> … the same again, so the loop has no seam … </span>
        </div>
-       <p class="marquee__sr">Strategy, Websites, …</p>
+       <p class="visually-hidden">Strategy, Websites, …</p>
      </section> */
 
 .marquee {
@@ -37,18 +37,6 @@
 }
 .marquee__item:nth-child(even) { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 55%, transparent); }
 .marquee__star { color: var(--color-accent); font-size: var(--text-xl); font-style: normal; -webkit-text-stroke: 0; }
-
-/* the names, for screen readers only */
-.marquee__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation: none; }

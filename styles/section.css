@@ -31,12 +31,11 @@
    with the nav bar's wordmark on the left and its call button on the right at every width. */
 
 .section {
-  --section-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);
   position: relative;
   z-index: 1;
   box-sizing: border-box;
   padding-block: 12vh;
-  padding-inline: max(var(--section-gutter), env(safe-area-inset-left, 0px)) max(var(--section-gutter), env(safe-area-inset-right, 0px));
+  padding-inline: max(var(--page-inset), env(safe-area-inset-left, 0px)) max(var(--page-inset), env(safe-area-inset-right, 0px));
   scroll-margin-top: var(--nav-height);        /* a link to a section lands with its label just under the nav bar */
   counter-increment: section;
 }

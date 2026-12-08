@@ -28,7 +28,6 @@
    held: the steps stand one under the other, the dots go, and the scene rests with the rings lined up. */
 
 .service-story {
-  --service-story-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);   /* the page's column */
   height: 560vh;
 }
 
@@ -58,7 +57,7 @@
   grid-template-rows: minmax(0, 1fr) auto;
   height: 100%;
   padding-block: calc(var(--nav-height) + 4vh) 7vh;
-  padding-inline: max(var(--service-story-gutter), env(safe-area-inset-left, 0px)) max(var(--service-story-gutter), env(safe-area-inset-right, 0px));
+  padding-inline: max(var(--page-inset), env(safe-area-inset-left, 0px)) max(var(--page-inset), env(safe-area-inset-right, 0px));
 }
 
 /* ---- the steps: all in one grid cell, one shown at a time ---- */

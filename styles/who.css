@@ -10,7 +10,7 @@
        <div class="wa-pin">                                                held on screen, one screen high
          <div class="g-stage wa-stage" data-scene="team"></div>            the scene, behind everything
          <div class="wa-in">                                               the copy, in the page's column
-           <div class="about-intro"> label, and the heading for screen readers (.st-vh) </div>
+           <div class="about-intro"> label, and the heading for screen readers (.visually-hidden) </div>
            <ol class="wa-steps">
              <li class="wa-step on">
                <div class="wl-row"> <span class="wl-ico">icon</span> <div> <p class="wl-t">One Team.</p> <p class="wl-d">…</p> </div> </div>
@@ -27,7 +27,6 @@
    rests on the mark. */
 
 .wa {
-  --wa-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);   /* the page's column, as .section has it */
   --wl-ico: 3.25rem;                         /* the icon's square */
   --wl-gap: 1.25rem;                         /* between the icon and its words */
   height: 330vh;
@@ -52,21 +51,9 @@
   row-gap: 1.5rem;
   height: 100%;
   padding-block: calc(var(--nav-height) + 7vh) 9vh;
-  padding-inline: max(var(--wa-gutter), env(safe-area-inset-left, 0px)) max(var(--wa-gutter), env(safe-area-inset-right, 0px));
+  padding-inline: max(var(--page-inset), env(safe-area-inset-left, 0px)) max(var(--page-inset), env(safe-area-inset-right, 0px));
 }
 .wa .about-intro { max-width: none; }
-
-/* the section's heading, for screen readers only: the three lines say it on screen */
-.wa .st-vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 
 /* ---- the steps: all in one grid cell, one shown at a time ---- */
 .wa-steps { display: grid; align-items: center; margin: 0; padding: 0; list-style: none; }

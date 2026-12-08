@@ -357,7 +357,6 @@ html.cw-on, html.cw-on body { overflow: hidden; }
 
 /* ---- 04, the results, played month by month as you scroll: held still when it fits the window (.pin); the timeline
    fills (--t), each month's bars rise, the figures count on, and at the end (.fin) how far each has come ---- */
-.cs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cs-prog { display: block; }
 .cs-prog-pin { display: grid; gap: clamp(1rem, 2.4vh, 1.6rem); }
 .cs-prog-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.6rem 2rem; }
