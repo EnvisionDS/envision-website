@@ -37,7 +37,8 @@ component that owns the part.
 **What every page shares**
 
 - `styles/tokens.css`: the design tokens. Every colour (dark and light), text size, corner and layout width, named
-  once. Loaded on every page through `app/globals.css`, and available as Tailwind utilities too.
+  once, and the side space that lines a full-width band up with the page's column (`--page-inset`). Loaded on every
+  page through `app/globals.css`, and available as Tailwind utilities too.
 - `styles/base.css`: the page's base: the reset, the page's ground, ink and type, bold headings, the default focus
   ring, the skip link, the backdrop behind the whole page and the containers the 3D scenes draw into. Imported by every
   page's file under `app/`, beside the font. Its reset (`* { margin: 0; padding: 0 }`) is in no cascade layer, so a
@@ -45,7 +46,7 @@ component that owns the part.
 - `styles/ui.css`: the shared building blocks: the page column (`.shell`), the button (`.button`), the card (`.card`,
   with `--link` and `--lit`), the small label inside a part (`.tag`), the light inside a card that follows the cursor
   (`.beam`), the words with an arrow that lead somewhere (`.arrow-link`), the viewfinder label that opens a page
-  (`.viewfinder`) and the gradient on lit words (`.grad`).
+  (`.viewfinder`), the gradient on lit words (`.grad`) and words for a screen reader only (`.visually-hidden`).
 - `styles/section.css`: the frame every section of every page shares: `.section` (with `--panel`, `--finale`,
   `--bleed`, `--centred` and `--unnumbered`), the numbered label (`.section__label`), the heading (`.section__title`)
   and the lead (`.section__lead`). On the homepage the `block` and `eyebrow` classes stay on the markup because
@@ -65,7 +66,8 @@ component that owns the part.
   `styles/who.css` (Who we are), `styles/promise.css` (Our promise), `styles/finder.css` (the Finder),
   `styles/our-work.css` (Our work and the reviews), `styles/case-window.css` (the case-study window that opens from a
   project card), `styles/home-posts.css` (From the blog), `styles/topics.css` (Before you get in touch),
-  `styles/faq.css` (Common questions) and `styles/contact-section.css` (the closing section).
+  `styles/faq.css` (Common questions; the service pages' question lists use it too) and
+  `styles/contact-section.css` (the closing section).
 - `components/home/Intro.tsx`, `styles/intro.css` and `components/home/BackToTop.tsx`, `styles/back-to-top.css`: the
   intro and the back-to-top button.
 
@@ -76,7 +78,7 @@ component that owns the part.
   line with the nav bar's wordmark. `styles/icon-frame.css` is the 3D icon card beside the title on a service's page
   and on a blog post.
 - `components/site/ClosingCall.tsx`, `styles/closing.css`: the closing call ("Book a discovery call") at the foot of
-  Services, each service and the blog. `components/site/Calls.tsx` is the pair of buttons it and the first screen use.
+  Services, each service and the blog. `components/site/Calls.tsx` is the button it and the first screen use.
 - Services (`components/services/ServicesIndex.tsx`): `styles/service-areas.css` (the four areas and the bar that
   follows the page), `styles/service-groups.css`, `styles/service-story.css` (the part held on screen),
   `styles/service-goals.css`, `styles/service-bundles.css`, `styles/service-chip.css` and `styles/how-steps.css`.
@@ -93,20 +95,39 @@ component that owns the part.
 - The legal pages: `styles/legal-page.css`. Contact: `styles/contact-form.css`, the frame and its form, shared with the
   homepage's contact pop-up (`components/home/ContactModal.tsx`).
 
-Accents come from the tokens. The markup still carries each service's own blue inline (`--c`, from the data) because
-the 3D scenes read it; the only stylesheet that reads it is `styles/values-wheel.css`, where a script lights each
-value in its colour.
+Accents come from the tokens. Each service, each of the four service groups and each value on the About page has a
+blue of its own, one of the six tone tokens (`--color-tone…`), named in the data (`lib/services.tsx`, `lib/menu.tsx`)
+and passed to the page as `--c`. Only the 3D pictures read it (a service's icon, sculpture and ribbon, the rings on
+Services, a blog post's icon), and one stylesheet, `styles/values-wheel.css`, where a script lights each value in its
+colour. The scripts read the site's colours through `lib/client/tokens.js`; a scene's own shading colours (a dim end, a
+rim light) stay in its script.
 
-The remake's stylesheets are in no cascade layer. `app/globals.css` still names the layer order from the time the old
-stylesheets sat in a `legacy` layer; that layer is empty now, and the old stylesheets are gone.
+The site's stylesheets are in no cascade layer, so they win over Tailwind's layers (`app/globals.css` names that
+order: theme, base, components, utilities).
+
+### The checks before a push (`scripts/push-gate.sh`)
+
+`bash scripts/push-gate.sh` runs, in order, and stops at the first that fails:
+
+1. `scripts/check-colours.cjs`: no colour is typed outside `styles/tokens.css`. It reads every stylesheet (a hex code,
+   a colour function such as `rgb()`, or a named colour in a declaration) and the markup and data in `app/`,
+   `components/` and `lib/`. The scripts in `lib/client/` are left out: a 3D scene keeps its own shading colours.
+2. The typecheck (`tsc --noEmit`).
+3. The production build (`next build`).
+4. `verify.cjs` and `verify-pages.cjs` (below), in a real browser, against the site just built, on a server the script
+   starts on a free port and stops afterwards.
+
+Step 4 needs Playwright's Chromium on the machine. Without it the script fails and names the command that installs it.
 
 ### Checking a page (`scripts/remake/`)
 
 Run these from the repo's folder, with the dev server running (`SITE_URL` names it; the default is
-`http://localhost:3211`). They use a Playwright that npx has already cached; the repo does not depend on it.
+`http://localhost:3211`). They use a Playwright that npx has already cached; the repo does not depend on it. No check
+can send the contact form: every request that is not a GET is blocked.
 
 - `verify.cjs`: 30 behaviour checks on the nav bar and the homepage's first screen (the intro, the mega menu, the phone
-  menu, the theme switch, the contact pop-up). Screenshots go to `_proto/shots/`.
+  menu, the theme switch, the contact pop-up). Screenshots go to `_proto/shots/`. Like `verify-pages.cjs`, it exits 1
+  when a check fails.
 - `verify-pages.cjs`: 110 behaviour checks on every other page: the first screen (the title rising word by word, the
   3D scene, the 3D icon, its words in line with the wordmark), the reveals as the page scrolls, the closing call, and
   on a phone no sideways scroll and 44px touch targets.
@@ -117,8 +138,6 @@ Run these from the repo's folder, with the dev server running (`SITE_URL` names 
 - `page-shots.cjs <tag> [dark|light] [width] [names]`: a screenshot of every page but the homepage: its first screen,
   and the whole page on one sheet. `section-shots.cjs <tag> [--motion]`: every homepage section at three widths in
   both themes.
-- `dump-rules.cjs`, `prune-css.cjs` and `dead-css.cjs` worked on the old stylesheets while parts were being rebuilt.
-  With those gone they have nothing left to act on.
 
 New work uses the design tokens by name and never a raw colour or size.
 

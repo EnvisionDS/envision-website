@@ -30,16 +30,19 @@ Commit locally. The remake lives on the local branch `remake`, in the worktree f
 ## The remake's rules
 
 1. **Design tokens only.** Every colour, text size, corner radius and layout width is named once in
-   `styles/tokens.css` and used by that name. No hex code, `rgb()` or named colour is typed into any other stylesheet.
-   A role that is missing gets a new token, for both themes, with a comment.
+   `styles/tokens.css` and used by that name. No hex code, `rgb()` or named colour is typed into any other stylesheet,
+   or into markup and data (`.ts`, `.tsx`). A role that is missing gets a new token, for both themes, with a comment.
+   A 3D scene in `lib/client/` keeps its own shading colours in its script and reads the site's colours from their
+   tokens. `scripts/check-colours.cjs` enforces this.
 2. **Light mode comes from the tokens.** The same names hold different values under `data-theme="light"`. No
    per-theme override rules for colour.
 3. **One stylesheet per part**, imported by the component that owns it, with a header comment in plain words. Shared
    building blocks (`.shell`, `.button`, `.viewfinder`) live in `styles/ui.css` and are not restyled locally.
-4. **Rebuild, don't layer.** When a part is rebuilt, its old rules are removed in the same change
-   (`scripts/remake/prune-css.cjs`). Old stylesheets stay wrapped in `@layer legacy` until they are deleted; a new
-   stylesheet is never put in a cascade layer.
+4. **Rebuild, don't layer.** When a part is rebuilt, its old rules are removed in the same change. A stylesheet in
+   `styles/` is never put in a cascade layer.
 5. **Wording does not change in remake work.** Not one visible word. Wording changes are their own issues.
 6. **Scripts keep working.** Keep every id, and every class a script in `lib/client/` reads or adds.
-7. **A part is done when** `scripts/remake/verify.cjs` prints 30 PASS, a `styles-snapshot.cjs` recording before and
-   after shows only the changes that were meant (`styles-diff.cjs`), and the typecheck and production build pass.
+7. **A part is done when** `scripts/remake/verify.cjs` (the nav bar and the homepage's first screen, 30 checks) and
+   `scripts/remake/verify-pages.cjs` (every other page, 110 checks) print 0 FAIL, a `styles-snapshot.cjs` recording
+   before and after shows only the changes that were meant (`styles-diff.cjs`), and the typecheck and production build
+   pass. `scripts/push-gate.sh` runs the colour check, the typecheck, the build and both sets of checks in one go.

@@ -18,6 +18,7 @@ const PROPS = ['color', 'background-color', 'font-family', 'font-size', 'font-we
   for (const width of [1440, 375]) {
     for (const theme of ['dark', 'light']) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      await ctx.route('**/*', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));   // nothing here can send a form
       await ctx.addInitScript((t) => { try { localStorage.setItem('envision-theme', t); sessionStorage.setItem('envision-skip-intro', '1'); } catch (e) {} }, theme);
       const page = await ctx.newPage();
       for (const p of PAGES) {

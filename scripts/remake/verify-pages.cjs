@@ -30,7 +30,16 @@ const ok = (c, msg, extra) => { if (c) { pass++; console.log('PASS  ' + msg); } 
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
     await page.goto(base + pg.path, { waitUntil: 'load' });
-    await page.waitForTimeout(3500);
+    // wait for the first screen to finish arriving (the title's words, the line under it, the scene, the icon), for up
+    // to 8 seconds, then read it. How long the words take depends on the length of the line and on the machine, so a
+    // fixed wait failed now and then; what is checked below is unchanged: everything must have arrived.
+    await page.waitForFunction(() => {
+      const q = (s) => document.querySelector(s), vis = (el) => Number(getComputedStyle(el).opacity) > 0.99;
+      const h1 = q('.page-hero__title'), lead = q('.page-hero__lead'), words = h1 ? [...h1.querySelectorAll('.mo-w')] : [];
+      return words.length > 0 && words.every((w) => vis(w) && getComputedStyle(w).translate === 'none') && !!lead && [...lead.querySelectorAll('.mo-w')].every(vis)
+        && !!q('.page-hero > .g-stage.ready') && (!q('.icon-frame__card') || !!q('.icon-frame__card.ready canvas'));
+    }, null, { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(400);
     const top = await page.evaluate(() => {
       const q = (s) => document.querySelector(s), vis = (el) => el && Number(getComputedStyle(el).opacity) > 0.99;
       const h1 = q('.page-hero__title'), lead = q('.page-hero__lead'), words = h1 ? [...h1.querySelectorAll('.mo-w')] : [];

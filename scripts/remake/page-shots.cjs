@@ -26,6 +26,7 @@ const PAGES = [
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+  await ctx.route('**/*', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));   // nothing here can send a form
   await ctx.addInitScript((t) => { try { localStorage.setItem('envision-theme', t); sessionStorage.setItem('envision-skip-intro', '1'); } catch (e) {} }, theme);
   const tmp = path.join(dir, 'tmp-' + tag); fs.mkdirSync(tmp, { recursive: true });
   const info = [];

@@ -1,4 +1,5 @@
-// Behaviour checks for the remake's nav bar and first screen, against the running dev server. Prints PASS/FAIL per check.
+// Behaviour checks for the nav bar and the homepage's first screen, against a running server (SITE_URL names it; the
+// default is http://localhost:3211). Prints PASS or FAIL per check and a count at the end; exits 1 when one fails.
 const { chromium } = require('./browser.cjs');
 const dir = require('./browser.cjs').shotsDir();
 const base = require('./browser.cjs').SITE_URL;
@@ -8,6 +9,7 @@ const check = (name, ok, detail = '') => { results.push((ok ? 'PASS  ' : 'FAIL  
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+  await ctx.route('**/*', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));   // nothing here can send a form
   const page = await ctx.newPage();
   const bad = [];
   page.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url().replace(base, '')); });
@@ -136,4 +138,7 @@ const check = (name, ok, detail = '') => { results.push((ok ? 'PASS  ' : 'FAIL  
   console.log(results.join('\n'));
   console.log('\nFAILED REQUESTS / PAGE ERRORS (' + bad.length + '):\n' + [...new Set(bad)].join('\n'));
   await browser.close();
+  const failed = results.filter((r) => r.startsWith('FAIL')).length;
+  console.log(`\nPASS: ${results.length - failed}  FAIL: ${failed}`);
+  process.exit(failed ? 1 : 0);
 })().catch((e) => { console.log(results.join('\n')); console.error('SCRIPT FAILED', e); process.exit(1); });

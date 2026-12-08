@@ -12,6 +12,7 @@ const tag = process.argv[2] || 'shot', motion = process.argv.includes('--motion'
   for (const width of [1440, 820, 375]) {
     for (const theme of ['dark', 'light']) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: motion ? 'no-preference' : 'reduce' });
+      await ctx.route('**/*', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));   // nothing here can send a form
       await ctx.addInitScript((t) => { try { localStorage.setItem('envision-theme', t); sessionStorage.setItem('envision-skip-intro', '1'); } catch (e) {} }, theme);
       const page = await ctx.newPage();
       await page.goto(base + '/', { waitUntil: 'load' });
