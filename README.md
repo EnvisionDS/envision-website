@@ -26,16 +26,25 @@ npm start       # serve the production build
 
 ## The remake: one base for the whole site
 
-The site is being rebuilt, part by part, on one set of design values and one page shell. A part that has been rebuilt
+The site is being rebuilt, part by part, on one set of design tokens and one page shell. A part that has been rebuilt
 uses only these; its old rules are taken out of the old stylesheets in the same change, never left underneath.
 
-- `styles/tokens.css`: the design values. Every colour (dark and light), text size, corner and layout width, named
+- `styles/tokens.css`: the design tokens. Every colour (dark and light), text size, corner and layout width, named
   once. Loaded on every page through `app/globals.css`, and available as Tailwind utilities too.
-- `styles/ui.css`: the shared building blocks made from them: the page column (`.shell`), the button (`.button`) and
-  the viewfinder label (`.viewfinder`).
+- `styles/ui.css`: the shared building blocks made from them: the page column (`.shell`), the button (`.button`), the
+  viewfinder label (`.viewfinder`) and the gradient on emphasised words (`.grad`).
 - `components/site/SiteNav.tsx`, `styles/site-nav.css`, `lib/client/nav.js`: the nav bar, the same one on every page,
-  with the Services panel, the phone menu and the light/dark switch.
-- `components/home/Hero.tsx`, `styles/hero.css`: the homepage's first screen.
+  with the Services panel (the mega menu), the phone menu and the light/dark switch.
+- `components/home/Hero.tsx`, `styles/hero.css`: the homepage's hero section.
+- `styles/section.css`: what every homepage section shares: the frame (`.section`, with `--panel`, `--finale` and
+  `--bleed`), the numbered label (`.section__label`), the heading (`.section__title`) and the lead (`.section__lead`).
+  The `block` and `eyebrow` classes stay on the markup because `lib/client/home.js` finds what it animates by them.
+- `styles/motion.css`: the reveal and word-by-word motion the homepage sections share.
+- `components/site/Footer.tsx`, `styles/site-footer.css`: the footer, the same one on every page.
+- `components/site/Torch.tsx`, `styles/torch.css`: the soft light that follows the cursor (`<Torch home />` on the
+  homepage, `<Torch />` elsewhere).
+- `components/home/Intro.tsx`, `styles/intro.css` and `components/home/BackToTop.tsx`, `styles/back-to-top.css`: the
+  homepage intro and the back-to-top button.
 
 Every old stylesheet is wrapped in the `legacy` cascade layer (`@layer legacy { … }`), and the remake's stylesheets are
 in no layer, so a rule in a rebuilt part always wins over an old rule, however specific the old selector is. The layer
@@ -47,16 +56,22 @@ Run these from the repo's folder, with the dev server running (`SITE_URL` names 
 `http://localhost:3211`). They use a Playwright that npx has already cached; the repo does not depend on it.
 
 - `dump-rules.cjs '<regex>'`: prints every old rule whose selector matches, to see what a part's look is made of.
-- `prune-css.cjs '<regex>' … [--write]`: removes the old rules for a part once it is rebuilt.
+- `prune-css.cjs '<regex>' … [--keep '<regex>'] [--in '<regex>'] [--write]`: removes the old rules for a part once it
+  is rebuilt. `--keep` protects a name another part still uses; `--in` limits the run to some stylesheets.
 - `dead-css.cjs [--write]`: removes old rules that can never apply (no markup or script uses the name).
-- `styles-snapshot.cjs <out.json>` and `styles-diff.cjs <before.json> <after.json>`: record the computed look of every
-  element on nine pages at two widths in both themes, and list what changed between two recordings. A rebuilt part
-  should change only its own elements, and only where the change was meant.
+- `styles-snapshot.cjs <out.json>` and `styles-diff.cjs <before.json> <after.json> [--by-position]`: record the
+  computed look of every element on nine pages at two widths in both themes, and list what changed between two
+  recordings. A rebuilt part should change only its own elements, and only where the change was meant. Add
+  `--by-position` when the part's classes were renamed, so each element is compared with what it was.
+- `section-shots.cjs <tag> [--motion]`: a screenshot of every homepage section at three widths in both themes.
 - `verify.cjs`: 30 behaviour checks on the nav bar and the hero (the intro, the mega menu, the phone menu, the theme
   switch, the contact pop-up). Screenshots go to `_proto/shots/`.
 
-Rebuilt so far: the nav bar and the homepage's first screen. Everything else still runs on the stylesheets described
-below. New work uses the design values by name and never a raw colour or size.
+Rebuilt so far: the nav bar, the hero section, what every homepage section shares (frame, label, heading, lead,
+motion), the footer, the intro, the back-to-top button and the torch. Still on the old stylesheets: what is inside each
+homepage section (Who we are, Our promise, the Finder, Our work and its case-study window, the blog and topics lists,
+the FAQ, the contact cards and pop-up) and every other page's content. New work uses the design tokens by name and
+never a raw colour or size.
 
 ## Where things live
 
