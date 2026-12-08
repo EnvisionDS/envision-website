@@ -2,6 +2,8 @@
    .shell   the page's column: the same width and side space on every page
    .button  the one button: solid (the logo blue) or --ghost (an outline)
    .grad    the lit words in a heading
+   .card    a raised surface for one piece of content: a project, a post, a fact, an answer
+   .tag     a small label inside a part: a category, a count, a step
    Anything used by more than one part of the site belongs here; a part's own look belongs in its own stylesheet. */
 
 .shell {
@@ -58,6 +60,35 @@
   background-clip: text;
   color: transparent;
   font-style: normal;
+}
+
+/* .card  a raised surface for one piece of content that stands on its own: a project, a post, a fact, an answer.
+     <article class="card">…</article>
+     <a class="card card--link" href="…">…</a>      when the whole card is a link or a button
+   Square, one hairline, no shadow: a card sits on the page, it does not float. A shadow (--shadow-panel) is only for
+   what opens over the page (the mega menu, a pop-up). The card's inner spacing and layout belong to the part using it. */
+.card {
+  box-sizing: border-box;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-surface);
+  background: color-mix(in srgb, var(--color-raised) 70%, transparent);
+  color: var(--color-ink-soft);
+}
+.card--link { cursor: pointer; text-decoration: none; transition: border-color 0.25s, background-color 0.25s; }
+.card--link:hover { border-color: var(--color-line-strong); background: var(--color-raised); }
+.card--link:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .card--link { transition: none; }
+}
+
+/* .tag  a small label inside a part, in spaced capitals: a category ("Website design & development"), a count
+   ("Question 1 of 3"), a step. A section's own label is .section__label (styles/section.css); the hero's is .viewfinder.
+   Its spacing belongs to the part using it. */
+.tag {
+  color: var(--color-accent);
+  font: 500 var(--text-xs) / 1.4 var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 /* .viewfinder  the site's label: a few words in spaced capitals inside four corner marks, with a small reticle, like

@@ -32,7 +32,8 @@ uses only these; its old rules are taken out of the old stylesheets in the same 
 - `styles/tokens.css`: the design tokens. Every colour (dark and light), text size, corner and layout width, named
   once. Loaded on every page through `app/globals.css`, and available as Tailwind utilities too.
 - `styles/ui.css`: the shared building blocks made from them: the page column (`.shell`), the button (`.button`), the
-  viewfinder label (`.viewfinder`) and the gradient on emphasised words (`.grad`).
+  card (`.card`), the small label inside a part (`.tag`), the viewfinder label (`.viewfinder`) and the gradient on
+  emphasised words (`.grad`).
 - `components/site/SiteNav.tsx`, `styles/site-nav.css`, `lib/client/nav.js`: the nav bar, the same one on every page,
   with the Services panel (the mega menu), the phone menu and the light/dark switch.
 - `components/home/Hero.tsx`, `styles/hero.css`: the homepage's hero section.

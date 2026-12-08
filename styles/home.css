@@ -133,14 +133,6 @@
   h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.12; max-width: 22ch; margin-bottom: 1.2rem; text-wrap: balance; }
   p { max-width: 60ch; color: var(--muted); font-size: 1.06rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 2.4rem; }
-  .card { border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; background: var(--bg-2); transition: border-color .25s, transform .25s; display: flex; flex-direction: column; }
-  .card p { flex: 1; }
-  .card:hover { border-color: #293b55; transform: translateY(-2px); }
-  .card .more { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.2rem; color: var(--accent-2); text-decoration: none; font-size: .9rem; }
-  .card .more span { transition: transform .2s; } .card .more:hover span { transform: translateX(3px); }
-  .card .num { font-family: "Sora", sans-serif; font-size: .72rem; letter-spacing: .18em; margin-bottom: .9rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
-  .card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .45rem; }
-  .card p { font-size: .95rem; }
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 2.4rem; counter-reset: step; }
   .step { border-top: 1px solid var(--line); padding-top: 1rem; }
   .step::before { counter-increment: step; content: "0" counter(step); font-family: "Sora", sans-serif; font-size: .75rem; letter-spacing: .15em; color: var(--accent-2); display: block; margin-bottom: .5rem; }
@@ -344,7 +336,6 @@
   /* About: one section for who we are, why us, and the four steps */
   .about-head { font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 500; letter-spacing: -0.02em; margin: 4.5rem 0 0; }
   #about .grid { margin-top: 1.6rem; }
-  #about .card { background: rgba(255, 255, 255,.03); }
   #about .flow { margin-top: 2rem; }
   #about .flow::before { opacity: .45; }
   #about .flow li { background: rgba(255, 255, 255,.03); border-color: rgba(255, 255, 255,.09); box-shadow: none; }
