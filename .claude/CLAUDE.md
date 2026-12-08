@@ -19,13 +19,22 @@ Team `ENV` (Envision), project **Envision website**. The remake is ENV-459, with
 
 ## Shipping
 
-[override: this repo — global §5 "commit and push after every material, working change"]
-`main` is the live site: a push to `main` is a production deploy. Work goes on a branch and reaches `main` through a
-pull request that Danny merges. Never push to `main` directly.
+`main` is the live site: a push to `main` is a production deploy, live within a minute or two. Which way a change
+goes depends on its size (Danny, 9 Dec 2026):
 
-During the remake (Danny, 8 Dec 2026): nothing is pushed at all, not even the `remake` branch, until Danny says so.
-Commit locally. The remake lives on the local branch `remake`, in the worktree folder
+- **A small change goes straight to `main`:** one that can be described in a sentence or two, touches a handful of
+  files and brings no new design, such as a wording fix, a bug fix or a content update. `scripts/push-gate.sh` passes
+  first, and the live site is looked at afterwards.
+- [override: this repo, big changes — global §5 "commit and push after every material, working change"]
+  **A big change goes on a branch with a pull request**, so it has a preview deployment, and reaches `main` only when
+  Danny says to make it live: a new page or section, a redesign, a change to what every page shares (the nav bar, the
+  footer, the tokens, the base), or anything Danny has not seen. When unsure, it is big.
+
+The remake is the big change in progress: branch `remake`, draft pull request 2, in the worktree folder
 `~/dev/envision/apps/envision-website-remake`; the folder `~/dev/envision/apps/envision-website` stays on `main`.
+Follow-up commits are pushed to `remake`. Until it is merged, a change that goes to `main` is also made on `remake`,
+by hand: the pages there are rebuilt, and git's automatic merge of the two duplicated lines without reporting a
+conflict.
 
 ## The remake's rules
 
