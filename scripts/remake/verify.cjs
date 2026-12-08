@@ -54,6 +54,9 @@ const check = (name, ok, detail = '') => { results.push((ok ? 'PASS  ' : 'FAIL  
   check('homepage: "Our work" is lit inside its section', await page.evaluate(() => document.querySelector('.site-nav__link[href="#work"]').getAttribute('aria-current') === 'true'));
   check('homepage: bar turns to glass once scrolled', await page.evaluate(() => document.querySelector('[data-nav]').hasAttribute('data-scrolled')));
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(700);
+  await page.evaluate(() => document.getElementById('faq').scrollIntoView()); await page.waitForTimeout(900);
+  check('homepage: "Our work" is not lit once its section is passed', await page.evaluate(() => !document.querySelector('.site-nav__link[href="#work"]').hasAttribute('aria-current')));
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(700);
   check('homepage: "Our work" is not lit at the top', await page.evaluate(() => !document.querySelector('.site-nav__link[href="#work"]').hasAttribute('aria-current')));
   await page.click('.site-nav__cta'); await page.waitForTimeout(1800);
   const modal = await page.evaluate(() => { const m = document.getElementById('modal'); return { url: location.pathname, shown: !!m && getComputedStyle(m).display !== 'none' && getComputedStyle(m).visibility !== 'hidden' }; });

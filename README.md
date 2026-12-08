@@ -127,7 +127,7 @@ Run these from the repo's folder, with the dev server running (`SITE_URL` names 
 `http://localhost:3211`). They use a Playwright that npx has already cached; the repo does not depend on it. No check
 can send the contact form: every request that is not a GET is blocked.
 
-- `verify.cjs`: 31 behaviour checks on the nav bar and the homepage's first screen (the intro, the mega menu, the phone
+- `verify.cjs`: 32 behaviour checks on the nav bar and the homepage's first screen (the intro, the mega menu, the phone
   menu, the theme switch, the contact pop-up; the last is that no script error or failed request turned up). Screenshots go to `_proto/shots/`. Like `verify-pages.cjs`, it exits 1
   when a check fails.
 - `verify-pages.cjs`: 110 behaviour checks on every other page: the first screen (the title rising word by word, the
