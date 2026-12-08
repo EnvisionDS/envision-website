@@ -1,7 +1,8 @@
 // Screenshots of every page but the homepage, to compare a rebuilt page before and after.
 //   node scripts/remake/page-shots.cjs <tag> [dark|light] [width] [name,name]      (defaults: dark, 1440, every page)
 // For each page: its first screen, and the whole page cut into columns on one sheet (a third of real size at 1440).
-// Names: services, service, service-plain, about, blog, post, contact, legal.
+// Names: services, service (one with the staircase), service-steps (one with the plain steps list), location, about,
+// blog, post, contact, legal.
 // Files: _proto/shots/<tag>-first-<n>.png (sheets of four first screens), _proto/shots/<tag>-full-<name>.png, and the
 // full-size originals in _proto/shots/tmp-<tag>/. Reduced motion is on, so everything that would rise into view is there.
 const b = require('./browser.cjs');
@@ -13,7 +14,8 @@ const only = (process.argv[5] || '').split(',').filter(Boolean);
 const PAGES = [
   ['services', '/services'],
   ['service', '/services/website-design-and-development'],
-  ['service-plain', '/location-strategy'],
+  ['service-steps', '/services/website-development'],
+  ['location', '/location-strategy'],
   ['about', '/about'],
   ['blog', '/blog'],
   ['post', '/blog/google-business-profile-basics'],

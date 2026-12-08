@@ -7,10 +7,8 @@
    thing, the part's own rule is the more specific one and wins, whatever order the build puts the stylesheets in.
    Keep new rules here that light.
 
-   Imported by a page once all of it is rebuilt: the homepage, Contact and the legal pages so far. A page that is still
-   partly on the old stylesheets (service.css, grand-site.css and friends) gets its base from them, and takes this file
-   up in their place when the last of it is rebuilt. Its reset is in no cascade layer, so it would override every
-   margin and padding the old stylesheets set: never import it beside them. */
+   Imported by every page, in its page file under app/, beside the font. Its reset is in no cascade layer, so it wins
+   over anything in a layer (a Tailwind spacing utility included): spacing is written in each part's stylesheet. */
 
 /* ---- the reset: no default margins, sizes include padding and border, pictures never wider than their box ---- */
 * { box-sizing: border-box; margin: 0; padding: 0; }

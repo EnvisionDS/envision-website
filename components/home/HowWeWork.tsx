@@ -4,8 +4,9 @@ import "@/styles/motion.css";
 
 // NOT ON THE PAGE (taken off the homepage 2026-11-18, kept so it can go back): "How we work", with the two photos, the
 // growth planner and the four steps from first call to a phone that rings. To put it back, import it in app/page.tsx and
-// place <HowWeWork /> between <Finder /> and <OurWork />. Its styles (home.css, home-light.css) and its script (the growth
-// planner in lib/client/home.js, which does nothing while #growth isn't on the page) are still in place.
+// place <HowWeWork /> between <Finder /> and <OurWork />. Its script (the growth planner in lib/client/home.js, which does
+// nothing while #growth isn't on the page) is still in place. Its styles were in the old stylesheets (home.css,
+// home-light.css), which the remake removed: what is inside the section needs a stylesheet of its own before it goes back.
 // MERGED: About + Why + single process
 export default function HowWeWork() {
   return (

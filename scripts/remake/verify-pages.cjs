@@ -9,8 +9,9 @@ const { chromium } = b, base = b.SITE_URL;
 const PAGES = [
   { name: 'services', path: '/services', icon: false, closing: true },
   { name: 'service', path: '/services/website-design-and-development', icon: true, closing: true },
-  { name: 'service-plain', path: '/location-strategy', icon: true, closing: true },
-  { name: 'about', path: '/about', icon: false, closing: false },
+  { name: 'service-steps', path: '/services/website-development', icon: true, closing: true },   // a service with the plain steps list
+  { name: 'location', path: '/location-strategy', icon: true, closing: true },
+  { name: 'about', path: '/about', icon: false, closing: true },
   { name: 'blog', path: '/blog', icon: false, closing: true },
   { name: 'post', path: '/blog/google-business-profile-basics', icon: true, closing: true },
   { name: 'legal', path: '/privacy-policy', icon: false, closing: false },

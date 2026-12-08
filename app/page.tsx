@@ -14,7 +14,7 @@
 import type { Metadata } from "next";
 // the page's base (styles/base.css): what every element starts from; each part's own stylesheet, imported by its
 // component, builds on it
-import "@/lib/fonts/home";
+import "@/lib/fonts/site";
 import "@/styles/base.css";
 import Intro from "@/components/home/Intro";
 import SiteNav from "@/components/site/SiteNav";

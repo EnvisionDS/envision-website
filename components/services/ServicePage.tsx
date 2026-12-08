@@ -14,7 +14,6 @@ import "@/styles/section.css";
 import "@/styles/motion.css";
 import "@/styles/page-hero.css";
 import "@/styles/icon-frame.css";
-import "@/styles/service-more.css";
 import "@/styles/service-page.css";
 import "@/styles/service-steps.css";
 import "@/styles/service-pairs.css";

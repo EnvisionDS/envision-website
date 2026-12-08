@@ -16,7 +16,7 @@
    The questions share one rhythm with the cards above them (styles/home-posts.css, styles/topics.css): 2.5rem under the
    heading, the question in --text-xl like a card's heading.
 
-   The service pages still have their own .faq (styles/service-more.css); this one is only on the homepage.
+   The service pages' list of questions (styles/service-questions.css) is built to the same look.
 
    Built only from the design values in styles/tokens.css. */
 
