@@ -243,6 +243,12 @@
     animation-name: values-wheel-beam-down;
   }
   .values-wheel__panel { min-height: 0; }
+  /* on a small wheel a name at the left or right would run back over its ring. So a name with a hyphen breaks there,
+     and each name is set off outwards by a fifth of its own width, more the nearer it sits to the side: --a is where
+     the name sits round the wheel (set by lib/client/about.js) and --rot is how far the wheel has turned, so their
+     sine is 1 at the right, -1 at the left and 0 at the top and bottom. A browser without sin() keeps the rule above */
+  .vw-label { width: min-content; text-align: center; white-space: normal; }
+  .vw-label span { transform: rotate(calc(-1 * var(--rot))) translateX(calc(sin(var(--a, 0deg) + var(--rot)) * 20%)); }
 }
 @media (max-width: 479.98px) {
   .values-wheel__wheel { max-width: 74vw; }      /* small enough that the longest name stays in the page's column */
