@@ -195,13 +195,6 @@
   /* engagement + trial */
 
   /* FAQ */
-  .faq { display: grid; gap: .6rem; margin-top: 2rem; max-width: 820px; }
-  .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); padding: 0 1.3rem; }
-  .faq summary { cursor: pointer; list-style: none; padding: 1.1rem 0; font-family: "Sora", sans-serif; font-weight: 500; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: var(--accent-2); font-size: 1.3rem; line-height: 1; transition: transform .3s; }
-  .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq details p { padding: 0 0 1.2rem; font-size: .97rem; }
   /* contact facts */
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2.4rem auto 0; max-width: 900px; text-align: left; }
   .fact { padding: 1.2rem 1.3rem; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); }
@@ -340,31 +333,8 @@
      The rings are barely there until the torch passes over them; the whole lens leans slightly towards the cursor. ---------- */
 
   /* ---------- BEFORE YOU GET IN TOUCH (v118; answers always open since v136) ---------- */
-  .bqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.8rem; align-items: stretch; }
-  .bq { --x: -999px; --y: -999px; --bx: -999px; --by: -999px; position: relative; overflow: hidden; border-radius: 22px; padding: 1.9rem 1.8rem 2.2rem;
-        background: #090d13; border: 1px solid #16202d; display: flex; flex-direction: column; gap: .9rem;
-        transition: border-color .5s, box-shadow .6s, background .6s; }
-  .bq a { cursor: pointer; }
   /* the beam inside the card follows the cursor */
-  .bq::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
-                background: radial-gradient(circle 240px at var(--x) var(--y), rgba(143, 211, 244,.16), rgba(143, 211, 244,.05) 45%, transparent 70%); }
-  .bq:hover::before { opacity: 1; }
-  .bq-head { display: flex; align-items: center; justify-content: space-between; position: relative; }
-  .bq-head .n { font-family: "Sora", sans-serif; font-size: .78rem; letter-spacing: .16em; color: var(--muted); transition: color .4s; }
-  .bq-head .tag { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-2); border: 1px solid rgba(143, 211, 244,.25); border-radius: 999px; padding: .3rem .7rem; }
-  .bq h3 { position: relative; font-size: clamp(1.3rem, 1.9vw, 1.6rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
-  .bq-body { position: relative; flex: 1; border-top: 1px solid #16202d; padding-top: 1.2rem; margin-top: .3rem; }
-  .bq-lead { font-size: .98rem; color: var(--text); margin-bottom: 1.1rem; }
-  .bq-body h4 { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); margin: 1.1rem 0 .6rem; }
-  .bq-body ul { list-style: none; display: grid; gap: .45rem; }
-  .bq-body li { position: relative; padding-left: 1.2rem; font-size: .93rem; color: var(--muted); line-height: 1.45; }
-  .bq-body li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: #8fd3f4; }
-  .bq-ask { display: inline-flex; gap: .4rem; margin-top: 1.4rem; color: var(--accent-2); text-decoration: none; font-weight: 500; font-size: .95rem; }
-  .bq-ask span { transition: transform .2s; } .bq-ask:hover span { transform: translateX(3px); }
   /* holding the beam on a card charges it: a coral line fills along the bottom, then the card lights up for good */
-  .bq.lit { border-color: rgba(143, 211, 244,.35); background: linear-gradient(170deg, #101722, #090d13 60%); box-shadow: 0 30px 70px rgba(0, 0, 0,.45), 0 0 50px rgba(21, 97, 173,.18); }
-  .bq.lit .bq-head .n { color: #5b9be6; }
-  @media (max-width: 960px) { .bqs { grid-template-columns: 1fr; } }
 
   /* ---------- FIND YOUR SERVICE (v119): a 3-question finder that lights up a constellation of the 8 services ---------- */
   @keyframes fdIn { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }

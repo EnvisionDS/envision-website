@@ -34,7 +34,6 @@ import "@/styles/home-base.css";
 import "@/styles/contact.css";
 import "@/styles/home.css";
 import "@/styles/home-light.css";
-import "@/styles/home-blog.css";
 import "@/lib/fonts/grand";
 import "@/styles/grand-site.css";
 
