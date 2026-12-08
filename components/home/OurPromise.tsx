@@ -1,13 +1,17 @@
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
+
 // OUR PROMISE: the commitments behind every project, and how we measure our work (what counts as
 // success, and what doesn't)
 export default function OurPromise() {
   return (
-    <section className="block panel tone-slate promise" id="promise">
-      <p className="eyebrow reveal">Our promise</p>
-      <h2 className="reveal">
+    <section className="block section section--panel promise" id="promise">
+      <p className="eyebrow section__label reveal">Our promise</p>
+      <h2 className="section__title reveal">
         We don't stop until <span className="grad">you grow</span>.
       </h2>
-      <p className="reveal">
+      <p className="section__lead reveal">
         Launching something is the start, not the finish. These are the commitments behind every project we take on,
         whatever the size of the budget.
       </p>

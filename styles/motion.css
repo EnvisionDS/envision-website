@@ -1,0 +1,39 @@
+/* Envision: the homepage's motion as things come into view. lib/client/home.js adds the classes; this is how they move.
+
+   .reveal            starts unseen; .visible (added when it scrolls into view) makes it rise into place, unblurring as it
+                      goes. --rd delays it so things that arrive together take turns; --rb is the blur (0 for tall boxes).
+                      A label (.eyebrow) rises with its letters drawing together instead.
+   html.mo            set by the script once motion is on (never with reduced motion), so nothing is hidden without it.
+   .mo-split          a paragraph or heading split into words: each word (.mo-w) sits in a mask (.mo-m) and rises out of it
+                      when .mo-in is added, one after another (--wi counts the words; --hb / --mb wait for the section's
+                      turn). .mo-small is the quicker, flatter rise for paragraphs. */
+
+.reveal:not(.visible) { opacity: 0; }
+.reveal.visible { animation: moRise 1.05s cubic-bezier(0.3, 0.1, 0.2, 1) var(--rd, 0s) backwards; }
+.eyebrow.reveal.visible { animation-name: moLabel; }
+@keyframes moRise { from { opacity: 0; translate: 0 36px; filter: blur(var(--rb, 6px)); } }
+@keyframes moLabel { from { opacity: 0; translate: 0 18px; letter-spacing: 0.6em; filter: blur(4px); } }
+
+.mo-split .mo-m { display: inline-block; overflow: hidden; overflow: clip; vertical-align: top; padding: 0 0.07em 0.17em; margin: 0 -0.07em -0.17em; }
+.mo-split .mo-w { display: inline-block; }
+html.mo .mo-split .mo-w { translate: 0 112%; rotate: 5deg; opacity: 0; transform-origin: 0 100%; }
+html.mo .mo-split.mo-in .mo-w {
+  translate: none;
+  rotate: none;
+  opacity: 1;
+  transition: translate 0.85s cubic-bezier(0.3, 0.1, 0.2, 1), rotate 0.85s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.7s ease;
+  transition-delay: calc(var(--wi) * 50ms + var(--hb, 0ms) + 40ms);
+}
+html.mo .mo-split.mo-small .mo-w { translate: 0 105%; rotate: none; }
+html.mo .mo-split.mo-small.mo-in .mo-w {
+  translate: none;
+  opacity: 1;
+  transition: translate 0.75s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.6s ease;
+  transition-delay: calc(min(var(--wi) * 18ms, 800ms) + var(--mb, 100ms));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not(.visible) { opacity: 1; }
+  .reveal.visible { animation: none; }
+  html.mo .mo-split .mo-w { translate: none; rotate: none; opacity: 1; transition: none; }
+}

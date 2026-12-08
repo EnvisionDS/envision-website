@@ -178,7 +178,6 @@ body:has(main.ag) { --bg: #050b16; }
 /* ---------- the values wheel, set in the page's tone ---------- */
 .ag-values { padding: clamp(5rem, 12vh, 8rem) 0; }
 .ag-values .bo-h { font-family: var(--serif); font-weight: 700; font-size: clamp(2.5rem, 5vw, 4.4rem); letter-spacing: -.015em; }
-.ag-values .bo-h .grad { font-style: normal; background: linear-gradient(100deg, var(--gold), var(--gold-2) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ag-values .vw-item h4 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.12; }
 
 /* ---------- what we do, drifting by ---------- */

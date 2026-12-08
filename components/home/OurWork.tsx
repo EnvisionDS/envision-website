@@ -1,13 +1,16 @@
 import { CASES } from "@/lib/work";
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
 
 export default function OurWork() {
   return (
-    <section className="block" id="work">
-      <p className="eyebrow reveal">Our work</p>
-      <h2 className="reveal">
+    <section className="block section" id="work">
+      <p className="eyebrow section__label reveal">Our work</p>
+      <h2 className="section__title reveal">
         Businesses we have <span className="grad">helped grow</span>
       </h2>
-      <p className="reveal">A look at websites we have built for local businesses, and how each one helps.</p>
+      <p className="section__lead reveal">A look at websites we have built for local businesses, and how each one helps.</p>
       <div className="work">
         {CASES.map((c) => (
           <article className="proj reveal" key={c.id}>

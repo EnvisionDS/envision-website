@@ -1,8 +1,12 @@
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
+
 export default function Faq() {
   return (
-    <section className="block panel tone-slate" id="faq">
-      <p className="eyebrow reveal">Common questions</p>
-      <h2 className="reveal">
+    <section className="block section section--panel" id="faq">
+      <p className="eyebrow section__label reveal">Common questions</p>
+      <h2 className="section__title reveal">
         Honest answers to what clients usually <span className="grad">ask first</span>
       </h2>
       <div className="faq">

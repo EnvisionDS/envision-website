@@ -1,0 +1,109 @@
+/* Envision: what every homepage section shares (components/home/*.tsx), built only from the design values in
+   styles/tokens.css. Each section's own content keeps its own styles; this is the frame around it.
+
+     <section class="block section [section--panel | section--finale | section--bleed]" id="…">
+       <p class="eyebrow section__label reveal">Our work</p>        the label: the section's number, the words, a short rule
+       <h2 class="section__title reveal">Businesses we have <span class="grad">helped grow</span></h2>
+       <p class="section__lead reveal">…</p>
+       … the section's own content …
+     </section>
+
+   "block" and "eyebrow" stay on the markup because lib/client/home.js finds what it animates by them (the headings in
+   section.block > h2, the paragraphs in section.block > p:not(.eyebrow)). The motion itself is styles/motion.css.
+
+   The section's side padding puts its content in the page's column (the same as .shell in styles/ui.css), so it lines up
+   with the nav bar's wordmark on the left and its call button on the right at every width. */
+
+.section {
+  --section-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding-block: 12vh;
+  padding-inline: max(var(--section-gutter), env(safe-area-inset-left, 0px)) max(var(--section-gutter), env(safe-area-inset-right, 0px));
+  scroll-margin-top: var(--nav-height);        /* a link to a section lands with its label just under the nav bar */
+  counter-increment: section;
+}
+
+/* a faint hairline between two sections; a panel draws its own edges instead */
+.section + .section { border-top: 1px solid color-mix(in srgb, var(--color-line) 50%, transparent); }
+
+/* a panel: a raised band edge to edge, lit softly from the top */
+.section--panel {
+  background:
+    radial-gradient(60% 40% at 50% 0%, var(--color-tint), transparent 70%),
+    color-mix(in srgb, var(--color-raised) 60%, transparent);
+}
+.section--panel + .section { border-top: 0; }
+.section.section--panel { border-block: 1px solid var(--color-line); }
+
+/* the closing call: centred, over the Envision mark assembling out of light (lib/client/grand-scenes.js), lit from below */
+.section--finale {
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(70% 55% at 50% 100%, var(--color-tint), transparent 70%),
+    var(--color-ground);
+}
+.section--finale > .g-stage, .section--finale > .g-veil { position: absolute; inset: 0; z-index: -1; }
+.section--finale > .g-stage { opacity: 0.55; }
+
+/* a section that lays out its own full width (Who we are, held on screen as it scrolls): no padding of its own */
+.section--bleed { padding: 0; }
+
+/* ---- the label: the section's number, the words in spaced capitals, a short rule fading out ---- */
+.section__label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: none;
+  margin: 0 0 1rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-xs) / 1.55 var(--font-sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.section__label::before {
+  content: counter(section, decimal-leading-zero);
+  color: var(--color-accent);
+  font-size: var(--text-lg);
+  letter-spacing: 0;
+}
+.section__label::after {
+  content: "";
+  flex: none;
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+}
+
+/* ---- the heading (its lit words are .grad, styles/ui.css) ---- */
+.section__title {
+  max-width: 18ch;
+  margin: 0 0 1.2rem;
+  color: var(--color-ink);
+  font: 700 var(--text-4xl) / 1.02 var(--font-sans);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ---- the sentence or two under the heading ---- */
+.section__lead {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-lg) / 1.55 var(--font-sans);
+}
+
+.section--finale > .section__label { justify-content: center; }
+.section--finale > .section__title { margin-inline: auto; font-size: var(--text-5xl); line-height: 0.98; }
+.section--finale > .section__lead { margin-inline: auto; }
+
+/* the contact pop-up grows out of the button that opened it, and hides that button while it does (lib/client/home.js
+   adds .lift) */
+.section .button.lift { opacity: 0; transition: opacity 0.1s; }
+
+@media (max-width: 479.98px) {
+  .section__lead { font-size: var(--text-base); }
+}

@@ -1,3 +1,7 @@
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
+
 // NOT ON THE PAGE (taken off the homepage 2026-11-18, kept so it can go back): "How we work", with the two photos, the
 // growth planner and the four steps from first call to a phone that rings. To put it back, import it in app/page.tsx and
 // place <HowWeWork /> between <Finder /> and <OurWork />. Its styles (home.css, home-light.css) and its script (the growth
@@ -5,13 +9,13 @@
 // MERGED: About + Why + single process
 export default function HowWeWork() {
   return (
-    <section className="block about panel navy" id="how">
+    <section className="block section section--panel about navy" id="how">
       <div className="about-intro">
-        <p className="eyebrow reveal">How we work</p>
-        <h2 className="reveal">
+        <p className="eyebrow section__label reveal">How we work</p>
+        <h2 className="section__title reveal">
           A plan that grows with you, <span className="grad">built in the right order</span>.
         </h2>
-        <p className="reveal">
+        <p className="section__lead reveal">
           See how results build over your first year, the order we put things in place, and the four steps from first
           call to a phone that rings.
         </p>

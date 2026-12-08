@@ -1,6 +1,7 @@
 /* Envision: the shared building blocks of the new site, built only from the design values in styles/tokens.css.
    .shell   the page's column: the same width and side space on every page
    .button  the one button: solid (the logo blue) or --ghost (an outline)
+   .grad    the lit words in a heading
    Anything used by more than one part of the site belongs here; a part's own look belongs in its own stylesheet. */
 
 .shell {
@@ -44,6 +45,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .button, .button svg { transition: none; }
+}
+
+/* .grad  words in a heading lit with the logo's blues, the lighter blue into the ice blue and back:
+     <h2>Businesses we have <span class="grad">helped grow</span></h2>
+   The colours swap with the theme through the tokens. lib/client/home.js may wrap each letter in a span (the hero's
+   typing); the gradient runs across them all. */
+.grad {
+  padding-right: 0.06em;                       /* room for the last letter's edge, which the clip would cut */
+  background: linear-gradient(100deg, var(--color-accent), var(--color-glow) 55%, var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
 }
 
 /* .viewfinder  the site's label: a few words in spaced capitals inside four corner marks, with a small reticle, like

@@ -1,13 +1,17 @@
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
+
 // FIND YOUR SERVICE (v119): three quick questions. Every answer sends light to the services that fit,
 // so the constellation on the right brightens as you go; the brightest star at the end is the recommended starting point.
 export default function Finder() {
   return (
-    <section className="block" id="finder">
-      <p className="eyebrow reveal">Find your starting point</p>
-      <h2 className="reveal">
+    <section className="block section" id="finder">
+      <p className="eyebrow section__label reveal">Find your starting point</p>
+      <h2 className="section__title reveal">
         Not sure what you need? <span className="grad">Follow the light.</span>
       </h2>
-      <p className="reveal">
+      <p className="section__lead reveal">
         Three quick questions. Each answer points the light at the services that fit, and the brightest one is where we
         would start.
       </p>
@@ -97,13 +101,11 @@ export default function Finder() {
             </div>
             <div className="fd-acts">
               {" "}
-              <a className="pill call fd-talk" href="/contact">
+              <a className="button button--large fd-talk" href="/contact">
                 Talk to us about this
-                <span className="ph" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M6.6 2.8c.5-.5 1.3-.5 1.8 0l2.4 2.4c.5.5.5 1.3 0 1.8L9.6 8.2c-.3.3-.3.8-.1 1.1 1.2 2.1 3 3.9 5.1 5.1.4.2.8.2 1.1-.1l1.2-1.2c.5-.5 1.3-.5 1.8 0l2.4 2.4c.5.5.5 1.3 0 1.8l-1.5 1.5c-1 1-2.6 1.4-4 .9C10.4 17.9 6.1 13.6 4.3 8.4c-.5-1.4-.1-3 .9-4z" />
-                  </svg>
-                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6.6 2.8c.5-.5 1.3-.5 1.8 0l2.4 2.4c.5.5.5 1.3 0 1.8L9.6 8.2c-.3.3-.3.8-.1 1.1 1.2 2.1 3 3.9 5.1 5.1.4.2.8.2 1.1-.1l1.2-1.2c.5-.5 1.3-.5 1.8 0l2.4 2.4c.5.5.5 1.3 0 1.8l-1.5 1.5c-1 1-2.6 1.4-4 .9C10.4 17.9 6.1 13.6 4.3 8.4c-.5-1.4-.1-3 .9-4z" />
+                </svg>
               </a>{" "}
               <a className="fd-see" href="/services/website-design-and-development">
                 See how it works →

@@ -1,12 +1,16 @@
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
+
 // BEFORE YOU GET IN TOUCH (v118, open since v136): three honest questions with their answers
 export default function Topics() {
   return (
-    <section className="block questions" id="topics">
-      <p className="eyebrow reveal">Before you get in touch</p>
-      <h2 className="reveal">
+    <section className="block section" id="topics">
+      <p className="eyebrow section__label reveal">Before you get in touch</p>
+      <h2 className="section__title reveal">
         Will working with us <span className="grad">actually help your business?</span>
       </h2>
-      <p className="reveal">
+      <p className="section__lead reveal">
         Three honest answers to the questions we hear most, just as we would give them on the first call.
       </p>
       <div className="bqs">

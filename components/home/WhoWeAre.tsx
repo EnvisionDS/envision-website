@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
 
 // WHO WE ARE: held on screen while the visitor scrolls through it (styles/home-who.css). One line at a time, One Team,
 // One Plan, One Goal, beside a 3D scene that follows the scroll (lib/client/grand-scenes.js, "team"): scattered
@@ -60,13 +63,13 @@ const STEPS: { c: string; t: string; grad?: boolean; d: string; p: string; icon:
 
 export default function WhoWeAre() {
   return (
-    <section className="block who wa" id="who">
+    <section className="block section section--bleed who wa" id="who">
       <div className="wa-pin">
         <div className="g-stage wa-stage" data-scene="team" aria-hidden="true"></div>
         <div className="wa-in">
           <div className="about-intro">
-            <p className="eyebrow reveal">Who we are</p>
-            <h2 className="st-vh">One Team. One Plan. One Goal.</h2>
+            <p className="eyebrow section__label reveal">Who we are</p>
+            <h2 className="section__title st-vh">One Team. One Plan. One Goal.</h2>
           </div>
           <ol className="wa-steps">
             {STEPS.map((s, i) => (

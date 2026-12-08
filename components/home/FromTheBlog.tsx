@@ -1,14 +1,17 @@
 import { POSTS, postDate } from "@/lib/blog";
+import "@/styles/ui.css";
+import "@/styles/section.css";
+import "@/styles/motion.css";
 
 // FROM THE BLOG: the three newest posts as a snippet, and a way into the blog (/blog). Styles in styles/home-blog.css.
 export default function FromTheBlog() {
   return (
-    <section className="block" id="blog">
-      <p className="eyebrow reveal">From the blog</p>
-      <h2 className="reveal">
+    <section className="block section" id="blog">
+      <p className="eyebrow section__label reveal">From the blog</p>
+      <h2 className="section__title reveal">
         Guides you can <span className="grad">use this week</span>
       </h2>
-      <p className="reveal">Plain-English advice on websites, search, ads and follow-up, from the way we work with clients.</p>
+      <p className="section__lead reveal">Plain-English advice on websites, search, ads and follow-up, from the way we work with clients.</p>
       <div className="hb-grid">
         {POSTS.slice(0, 3).map((p) => (
           <a className="hb-card reveal" href={`/blog/${p.slug}`} key={p.slug}>
@@ -25,7 +28,7 @@ export default function FromTheBlog() {
         ))}
       </div>
       <div className="hb-all reveal">
-        <a className="pill solid" href="/blog">
+        <a className="button button--large" href="/blog">
           See all posts
         </a>
       </div>

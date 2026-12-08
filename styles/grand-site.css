@@ -44,26 +44,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root button, :root input, :root select, :root textarea { font-family: var(--serif); }
 :root h1, :root h2, :root h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -.012em; }
 /* emphasis in a heading: in gold (the homepage's gradient words, and <em> anywhere in a heading) */
-:root .grad, :root h1 em, :root h2 em, :root h3 em { font-family: var(--serif); font-style: normal; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
-:root[data-theme="light"] .grad { background: linear-gradient(100deg, #1561ad, #2275cc 55%, #1561ad); -webkit-background-clip: text; background-clip: text; }
-:root h1 .grad, :root h2 .grad { font-weight: 700; }
+:root h1 em, :root h2 em, :root h3 em { font-family: var(--serif); font-style: normal; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 
 /* the small spaced capitals: eyebrows and labels in the body face, gold */
 :root .eyebrow, :root .label { letter-spacing: .3em; }
-:root section.block > .eyebrow::before, :root section.block > .about-intro > .eyebrow::before { font-family: var(--serif); font-style: normal; font-size: 1.15rem; letter-spacing: 0; color: var(--gold); }
-:root section.block > .eyebrow::after, :root section.block > .about-intro > .eyebrow::after { width: 48px; background: linear-gradient(90deg, var(--gold), transparent); opacity: 1; }
 :root .eyebrow { color: var(--muted); }
 
 /* ---------------------------------------------------------------- buttons: square, small spaced capitals */
-:root .pill { border-radius: 0; letter-spacing: .18em; font-size: .78rem; padding: 1rem 1.5rem; border-color: var(--hair); }
-:root .pill.solid { background: var(--brand); color: #eaf3fa; border-color: var(--brand); }
-:root .pill.solid::before { background: var(--brand-2); }
-:root .pill.solid:hover { color: #fff; border-color: var(--brand-2); }
-:root .pill.solid::after { background: var(--gold-2); }
-:root .pill:not(.solid):hover { border-color: var(--gold); }
-:root .pill.call::before { background: conic-gradient(from 0deg, var(--gold) 0deg, var(--gold-2) calc(var(--sw) - 12deg), #e3f4ff var(--sw), transparent var(--sw) 360deg);
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 80%, transparent)) drop-shadow(0 0 12px color-mix(in srgb, var(--gold) 40%, transparent)); }
-:root[data-theme="light"] .pill.call::before { background: conic-gradient(from 0deg, #1561ad 0deg, #2275cc calc(var(--sw) - 12deg), #0f1d30 var(--sw), transparent var(--sw) 360deg); filter: none; }
 
 :root .btn { border-radius: 0; padding: 1.05rem 1.6rem; font: 500 .8rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase;
   background: var(--brand); color: #eaf3fa; border-color: var(--brand); transition: background .4s, border-color .4s, color .4s, box-shadow .4s; }
@@ -76,9 +63,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 
 /* ---------------------------------------------------------------- the homepage */
 /* the bar stays dark glass past the hero, instead of turning blue */
-
-:root section.block h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.02; letter-spacing: -.015em; max-width: 18ch; }
-:root section.finale h2 { font-size: clamp(2.8rem, 6.4vw, 6.4rem); line-height: .98; }
 :root .wl-t { font-family: var(--serif); font-size: clamp(2.4rem, 3.8vw, 3.8rem); line-height: 1; }
 :root .pm-n { font-family: var(--serif); font-style: normal; font-weight: 700; -webkit-text-stroke: 1px color-mix(in srgb, var(--gold) 60%, transparent); }
 :root .pm-row h3, :root .pm-head h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.08; }
@@ -87,12 +71,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root .review blockquote { font-size: 1.3rem; line-height: 1.4; }
 :root .fd-q, :root .proj h3 { font-family: var(--serif); font-weight: 700; }
 /* the slate panels become near-black rooms with a hairline and a breath of gold at the top */
-:root body section.block.panel { border-radius: 0; border: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin: 0; }
-:root body section.block.panel.tone-slate, :root body section.block.panel.navy {
+:root body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%), #07101f; }
-:root[data-theme="light"] body section.block.panel.tone-slate, :root[data-theme="light"] body section.block.panel.navy {
+:root[data-theme="light"] body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 70%), #f6f9fc; box-shadow: none; }
-:root section.block.finale { background: radial-gradient(70% 55% at 50% 100%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%), var(--bg); }
 
 /* ---------------------------------------------------------------- the inner pages (service.css world) */
 :root .crumbs a:hover { color: var(--gold-2); }
@@ -124,7 +106,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
   .ix-goal, .ix-bundle, .ix-ghost, .legal-card, .legal-toc, .cs-stats, .frame) { border-radius: 3px; }
 :root .ph-hero::before { border-radius: 3px; }
 :root :is(.form input, .form select, .form textarea) { border-radius: 0; }
-:root .cta-ghost { border-radius: 0; letter-spacing: .18em; text-transform: uppercase; font-size: .78rem; padding: 1rem 1.5rem; }
 :root .fact b, :root .fact strong { font-family: var(--serif); font-weight: 700; font-size: 1.4rem; letter-spacing: 0; }
 /* the contact frame: a near-black panel with a gold hairline, over the scene */
 :root .frame { background: linear-gradient(160deg, color-mix(in srgb, #0f1e36 92%, transparent), color-mix(in srgb, #070f1e 94%, transparent));
@@ -137,7 +118,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root[data-theme="light"] .send { color: #eaf3fa; }
 :root[data-theme="light"] .send:hover { background: var(--brand-2); color: #fff; }
 :root .form input:focus, :root .form select:focus, :root .form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent); }
-:root .finale > .g-stage { opacity: .55; }
 
 /* ---------------------------------------------------------------- three.js stages behind the openings (lib/client/grand-scenes.js) */
 .g-stage { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
@@ -152,14 +132,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
   .g-veil.left { background: linear-gradient(0deg, var(--bg) 10%, color-mix(in srgb, var(--bg) 60%, transparent) 60%, transparent 90%); }
 }
 
-:root .cta-band, :root section.block.finale { position: relative; isolation: isolate; overflow: hidden; }
+:root .cta-band { position: relative; isolation: isolate; overflow: hidden; }
 :root .cta-band > .g-stage { opacity: .8; }
 .cx-bg > .g-stage { z-index: 0; }
 .cx-bg > .g-stage canvas { transition-duration: 2.4s; }
 
 /* the homepage's hero scene sits behind the lens and the copy */
-:root section.block > .g-stage, :root section.block > .g-veil { position: absolute; inset: 0; z-index: 0; }
-:root section.block.finale > .g-stage, :root section.block.finale > .g-veil { z-index: -1; }
 
 /* things rising into view, softly focusing (the About page's reveal, for the scenes' companions) */
 @media (prefers-reduced-motion: reduce) {
@@ -173,7 +151,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
    washes of the blue. */
 html { background-color: var(--bg); }
 :root body, :root body.cx { background: transparent; }
-:root section.block, :root .ag { background-color: transparent; }
+:root .ag { background-color: transparent; }
 body::before { content: ""; position: fixed; inset: -18vmax; z-index: -1; pointer-events: none;
   background:
     radial-gradient(42vmax 34vmax at 14% 10%, rgba(21, 97, 173, .34), transparent 70%),
@@ -201,9 +179,9 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 :root[data-theme="light"] html::before, html[data-theme="light"]::before { background-image: radial-gradient(circle at center, rgba(21, 97, 173, .2) 0 1px, transparent 1.4px); opacity: .5; }
 
 /* the panels and the header become glass over it */
-:root body section.block.panel.tone-slate, :root body section.block.panel.navy {
+:root body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 24%, transparent), transparent 70%), rgba(7, 16, 32, .58); }
-:root[data-theme="light"] body section.block.panel.tone-slate, :root[data-theme="light"] body section.block.panel.navy {
+:root[data-theme="light"] body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 8%, transparent), transparent 70%), rgba(255, 252, 245, .62); }
 /* the veils behind the openings' text fade to clear rather than to a flat colour, so the ground shows through */
 .g-veil.left { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 85%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 34%, transparent 64%); }
