@@ -1,0 +1,206 @@
+/* Envision: the About page's Where we are (components/about/AboutContent.tsx, lib/client/globe.js): the Earth in points of
+   light, held on screen while the page scrolls through the section. The scroll turns the globe to Australia and closes
+   in on Victoria and Melbourne, and three passages of copy follow it, one at a time. Built only from the design tokens
+   in styles/tokens.css. The globe is always drawn in light on a dark ocean, so the section stays in the dark in both
+   themes, like the homepage's opening: it uses the night tokens, and its lighter blue is the ice blue mixed with the
+   logo blue (both the same in either theme).
+
+     <section class="section section--bleed globe ag-globe">              360vh tall: the length of the scroll
+       <div class="globe__pin">                                            held on screen, one screen high
+         <div class="g-stage globe__stage" data-scene="globe"></div>       the globe (lib/client/grand-scenes.js)
+         <div class="globe__veil"></div>                                   the dark laid over it where the words are
+         <div class="globe__copy">                                         the copy, in the page's column
+           <div class="globe__step ag-gstep on"> <p class="section__label">Where we are</p>
+             <h2 class="globe__title">Based in <em class="grad">Melbourne.</em></h2> <p class="globe__text">…</p> </div>
+           <div class="globe__step ag-gstep"> <p class="section__label globe__sublabel">Where we work</p> … </div>
+           <div class="globe__step ag-gstep"> <span class="globe__place"><i></i><b>Melbourne, Victoria</b><small>…</small></span> … </div>
+         </div>
+         <div class="globe__progress ag-gprog"><i></i></div>              how far through, drawn by the script
+         <p class="globe__hint">Scroll to travel to Melbourne</p>
+       </div>
+     </section>
+
+   The script finds the section by "ag-globe", gives the passage for the stretch of scroll .on, and stretches the
+   progress line (.ag-gprog i). With reduced motion the section is not held: the three passages stand one under the
+   other over the globe at rest. */
+
+.globe {
+  --globe-gutter: max(var(--page-gutter), (100% - var(--container-page)) / 2);   /* the page's column, as .section has it */
+  --globe-ink-soft: color-mix(in srgb, var(--color-night-ink) 72%, transparent);
+  --globe-ink-faint: color-mix(in srgb, var(--color-night-ink) 45%, transparent);
+  --globe-line: color-mix(in srgb, var(--color-night-ink) 14%, transparent);
+  --globe-accent: color-mix(in srgb, var(--color-night-glow) 60%, var(--color-brand));
+  height: 360vh;
+}
+
+.globe__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(80% 70% at 70% 50%, color-mix(in srgb, var(--color-brand) 16%, var(--color-night)), var(--color-night) 70%);
+  color: var(--color-night-ink);
+}
+.globe__pin > .globe__stage { z-index: 0; }
+
+.globe__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--color-night) 80%, transparent) 0%, color-mix(in srgb, var(--color-night) 35%, transparent) 34%, transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-night) 70%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--color-night) 80%, transparent));
+}
+
+.globe__copy {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  height: 100%;
+  padding-block: var(--nav-height) 0;
+  padding-inline: max(var(--globe-gutter), env(safe-area-inset-left, 0px)) max(var(--globe-gutter), env(safe-area-inset-right, 0px));
+}
+
+/* ---- the three passages: all in one grid cell, one shown at a time ---- */
+.globe__step {
+  grid-area: 1 / 1;
+  max-width: 32rem;
+  opacity: 0;
+  translate: 0 34px;
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.8s ease, translate 1s var(--ease-out), filter 0.8s ease;
+}
+.globe__step.on { opacity: 1; translate: none; filter: none; pointer-events: auto; transition-delay: 0.15s; }
+
+/* the section's label, in the dark's own inks */
+.globe .section__label { color: var(--globe-ink-soft); }
+.globe .section__label::before { color: var(--globe-accent); }
+.globe .section__label::after { background: linear-gradient(90deg, var(--globe-accent), transparent); }
+/* the second passage's label carries no number: the section has one already */
+.globe .globe__sublabel::before { content: none; }
+
+.globe__title {
+  max-width: 14ch;
+  margin: 0 0 1.25rem;
+  color: var(--color-night-ink);
+  font: 700 var(--text-4xl) / 1.02 var(--font-sans);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+/* the lit words, in the dark's blues */
+.globe .grad, .globe .grad .mo-w {
+  background-image: linear-gradient(100deg, var(--globe-accent), var(--color-night-glow) 55%, var(--globe-accent));
+}
+
+.globe__text {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--globe-ink-soft);
+  font: 400 var(--text-lg) / 1.65 var(--font-sans);
+}
+.globe__text a {
+  color: var(--color-night-glow);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.globe__text a:hover { text-decoration: underline; }
+.globe__text a:focus-visible { outline: 2px solid var(--color-night-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+
+/* the place: a pulsing dot, the city and its coordinates */
+.globe__place {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.2rem 0.9rem 1rem;
+  border: 1px solid var(--globe-line);
+  border-radius: var(--radius-surface);
+  background: color-mix(in srgb, var(--color-night) 60%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.globe__place i {
+  position: relative;
+  grid-row: 1 / span 2;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-round);
+  background: var(--color-night-glow);
+  box-shadow: 0 0 18px var(--globe-accent);
+}
+.globe__place i::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--globe-accent);
+  border-radius: var(--radius-round);
+  animation: globe-ping 2.4s ease-out infinite;
+}
+@keyframes globe-ping { from { scale: 0.4; opacity: 1; } to { scale: 2.6; opacity: 0; } }
+.globe__place b { color: var(--color-night-ink); font: 700 var(--text-lg) / 1.3 var(--font-sans); }
+.globe__place small { color: var(--globe-ink-faint); font: 400 var(--text-xs) / 1.4 var(--font-sans); letter-spacing: 0.16em; }
+
+/* ---- how far through, and the hint to scroll ---- */
+.globe__progress {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 2.5rem;
+  width: min(220px, 40vw);
+  height: 1px;
+  translate: -50% 0;
+  background: var(--globe-line);
+}
+.globe__progress i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-brand), var(--color-night-glow));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.globe__hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 3.5rem;
+  max-width: none;
+  margin: 0;
+  translate: -50% 0;
+  color: var(--globe-ink-faint);
+  font: 500 var(--text-xs) / 1.4 var(--font-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.6s;
+}
+.globe__pin:has(.globe__step.on:not(:first-child)) .globe__hint { opacity: 0; }
+
+/* one column: the globe fills the screen above, the words sit at its foot over a darker veil */
+@media (max-width: 959.98px) {
+  .globe__copy { align-items: end; padding-bottom: 6.5rem; }
+  .globe__veil {
+    background:
+      linear-gradient(0deg, color-mix(in srgb, var(--color-night) 90%, transparent) 0%, color-mix(in srgb, var(--color-night) 50%, transparent) 38%, transparent 62%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-night) 60%, transparent), transparent 16%);
+  }
+}
+@media (max-width: 479.98px) {
+  .globe__text { font-size: var(--text-base); }
+  .globe__hint { letter-spacing: 0.16em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe { height: auto; }
+  .globe__pin { position: relative; height: auto; min-height: 100svh; }
+  .globe__copy { align-items: start; gap: 3rem; padding-block: calc(var(--nav-height) + 4rem) 6rem; }
+  .globe__step { grid-area: auto; opacity: 1; translate: none; filter: none; pointer-events: auto; transition: none; }
+  .globe__progress, .globe__hint { display: none; }
+  .globe__place i::after { animation: none; }
+}

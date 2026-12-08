@@ -1,0 +1,121 @@
+/* Envision: the About page's team, its three disciplines as tall pillars (components/about/AboutContent.tsx). Each pillar
+   is the shared card (.card in styles/ui.css): an outlined numeral at the top, an icon that draws itself in as the
+   pillar arrives, and its heading and words at the foot. On a wide screen the pillar under the cursor widens, and a
+   sweep of light crosses each pillar as it arrives and again on hover. Built only from the design tokens in
+   styles/tokens.css.
+
+     <div class="disciplines">
+       <article class="disciplines__card card rv">
+         <span class="disciplines__numeral">I</span>
+         <span class="disciplines__icon"><svg>…</svg></span>
+         <h3 class="disciplines__title">Strategists</h3>
+         <p class="disciplines__text">…</p>
+         <span class="disciplines__shine"></span>
+       </article>
+       …
+     </div>
+
+   lib/client/service.js gives each pillar .pre while it waits below the screen and .in as it arrives (styles/motion.css
+   is the rise itself); the icon's drawing and the sweep key off the same two classes. */
+
+.disciplines {
+  display: flex;
+  gap: 1rem;
+  min-height: clamp(26rem, 58vh, 36rem);
+  margin: 0;
+}
+
+.disciplines__card {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1.75rem;
+  transition: flex-grow 0.9s var(--ease-out), border-color 0.4s;
+}
+.disciplines__card:hover { flex-grow: 1.5; border-color: color-mix(in srgb, var(--color-accent) 45%, transparent); }
+
+/* the numeral, drawn in outline */
+.disciplines__numeral {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.75rem;
+  color: transparent;
+  font: 700 var(--text-5xl) / 1 var(--font-sans);
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  transition: -webkit-text-stroke-color 0.5s;
+}
+.disciplines__card:hover .disciplines__numeral { -webkit-text-stroke-color: var(--color-glow); }
+
+/* the icon, top right, drawing itself in once the pillar has arrived */
+.disciplines__icon {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--color-accent);
+}
+.disciplines__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 0;
+}
+.disciplines__card.pre .disciplines__icon svg { stroke-dashoffset: 80; }
+.disciplines__card.in .disciplines__icon svg { transition: stroke-dashoffset 2.6s var(--ease-out) calc(var(--rd, 0ms) + 0.5s); }
+
+.disciplines__title {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.disciplines__text {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-base) / 1.6 var(--font-sans);
+}
+
+/* a sweep of light across the pillar as it arrives, and again on hover */
+.disciplines__shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--color-glow) 14%, transparent) 50%, transparent 65%);
+  translate: -110% 0;
+}
+.disciplines__card.in .disciplines__shine { animation: disciplines-shine 2.2s var(--ease-out) calc(var(--rd, 0ms) + 0.3s) both; }
+.disciplines__card:hover .disciplines__shine { animation: disciplines-shine 1.4s var(--ease-out) both; }
+@keyframes disciplines-shine { from { translate: -110% 0; } to { translate: 110% 0; } }
+
+/* one column: the pillars stack, each tall enough for its numeral and icon above the words */
+@media (max-width: 959.98px) {
+  .disciplines { flex-direction: column; min-height: 0; }
+  .disciplines__card { min-height: 18rem; }
+  .disciplines__card:hover { flex-grow: 1; }
+}
+@media (max-width: 479.98px) {
+  .disciplines__card { min-height: 16rem; padding: 1.25rem; }
+  .disciplines__numeral { top: 1rem; left: 1.25rem; }
+  .disciplines__icon { top: 1.25rem; right: 1.25rem; width: 2.75rem; height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disciplines__card { transition: none; }
+  .disciplines__card.in .disciplines__shine, .disciplines__card:hover .disciplines__shine { animation: none; }
+  .disciplines__card.pre .disciplines__icon svg { stroke-dashoffset: 0; }
+}

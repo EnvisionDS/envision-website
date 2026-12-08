@@ -4,11 +4,7 @@ import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 import "@/lib/fonts/site";
-import "@/styles/service.css";
-import "@/styles/about.css";
-import "@/styles/about-grand.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import "@/styles/base.css";
 
 export const metadata: Metadata = {
   title: "About us | Envision",
