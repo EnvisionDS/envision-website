@@ -367,85 +367,13 @@
   @media (max-width: 960px) { .bqs { grid-template-columns: 1fr; } }
 
   /* ---------- FIND YOUR SERVICE (v119): a 3-question finder that lights up a constellation of the 8 services ---------- */
-  #finder { overflow: hidden; }
-  .fd { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: clamp(1.5rem,4vw,4rem); align-items: center; margin-top: 3rem; }
-  .fd-stage { position: relative; min-height: 430px; display: flex; flex-direction: column; }
-  .fd-prog { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.6rem; font: 500 .74rem/1 "Sora", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-  .fd-prog i { width: 34px; height: 3px; border-radius: 3px; background: #1a2535; overflow: hidden; position: relative; }
-  .fd-prog i::after { content: ""; position: absolute; inset: 0; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .5s ease; }
-  .fd-prog i.on::after { transform: scaleX(1); }
-  .fd-prog .fd-count { margin-left: .4rem; }
-  .fd-q { display: none; }
-  .fd-q.on { display: block; animation: fdIn .55s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes fdIn { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-  .fd-q h3 { font-size: clamp(1.35rem,2.2vw,1.75rem); font-weight: 500; line-height: 1.25; margin-bottom: 1.3rem; }
-  .fd-opts { display: grid; gap: .7rem; }
-  .fd-opt { all: unset; box-sizing: border-box; cursor: pointer; position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem;
-            padding: 1rem 1.2rem; border: 1px solid #1c293b; border-radius: 14px; background: #0a0f15; color: var(--text); font-size: 1rem; line-height: 1.4;
-            transition: border-color .25s, background .25s, transform .25s; --x: 50%; --y: 50%; }
-  .fd-opt::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-                    background: radial-gradient(220px circle at var(--x) var(--y), rgba(143, 211, 244,.16), transparent 70%); }
-  .fd-opt:hover::before, .fd-opt:focus-visible::before { opacity: 1; }
-  .fd-opt:hover, .fd-opt:focus-visible { border-color: #3d5a80; transform: translateX(4px); }
-  .fd-opt .k { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #26374f; display: grid; place-items: center;
-               font: 500 .78rem/1 "Sora", sans-serif; color: var(--muted); transition: all .25s; }
-  .fd-opt:hover .k, .fd-opt:focus-visible .k { border-color: var(--accent-2); color: var(--accent-2); }
-  .fd-opt.picked { border-color: var(--accent-2); background: #101721; }
-  .fd-opt.picked .k { background: var(--accent-2); color: #050b16; border-color: var(--accent-2); }
-  .fd-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4rem; min-height: 2rem; }
-  .fd-back { all: unset; cursor: pointer; color: var(--muted); font-size: .92rem; } .fd-back:hover { color: var(--text); }
-  .fd-back[hidden] { display: none; }
-  .fd-tip { color: #6f8191; font-size: .85rem; }
 
   /* the result */
-  .fd-res { display: none; }
-  .fd-res.on { display: block; animation: fdIn .7s cubic-bezier(.2,.7,.2,1) both; }
-  .fd-res .lab { font: 500 .74rem/1 "Sora", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--c, #8fd3f4); }
-  .fd-res h3 { font-size: clamp(1.7rem,3vw,2.4rem); font-weight: 600; line-height: 1.15; margin: .7rem 0 .9rem; color: var(--text); }
-  .fd-res h3 em { font-style: normal; color: var(--c, #8fd3f4); text-shadow: 0 0 28px color-mix(in srgb, var(--c, #8fd3f4) 45%, transparent); }
-  .fd-res .why { color: var(--muted); max-width: 52ch; }
-  .fd-res .pairs { margin-top: 1.3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--muted); font-size: .9rem; }
-  .fd-res .pairs a { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border-radius: 999px; border: 1px solid #202e41;
-                     color: var(--text); text-decoration: none; font-size: .88rem; transition: border-color .2s; }
-  .fd-res .pairs a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 8px var(--pc); }
-  .fd-res .pairs a:hover { border-color: var(--pc); }
-  .fd-acts { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; margin-top: 1.8rem; }
-  .fd-acts .fd-see { color: var(--accent-2); text-decoration: none; font-weight: 500; }
-  .fd-acts .fd-see:hover { text-decoration: underline; text-underline-offset: 5px; }
-  .fd-acts .fd-again { all: unset; cursor: pointer; color: var(--muted); font-size: .9rem; } .fd-acts .fd-again:hover { color: var(--text); }
 
   /* the constellation: the 8 services as stars around a light source */
-  .fd-sky { position: relative; aspect-ratio: 1; width: 100%; max-width: 520px; justify-self: center; border-radius: 50%; --x: 50%; --y: 50%; }
-  .fd-sky::before { content: ""; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none;
-                    background: radial-gradient(circle 190px at var(--x) var(--y), rgba(143, 211, 244,.10), transparent 70%); }
-  .fd-sky svg { position: relative; width: 100%; height: 100%; overflow: visible; display: block; }
-  .fd-sky .fd-ring { fill: none; stroke: #16202d; }
-  .fd-sky .fd-ring.d { stroke-dasharray: 2 7; animation: fdTurn 90s linear infinite; transform-origin: 200px 200px; }
   @keyframes fdTurn { to { transform: rotate(360deg); } }
-  .fd-sky .beam { stroke: var(--c); stroke-linecap: round; opacity: calc(.05 + var(--v,0) * .85); stroke-width: calc(.6px + var(--v,0) * 3px);
-                  transition: opacity .6s, stroke-width .6s; filter: drop-shadow(0 0 4px var(--c)); }
-  .fd-sky .halo { fill: var(--c); opacity: calc(var(--v,0) * .32 + var(--h,0) * .2); transform-box: fill-box; transform-origin: center;
-                  transform: scale(calc(.6 + var(--v,0) * 1.4 + var(--h,0) * .6)); transition: opacity .6s, transform .6s cubic-bezier(.2,.7,.2,1); }
-  .fd-sky .dot { fill: var(--c); opacity: calc(.28 + var(--v,0) * .72 + var(--h,0) * .4); transition: opacity .6s; }
-  .fd-sky .lbl { fill: var(--text); font: 500 12.5px "Sora", sans-serif; opacity: calc(.32 + var(--v,0) * .68 + var(--h,0) * .5); transition: opacity .6s; }
-  .fd-sky .fd-star { cursor: pointer; }
-  .fd-sky .fd-star.win .lbl { font-weight: 600; fill: var(--c); }
-  .fd-sky .win-ring { fill: none; stroke: var(--c); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
-  .fd-sky .fd-star.win .win-ring { animation: fdPing 1.8s ease-out infinite; }
   @keyframes fdPing { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.6); } }
-  .fd-sky .core { fill: #eaf3fa; filter: drop-shadow(0 0 10px #8fd3f4) drop-shadow(0 0 24px #5b9be6); }
-  .fd-sky .core-glow { fill: url(#fdCore); }
-  .fd-sky .core-t { fill: var(--muted); font: 500 10px "Sora", sans-serif; letter-spacing: .18em; text-anchor: middle; text-transform: uppercase; }
-  @media (max-width: 960px) {
-    .fd { grid-template-columns: 1fr; margin-top: 2rem; gap: 1.2rem; }
-    .fd-sky { order: -1; max-width: 290px; }
-    .fd-stage { min-height: 0; }
-    .fd-opt { padding: .9rem 1rem; font-size: .96rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .fd-q.on, .fd-res.on { animation: none; }
-    .fd-sky .fd-ring.d, .fd-sky .fd-star.win .win-ring { animation: none; }
-  }
 
   /* ---------- v121: one background for the whole page, the hero rings spill into the next section ---------- */
   html, body { background: var(--bg); }

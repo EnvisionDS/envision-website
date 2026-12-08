@@ -65,7 +65,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 /* the bar stays dark glass past the hero, instead of turning blue */
 :root .faq summary, :root .flow h3, :root .q b { font-family: var(--serif); font-weight: 700; }
 :root .faq summary { font-size: 1.35rem; }
-:root .fd-q { font-family: var(--serif); font-weight: 700; }
 /* the slate panels become near-black rooms with a hairline and a breath of gold at the top */
 :root body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%), #07101f; }

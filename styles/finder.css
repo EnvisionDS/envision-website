@@ -1,0 +1,266 @@
+/* Envision: the Finder, "Find your starting point" (components/home/Finder.tsx), built only from the design values in
+   styles/tokens.css and the shared building blocks in styles/ui.css (the card, the small label, the button, the lit
+   words). The section's frame (label, heading, lead) is styles/section.css.
+
+   Three questions on the left, a ring of services on the right with a light at its centre ("you"). Pointing at an answer
+   sends light down the beams to the services it fits; answering adds it for good; after the third answer the result
+   takes the questions' place and the chosen service is lit on the ring.
+
+     <div class="fd">
+       <div class="fd-stage">
+         <div class="fd-prog"><i class="on"></i><i></i><i></i> <span class="fd-count tag">Question 1 of 3</span></div>
+         <div class="fd-q on" data-q="1">                       one question at a time; .on shows it
+           <h3>…</h3>
+           <div class="fd-opts">
+             <button class="fd-opt card card--link"><span class="k">A</span><span>…</span></button>   .picked once chosen
+           </div>
+         </div>
+         <div class="fd-res">                                   the result; .on shows it
+           <p class="lab tag">Your starting point</p>
+           <h3>Start with <em class="grad">…</em></h3>
+           <p class="why">…</p>
+           <div class="pairs"><span class="tag">Pairs well with</span> <a class="card card--link">…</a></div>
+           <div class="fd-acts"><a class="button button--large fd-talk"> <a class="button button--ghost button--large fd-see"> <button class="fd-again"></div>
+         </div>
+         <div class="fd-nav"><button class="fd-back"> <span class="fd-tip"></div>
+       </div>
+       <div class="fd-sky"><svg> the rings (.fd-ring, .d dashed), .beams, .fd-stars, .core-glow, .core, .core-t </svg></div>
+     </div>
+
+   lib/client/home.js runs it: it builds each service on the ring (.fd-star > .halo, .win-ring, .dot, .lbl, and a .beam
+   from the centre), sets how lit each one is (--v, from the answers given; --h, from the answer being pointed at),
+   marks the result's service .win and the two that pair with it .pair, adds .done to the section at the end, and moves
+   the pointer's light (--x, --y) on the answers and inside the ring. It also sets a colour per service (--c, --pc);
+   the ring takes its colours from the tokens instead, so it matches both themes. */
+
+#finder { overflow: clip; }
+
+.fd {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  margin-top: 3rem;
+}
+.fd * { box-sizing: border-box; }
+
+/* the question side keeps one height, so the page does not jump between questions of four and five answers */
+.fd-stage { position: relative; display: flex; flex-direction: column; min-height: 430px; }
+.fd-stage h3, .fd-stage p { max-width: none; margin: 0; }
+
+/* ---- progress: three short bars, then "Question 1 of 3" ---- */
+.fd-prog { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.6rem; }
+.fd-prog i { position: relative; overflow: hidden; width: 34px; height: 2px; background: var(--color-line-strong); }
+.fd-prog i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-glow));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.fd-prog i.on::after { transform: scaleX(1); }
+.fd-prog .fd-count { margin-left: 0.4rem; }
+
+/* ---- a question ---- */
+.fd-q { display: none; }
+.fd-q.on { display: block; animation: finder-in 0.55s var(--ease-out) both; }
+.fd-q h3 {
+  margin-bottom: 1.3rem;
+  color: var(--color-ink);
+  font: 600 var(--text-2xl) / 1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.fd-opts { display: grid; gap: 0.7rem; }
+
+/* an answer: a card that is a button. The pointer's light follows it across the card; its edge and the letter's box
+   light in the logo's lighter blue */
+.fd-opt {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.5rem;
+  margin: 0;
+  padding: 0.9rem 1.2rem;
+  color: var(--color-ink);
+  font: 500 var(--text-base) / 1.4 var(--font-sans);
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.fd-opt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--x) var(--y), color-mix(in srgb, var(--color-glow) 16%, transparent), transparent 70%);
+  transition: opacity 0.3s;
+}
+.fd-opt > span { position: relative; }
+.fd-opt .k {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  color: var(--color-ink-soft);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s;
+}
+
+.fd .fd-opt:hover, .fd .fd-opt:focus-visible { border-color: var(--color-accent); background: var(--color-raised); }
+.fd-opt:hover::before, .fd-opt:focus-visible::before { opacity: 1; }
+.fd-opt:hover .k, .fd-opt:focus-visible .k { border-color: var(--color-accent); color: var(--color-accent); }
+
+/* the chosen answer (still marked when you come back to its question) */
+.fd .fd-opt.picked { border-color: var(--color-accent); background: var(--color-high); }
+.fd .fd-opt.picked .k { border-color: var(--color-brand); background: var(--color-brand); color: var(--color-on-brand); }
+
+/* ---- under the questions: Back, and the hint ---- */
+.fd-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; margin-top: 1.2rem; }
+.fd-tip { color: var(--color-ink-soft); font: 400 var(--text-sm) / 1.5 var(--font-sans); }
+
+/* Back and Start again: quiet buttons in words, below the real buttons */
+.fd-back, .fd-again {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-ink-soft);
+  font: 500 var(--text-sm) / 1 var(--font-sans);
+  letter-spacing: normal;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color 0.25s;
+}
+.fd-back:hover, .fd-again:hover { color: var(--color-ink); }
+.fd-back:focus-visible, .fd-again:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; }
+.fd-back[hidden] { display: none; }
+
+/* ---- the result ---- */
+.fd-res { display: none; }
+.fd-res.on { display: block; animation: finder-in 0.7s var(--ease-out) both; }
+.fd-res h3 {
+  margin: 0.8rem 0 1rem;
+  color: var(--color-ink);
+  font: 600 var(--text-3xl) / 1.15 var(--font-sans);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.fd-res .why { max-width: 52ch; color: var(--color-ink-soft); font: 400 var(--text-base) / 1.6 var(--font-sans); }
+
+/* the services that pair with it: small cards, each with a dot of light */
+.fd-res .pairs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1.5rem; }
+.fd-res .pairs > span { flex-basis: 100%; }   /* the label on its own line, the cards under it */
+.fd-res .pairs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  color: var(--color-ink);
+  font: 500 var(--text-sm) / 1.2 var(--font-sans);
+}
+.fd-res .pairs a::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: var(--radius-round); background: var(--color-accent); box-shadow: 0 0 8px var(--color-glow); }
+.fd-res .pairs a:hover { border-color: var(--color-accent); }
+
+.fd-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1rem; margin-top: 2rem; }
+.fd-acts .fd-again { margin-left: 0.4rem; }
+
+@keyframes finder-in { from { opacity: 0; translate: 0 14px; filter: blur(4px); } }
+
+/* ---- the ring of services ---- */
+.fd-sky { --x: 50%; --y: 50%; position: relative; justify-self: center; width: 100%; max-width: 520px; aspect-ratio: 1; }
+/* the pointer's light inside the ring */
+.fd-sky::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border-radius: var(--radius-round);
+  pointer-events: none;
+  background: radial-gradient(circle 190px at var(--x) var(--y), color-mix(in srgb, var(--color-glow) 10%, transparent), transparent 70%);
+}
+/* color is the light's colour for the glow at the centre (its gradient's stops are currentColor) */
+.fd-sky svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; color: var(--color-glow); }
+
+.fd-sky .fd-ring { fill: none; stroke: var(--color-line); }
+.fd-sky .fd-ring.d { stroke: var(--color-line-strong); stroke-dasharray: 2 7; transform-origin: 200px 200px; animation: finder-turn 90s linear infinite; }
+
+/* a beam from the centre to each service: brighter and wider the more the answers point at it */
+.fd-sky .beam {
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-width: calc(0.6px + var(--v, 0) * 3px);
+  opacity: calc(0.05 + var(--v, 0) * 0.85);
+  filter: drop-shadow(0 0 4px var(--color-glow));
+  transition: opacity 0.6s, stroke-width 0.6s;
+}
+
+.fd-sky .fd-star { cursor: pointer; }
+.fd-sky .halo {
+  fill: var(--color-glow);
+  opacity: calc(var(--v, 0) * 0.32 + var(--h, 0) * 0.2);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(0.6 + var(--v, 0) * 1.4 + var(--h, 0) * 0.6));
+  transition: opacity 0.6s, transform 0.6s var(--ease-out);
+}
+.fd-sky .dot { fill: var(--color-accent); opacity: calc(0.35 + var(--v, 0) * 0.65 + var(--h, 0) * 0.4); transition: opacity 0.6s; }
+.fd-sky .lbl {
+  fill: var(--color-ink);
+  font: 500 var(--text-xs) var(--font-sans);
+  opacity: calc(0.6 + var(--v, 0) * 0.4 + var(--h, 0) * 0.4);
+  transition: opacity 0.6s;
+}
+.fd-sky .win-ring { fill: none; stroke: var(--color-glow); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+/* the result's service: lit in the ice blue, with a ring that keeps sending out a ping */
+.fd-sky .fd-star.win .dot { fill: var(--color-glow); }
+.fd-sky .fd-star.win .lbl { fill: var(--color-glow); font-weight: 600; }
+.fd-sky .fd-star.win .win-ring { animation: finder-ping 1.8s ease-out infinite; }
+
+/* the light at the centre: "you" */
+.fd-sky .core { fill: var(--color-glow); filter: drop-shadow(0 0 10px var(--color-glow)) drop-shadow(0 0 24px var(--color-accent)); }
+.fd-sky .core-glow { fill: url(#fdCore); }
+.fd-sky .core-t { fill: var(--color-ink-faint); font: 500 var(--text-xs) var(--font-sans); letter-spacing: 0.18em; text-anchor: middle; text-transform: uppercase; }
+
+@keyframes finder-turn { to { rotate: 360deg; } }
+@keyframes finder-ping { 0% { opacity: 0.9; transform: scale(0.6); } 100% { opacity: 0; transform: scale(2.6); } }
+
+/* ---- narrower: the ring above the questions ---- */
+@media (max-width: 959.98px) {
+  .fd { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .fd-sky { order: -1; max-width: 320px; }
+  .fd-sky .lbl, .fd-sky .core-t { font-size: var(--text-sm); }
+  .fd-stage { min-height: 0; }
+}
+@media (max-width: 479.98px) {
+  .fd-sky { max-width: 290px; }
+  .fd-q h3 { font-size: var(--text-xl); }
+  .fd-res h3 { font-size: var(--text-2xl); }
+  .fd-opt { gap: 0.85rem; padding: 0.8rem 1rem; }
+  .fd-nav { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-q.on, .fd-res.on, .fd-sky .fd-ring.d, .fd-sky .fd-star.win .win-ring { animation: none; }
+  .fd-opt, .fd-opt::before, .fd-opt .k, .fd-prog i::after, .fd-sky .beam, .fd-sky .halo, .fd-sky .dot, .fd-sky .lbl { transition: none; }
+}
