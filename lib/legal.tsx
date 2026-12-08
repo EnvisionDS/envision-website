@@ -3,7 +3,7 @@
 import type { LegalSection } from "@/components/legal/LegalPage";
 
 const CONTACT = (
-  <div className="legal-card">
+  <div className="card legal__card">
     <p>
       <b>Envision Digital Solutions</b>
     </p>

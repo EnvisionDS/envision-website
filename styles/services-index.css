@@ -10,8 +10,6 @@
 .ix-groups svg, .ix-jump svg, .ix-ghost svg, .ix-chip svg, .ix-how svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- the opening: the four groups as cards to jump to ---------- */
-.ix-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
-.ix-hero h1 { max-width: 13ch; }
 .ix-jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
 .ix-jump-a { display: grid; grid-template-rows: 1fr auto auto; gap: .3rem; min-height: 168px; padding: 1.3rem; border-radius: 22px; text-decoration: none; color: var(--text);
   border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 60%), var(--surface);
@@ -145,7 +143,6 @@
   .ix-how::before { display: none; }
 }
 @media (max-width: 900px) {
-  .ix-hero-grid { grid-template-columns: 1fr; }
   .ix-gh { grid-template-columns: auto minmax(0, 1fr); }
   .ix-gh p { grid-column: 1 / -1; grid-row: auto; max-width: 52ch; }
   .ix-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }

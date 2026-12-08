@@ -1,0 +1,92 @@
+/* Envision: the Privacy Policy and the Terms & Conditions (components/legal/LegalPage.tsx; the wording is in
+   lib/legal.tsx). A numbered contents list sits beside the parts on a wide screen and stays in view while you read; on
+   a narrow one it is a card above them. Built only from the design tokens in styles/tokens.css and the shared building
+   blocks in styles/ui.css (the card, the small label). The page's first screen is styles/page-hero.css.
+
+     <section class="section section--unnumbered legal">
+       <nav class="legal__contents" aria-label="On this page">
+         <p class="tag">On this page</p>
+         <ol> <li><a href="#about">About this policy</a></li> … </ol>       numbered by the stylesheet
+       </nav>
+       <div class="legal__body">
+         <section class="legal__part rv" id="about">
+           <h2><span class="legal__number">01</span>About this policy</h2>
+           … paragraphs, lists and links from lib/legal.tsx; the contact details are a <div class="card legal__card"> …
+         </section>
+       </div>
+     </section> */
+
+.legal { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 6vw, 6rem); }
+
+/* ---- the contents list ---- */
+.legal__contents { position: sticky; top: calc(var(--nav-height) + 2rem); }
+.legal__contents ol { display: grid; margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: legal-contents; }
+.legal__contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-sm) / 1.4 var(--font-sans);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.legal__contents a::before {
+  counter-increment: legal-contents;
+  content: counter(legal-contents, decimal-leading-zero);
+  flex: none;
+  width: 1.5rem;
+  color: var(--color-ink-faint);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.legal__contents a:hover { color: var(--color-ink); }
+.legal__contents a:hover::before { color: var(--color-accent); }
+.legal__contents a:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+
+/* ---- the parts ---- */
+.legal__body { display: grid; gap: clamp(2.5rem, 4vw, 3.25rem); max-width: 70ch; }
+.legal__part { scroll-margin-top: calc(var(--nav-height) + 2rem); }   /* a link from the contents lands clear of the nav bar */
+.legal__part h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  max-width: none;
+  margin: 0 0 1rem;
+  color: var(--color-ink);
+  font: 700 var(--text-2xl) / 1.2 var(--font-sans);
+  letter-spacing: -0.012em;
+}
+.legal__number { flex: none; color: var(--color-accent); font: 500 var(--text-xs) / 1 var(--font-sans); letter-spacing: 0.12em; }
+
+.legal__part p, .legal__part li { max-width: none; margin: 0; color: var(--color-ink-soft); font: 400 var(--text-base) / 1.7 var(--font-sans); }
+.legal__part p + p, .legal__part ul + p, .legal__part p + ul { margin-top: 0.9rem; }
+.legal__part ul { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.legal__part li { position: relative; padding-left: 1.4rem; }
+.legal__part li::before { content: ""; position: absolute; left: 0.1rem; top: 0.7em; width: 6px; height: 6px; border-radius: var(--radius-round); background: var(--color-accent); }
+.legal__part a { color: var(--color-accent); text-underline-offset: 3px; transition: color 0.2s; }
+.legal__part a:hover { color: var(--color-glow); }
+.legal__part a:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+
+/* the contact details, as a card */
+.legal__card { display: grid; gap: 0.2rem; margin-top: 1.1rem; padding: 1.25rem 1.5rem; }
+.legal__part .legal__card p { margin-top: 0; }
+.legal__card b { color: var(--color-ink); font-weight: 500; }
+
+/* one column: the contents list becomes a card above the parts, with rows a full 44px to tap */
+@media (max-width: 959.98px) {
+  .legal { grid-template-columns: minmax(0, 1fr); }
+  .legal__contents {
+    position: static;
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-surface);
+    background: color-mix(in srgb, var(--color-raised) 70%, transparent);
+  }
+  .legal__contents ol { margin-top: 0.5rem; }
+  .legal__contents a { align-items: center; min-height: 2.75rem; padding-block: 0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legal__contents a, .legal__contents a::before, .legal__part a { transition: none; }
+}

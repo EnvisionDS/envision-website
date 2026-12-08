@@ -1,3 +1,5 @@
+import Calls from "@/components/site/Calls";
+import ClosingCall from "@/components/site/ClosingCall";
 import Icon from "@/components/site/Icon";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteNav from "@/components/site/SiteNav";
@@ -7,25 +9,17 @@ import { SERVICE_BY_KEY, type Service } from "@/lib/services";
 import { MORE } from "@/lib/service-more";
 import { SHAPE } from "@/lib/sculpt";
 import { MoreBlock, Stairs } from "./More";
+import "@/styles/ui.css";
+import "@/styles/page-hero.css";
+import "@/styles/icon-frame.css";
 import "@/styles/service-more.css";
 
 const TICK = <path d="M5 12.5l4.5 4.5L19 7.5" />;
 
-export function Ctas({ href }: { href: string }) {
-  return (
-    <div className="ctas">
-      <a className="btn" href={href}>
-        Book a discovery call <span aria-hidden="true">&rarr;</span>
-      </a>
-      <a className="btn ghost" href="tel:+61399693883">
-        Call 03 9969 3883
-      </a>
-    </div>
-  );
-}
-
 // One service's page: the hero with its icon in 3D, an overview, what's included, the steps, services that pair with it,
-// a call to book, and the previous / next service. The content is in lib/services.tsx; the look in styles/service.css.
+// a call to book, and the previous / next service. The content is in lib/services.tsx. The look: the first screen is
+// styles/page-hero.css with styles/icon-frame.css, the closing call is components/site/ClosingCall.tsx, and what is
+// between them is still styles/service.css.
 // Services in the Services menu also have lib/service-more/: their steps become a staircase, with two or three
 // information sections around it (the first before the staircase, the rest after).
 export default function ServicePage({ s }: { s: Service }) {
@@ -42,37 +36,37 @@ export default function ServicePage({ s }: { s: Service }) {
       <SiteNav current="services" within />
 
       <main id="main">
-        <section className="hero">
+        <section className="hero page-hero">
           {/* a ribbon of light in the service's colour (lib/client/grand-scenes.js) */}
           <div className="g-stage" data-scene="ribbon" aria-hidden="true"></div>
           <div className="g-veil left" aria-hidden="true"></div>
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <p className="crumbs">
+          <div className="shell page-hero__grid">
+            <div className="page-hero__copy">
+              <p className="page-hero__crumbs">
                 <a href="/services">Services</a>
                 <span aria-hidden="true">/</span>
                 <span>{group.name}</span>
                 <span aria-hidden="true">/</span>
                 <span>{s.name}</span>
               </p>
-              <p className="vf">
-                <span className="vf-ret" aria-hidden="true">
+              <p className="viewfinder">
+                <span className="viewfinder__reticle" aria-hidden="true">
                   <i></i>
                 </span>
-                <span>{s.kicker}</span>
+                <span className="viewfinder__text">{s.kicker}</span>
               </p>
-              <h1>{s.title}</h1>
-              <p className="lede">{s.lede}</p>
-              <Ctas href={`/contact?service=${s.key}`} />
+              <h1 className="page-hero__title">{s.title}</h1>
+              <p className="lede page-hero__lead">{s.lede}</p>
+              <Calls href={`/contact?service=${s.key}`} className="page-hero__actions" />
             </div>
             {/* the service's icon in 3D, turning slowly on its own (lib/client/icon3d.js), with a card naming the service */}
-            <div className="ph-hero" aria-hidden="true">
-              <div className="ph-frame i3" data-icon3d="">
-                <span className="i3-flat">
+            <div className="icon-frame" aria-hidden="true">
+              <div className="icon-frame__card" data-icon3d="">
+                <span className="icon-frame__flat">
                   <Icon>{s.icon}</Icon>
                 </span>
               </div>
-              <span className="ph-chip">
+              <span className="icon-frame__chip">
                 <i>
                   <Icon hidden={false}>{s.icon}</Icon>
                 </i>
@@ -188,18 +182,7 @@ export default function ServicePage({ s }: { s: Service }) {
           </div>
         </section>
 
-        <section className="cta-band" aria-labelledby="cta-h">
-          <div className="g-stage" data-scene="dust" aria-hidden="true"></div>
-          <div className="wrap cta rv">
-            <p className="label">Next step</p>
-            <h2 id="cta-h">Book a discovery call</h2>
-            <p>{s.ctaText}</p>
-            <Ctas href={`/contact?service=${s.key}`} />
-            <p className="contact-line">
-              Email <span className="sel">hello@envisionds.com.au</span> · Phone <span className="sel">03 9969 3883</span>
-            </p>
-          </div>
-        </section>
+        <ClosingCall text={s.ctaText} href={`/contact?service=${s.key}`} contact />
 
         <nav className="pager wrap" aria-label="More services">
           <a href={prev.href} style={{ "--c": prev.color }}>

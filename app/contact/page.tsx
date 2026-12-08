@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import ContactContent from "@/components/contact/ContactContent";
 import SiteNav from "@/components/site/SiteNav";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
-import "@/lib/fonts/home";
-import "@/styles/service.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import "@/lib/fonts/site";
+import "@/styles/base.css";
 
 export const metadata: Metadata = {
   title: "Contact Envision Digital Solutions",

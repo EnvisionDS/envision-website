@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import { PRIVACY } from "@/lib/legal";
 import "@/lib/fonts/site";
-import "@/styles/service.css";
-import "@/styles/legal.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import "@/styles/base.css";
 
 export const metadata: Metadata = { title: `${PRIVACY.title} | Envision`, description: PRIVACY.description };
 

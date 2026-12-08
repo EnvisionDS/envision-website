@@ -1,7 +1,10 @@
+import Calls from "@/components/site/Calls";
+import ClosingCall from "@/components/site/ClosingCall";
 import Icon from "@/components/site/Icon";
-import { Ctas } from "@/components/services/ServicePage";
 import { GROUPS, MENU_FOOT } from "@/lib/menu";
 import { SERVICE_BY_KEY } from "@/lib/services";
+import "@/styles/ui.css";
+import "@/styles/page-hero.css";
 
 // The Services page (/services, from Services in the nav): every service in the menu, by group, then ways in by goal,
 // services that work well together, how working with us goes, and a call to book. The look is in styles/services-index.css;
@@ -63,7 +66,7 @@ export default function ServicesIndex() {
   return (
     <main id="main">
       {/* the opening: what's here, and the four groups to jump to */}
-      <section className="hero ix-hero">
+      <section className="hero page-hero">
         {/* four rings of light, one per group of services, turning about a core (lib/client/grand-scenes.js) */}
         <div
           className="g-stage"
@@ -72,26 +75,26 @@ export default function ServicesIndex() {
           style={Object.fromEntries(GROUPS.map((g, i) => [`--g${i + 1}`, g.color]))}
         ></div>
         <div className="g-veil left" aria-hidden="true"></div>
-        <div className="wrap ix-hero-grid">
-          <div className="hero-copy">
-            <p className="crumbs">
+        <div className="shell page-hero__grid page-hero__grid--even">
+          <div className="page-hero__copy">
+            <p className="page-hero__crumbs">
               <a href="/" data-home="">
                 Home
               </a>
               <span aria-hidden="true">/</span>
               <span>Services</span>
             </p>
-            <p className="vf">
-              <span className="vf-ret" aria-hidden="true">
+            <p className="viewfinder">
+              <span className="viewfinder__reticle" aria-hidden="true">
                 <i></i>
               </span>
-              <span>Our services</span>
+              <span className="viewfinder__text">Our services</span>
             </p>
-            <h1>Everything we do, in one place</h1>
-            <p className="lede">
+            <h1 className="page-hero__title">Everything we do, in one place</h1>
+            <p className="lede page-hero__lead">
               {`${total} services across websites, marketing, automation and strategy. Take one on its own, or let us put the right few together for you.`}
             </p>
-            <Ctas href="/contact" />
+            <Calls href="/contact" className="page-hero__actions" />
           </div>
           <nav className="ix-jump" aria-label="Service areas">
             {GROUPS.map((g) => (
@@ -310,18 +313,7 @@ export default function ServicesIndex() {
         </div>
       </section>
 
-      <section className="cta-band" aria-labelledby="cta-h">
-        <div className="g-stage" data-scene="dust" aria-hidden="true"></div>
-        <div className="wrap cta rv">
-          <p className="label">Next step</p>
-          <h2 id="cta-h">Book a discovery call</h2>
-          <p>Tell us what you&apos;re working on and we&apos;ll point you to the services that will make the biggest difference first.</p>
-          <Ctas href="/contact" />
-          <p className="contact-line">
-            Email <span className="sel">hello@envisionds.com.au</span> · Phone <span className="sel">03 9969 3883</span>
-          </p>
-        </div>
-      </section>
+      <ClosingCall text="Tell us what you&apos;re working on and we&apos;ll point you to the services that will make the biggest difference first." contact />
     </main>
   );
 }

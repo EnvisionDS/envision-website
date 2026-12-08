@@ -1,8 +1,11 @@
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import ClosingCall from "@/components/site/ClosingCall";
 import Icon from "@/components/site/Icon";
-import { Ctas } from "@/components/services/ServicePage";
 import { GROUPS } from "@/lib/menu";
 import { POSTS, postDate, type Post } from "@/lib/blog";
+import "@/styles/ui.css";
+import "@/styles/page-hero.css";
+import "@/styles/icon-frame.css";
 
 // The blog (/blog) and each post (/blog/<slug>). The posts are in lib/blog.tsx; the look in styles/blog.css; the topic
 // filter on /blog in lib/client/blog.js.
@@ -36,47 +39,38 @@ export function PostCard({ p, big = false }: { p: Post; big?: boolean }) {
   );
 }
 
+// the closing call on the blog and on each post; these pages are too short to number their sections
 function CtaBand() {
-  return (
-    <section className="cta-band" aria-labelledby="cta-h">
-      <div className="g-stage" data-scene="dust" aria-hidden="true"></div>
-      <div className="wrap cta rv">
-        <p className="label">Next step</p>
-        <h2 id="cta-h">Book a discovery call</h2>
-        <p>Tell us what you&apos;re working on and we&apos;ll point you to what will make the biggest difference first.</p>
-        <Ctas href="/contact" />
-      </div>
-    </section>
-  );
+  return <ClosingCall text="Tell us what you&apos;re working on and we&apos;ll point you to what will make the biggest difference first." numbered={false} />;
 }
 
 export function BlogIndex() {
   const [first, ...rest] = POSTS;
   return (
     <main id="main">
-      <section className="hero bl-hero">
+      <section className="hero page-hero">
         <div className="g-stage" data-scene="dust" aria-hidden="true"></div>
         <div className="g-veil left" aria-hidden="true"></div>
-        <div className="wrap hero-grid">
-          <div>
-          <p className="crumbs">
-            <a href="/" data-home="">
-              Home
-            </a>
-            <span aria-hidden="true">/</span>
-            <span>Blogs</span>
-          </p>
-          <p className="vf">
-            <span className="vf-ret" aria-hidden="true">
-              <i></i>
-            </span>
-            <span>The Envision blog</span>
-          </p>
-          <h1>Plain-English guides to growing online</h1>
-          <p className="lede">
-            Practical advice on websites, search, ads and follow-up for local businesses, written the way we&apos;d explain it
-            across the table.
-          </p>
+        <div className="shell page-hero__grid">
+          <div className="page-hero__copy">
+            <p className="page-hero__crumbs">
+              <a href="/" data-home="">
+                Home
+              </a>
+              <span aria-hidden="true">/</span>
+              <span>Blogs</span>
+            </p>
+            <p className="viewfinder">
+              <span className="viewfinder__reticle" aria-hidden="true">
+                <i></i>
+              </span>
+              <span className="viewfinder__text">The Envision blog</span>
+            </p>
+            <h1 className="page-hero__title">Plain-English guides to growing online</h1>
+            <p className="lede page-hero__lead">
+              Practical advice on websites, search, ads and follow-up for local businesses, written the way we&apos;d explain
+              it across the table.
+            </p>
           </div>
           {/* browse by topic: picks which posts show below */}
           <nav className="bl-topics" aria-label="Browse by topic">
@@ -137,12 +131,12 @@ export function BlogPost({ p }: { p: Post }) {
       <div className="bl-progress" aria-hidden="true">
         <i></i>
       </div>
-      <section className="hero bl-hero">
+      <section className="hero page-hero">
         <div className="g-stage" data-scene="dust" aria-hidden="true"></div>
         <div className="g-veil left" aria-hidden="true"></div>
-        <div className="wrap hero-grid">
-          <div className="bl-head">
-            <p className="crumbs">
+        <div className="shell page-hero__grid">
+          <div className="page-hero__copy">
+            <p className="page-hero__crumbs">
               <a href="/" data-home="">
                 Home
               </a>
@@ -151,26 +145,26 @@ export function BlogPost({ p }: { p: Post }) {
               <span aria-hidden="true">/</span>
               <span>{p.topic}</span>
             </p>
-            <p className="vf">
-              <span className="vf-ret" aria-hidden="true">
+            <p className="viewfinder">
+              <span className="viewfinder__reticle" aria-hidden="true">
                 <i></i>
               </span>
-              <span>{p.topic}</span>
+              <span className="viewfinder__text">{p.topic}</span>
             </p>
-            <h1>{p.title}</h1>
-            <p className="lede">{p.excerpt}</p>
-            <p className="bl-meta">
+            <h1 className="page-hero__title page-hero__title--long">{p.title}</h1>
+            <p className="lede page-hero__lead">{p.excerpt}</p>
+            <p className="page-hero__meta">
               <time dateTime={p.date}>{postDate(p.date)}</time> · {p.minutes} min read · The Envision team
             </p>
           </div>
           {/* the cover: the topic's icon in 3D (lib/client/icon3d.js), with a card naming the topic */}
-          <div className="ph-hero bl-cover" aria-hidden="true">
-            <div className="ph-frame i3" data-icon3d="">
-              <span className="i3-flat">
+          <div className="icon-frame" aria-hidden="true">
+            <div className="icon-frame__card" data-icon3d="">
+              <span className="icon-frame__flat">
                 <Icon>{g.icon}</Icon>
               </span>
             </div>
-            <span className="ph-chip">
+            <span className="icon-frame__chip">
               <i>
                 <Icon hidden={false}>{g.icon}</Icon>
               </i>

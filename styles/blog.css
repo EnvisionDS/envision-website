@@ -38,7 +38,6 @@
 :root .bl-ask .btn { justify-content: center; white-space: nowrap; padding: 1rem .9rem; letter-spacing: .1em; font-size: .74rem; }
 .bl-all { color: var(--brand-ink, #5b9be6); text-decoration: none; font: 500 .76rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; }
 .bl-all:hover { text-decoration: underline; text-underline-offset: 4px; }
-.bl-cover .ph-frame { background: radial-gradient(70% 55% at 50% 44%, color-mix(in srgb, var(--c) 22%, transparent), transparent 72%), var(--surface); }
 
 /* the blog's opening: browse by topic */
 .bl-topics { display: grid; gap: .55rem; padding: 1.6rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 75%, transparent);
@@ -55,7 +54,6 @@
 .bl-card[hidden] { display: none; }
 
 /* a post */
-.bl-head .bl-meta { margin-top: 1.4rem; }
 .bl-body { display: block; max-width: 68ch; margin: 0; }
 :root .bl-body > p { max-width: none; font-size: 1.12rem; line-height: 1.8; color: color-mix(in srgb, var(--text) 86%, transparent); margin: 0 0 1.3rem; }
 :root .bl-body > p:first-child { font-size: 1.28rem; color: var(--text); }

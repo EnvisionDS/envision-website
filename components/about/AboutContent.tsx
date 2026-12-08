@@ -4,6 +4,9 @@
 // them: a manifesto that lights word by word, the three disciplines as tall pillars, the three principles, the values
 // wheel (lib/client/about.js), a band of what we do, and the call to book. Everything plays on its own as it arrives.
 
+import "@/styles/ui.css";
+import "@/styles/page-hero.css";
+
 const LIGHT = <path d="M5 12h14M13 6l6 6-6 6" />;
 
 const PILLARS = [
@@ -66,38 +69,38 @@ export default function AboutContent() {
   return (
     <>
       <main id="main" className="ag">
-        {/* the opening, built like every other page's hero (styles/service.css .hero, as on Services): the copy on the
-            left in the site's column, the Envision mark turning in 3D on the right; it fills the first screen */}
-        <section className="hero ag-hero" aria-labelledby="ag-h">
+        {/* the opening, built like every other page's (styles/page-hero.css): the copy on the left in the page's column,
+            the Envision mark turning in 3D on the right; it fills the first screen */}
+        <section className="hero page-hero page-hero--screen" aria-labelledby="ag-h">
           <div className="g-stage" data-scene="mark" aria-hidden="true"></div>
           <div className="g-veil left" aria-hidden="true"></div>
-          <div className="wrap ag-hero-grid">
-            <div className="hero-copy">
-              <p className="crumbs">
+          <div className="shell">
+            <div className="page-hero__copy">
+              <p className="page-hero__crumbs">
                 <a href="/" data-home="">
                   Home
                 </a>
                 <span aria-hidden="true">/</span>
                 <span>About us</span>
               </p>
-              <p className="vf">
-                <span className="vf-ret" aria-hidden="true">
+              <p className="viewfinder">
+                <span className="viewfinder__reticle" aria-hidden="true">
                   <i></i>
                 </span>
-                <span>About Envision</span>
+                <span className="viewfinder__text">About Envision</span>
               </p>
-              <h1 id="ag-h">
-                Digital marketing meets <em>smarter</em> decision-making.
+              <h1 className="page-hero__title" id="ag-h">
+                Digital marketing meets <em className="grad">smarter</em> decision-making.
               </h1>
-              <p className="lede">
+              <p className="lede page-hero__lead">
                 A Melbourne team of strategists, developers and creative thinkers, helping local businesses get found, earn
                 trust and turn interest into real enquiries.
               </p>
-              <div className="ctas">
-                <a className="btn" href="/contact">
+              <div className="page-hero__actions">
+                <a className="button button--large" href="/contact">
                   Book a discovery call <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a className="btn ghost" href="/#work" data-home="">
+                <a className="button button--ghost button--large" href="/#work" data-home="">
                   See our work
                 </a>
               </div>

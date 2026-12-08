@@ -54,14 +54,7 @@ body:has(main.ag) { --bg: #050b16; }
 
 /* ---------- the opening ---------- */
 /* the opening: built like every other page's hero (styles/service.css .hero, as on Services), filling the first screen:
-   the copy in the site's column on the left, the mark in 3D on the right */
-.ag-hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - var(--nav-height)); display: grid; align-items: center; }
-.ag-hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
-.ag-hero { padding-block: clamp(1.2rem, 4.5vh, 3.5rem); }
-:root main.ag .ag-hero h1 { max-width: 9em; font-size: clamp(2.6rem, min(6.4vw, 10.5vh), 5.6rem); }
-.ag-hero .crumbs { margin-bottom: clamp(.8rem, 2.6vh, 1.6rem); }
-.ag-hero h1 .mo-m { white-space: nowrap; }   /* a hyphenated word (decision-making) stays on one line as it rises */
-.ag-hero .lede { max-width: 46ch; }
+   the copy in the site's column on the left, the mark in 3D on the right */   /* a hyphenated word (decision-making) stays on one line as it rises */
 
 /* ---------- the manifesto ---------- */
 .ag-manifesto { padding: clamp(7rem, 18vh, 12rem) 0 clamp(6rem, 14vh, 10rem); }
@@ -205,7 +198,6 @@ body:has(main.ag) { --bg: #050b16; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 960px) {
-  .ag-hero-grid { grid-template-columns: 1fr; }
   .ag-two { grid-template-columns: 1fr; }
   .ag-pillars { flex-direction: column; min-height: 0; }
   .ag-pillar { min-height: 320px; }

@@ -7,9 +7,10 @@
    thing, the part's own rule is the more specific one and wins, whatever order the build puts the stylesheets in.
    Keep new rules here that light.
 
-   Imported by the homepage (app/page.tsx) only. The other pages still load the old stylesheets (home-base.css,
-   home.css, grand-site.css and friends), which carry their own old copy of this base; each page takes this file up
-   instead as it is rebuilt. */
+   Imported by a page once all of it is rebuilt: the homepage, Contact and the legal pages so far. A page that is still
+   partly on the old stylesheets (service.css, grand-site.css and friends) gets its base from them, and takes this file
+   up in their place when the last of it is rebuilt. Its reset is in no cascade layer, so it would override every
+   margin and padding the old stylesheets set: never import it beside them. */
 
 /* ---- the reset: no default margins, sizes include padding and border, pictures never wider than their box ---- */
 * { box-sizing: border-box; margin: 0; padding: 0; }

@@ -1,5 +1,6 @@
-/* Envision: what every homepage section shares (components/home/*.tsx), built only from the design values in
-   styles/tokens.css. Each section's own content keeps its own styles; this is the frame around it.
+/* Envision: what every section of the site shares, on the homepage (components/home/*.tsx) and on every other page,
+   built only from the design values in styles/tokens.css. Each section's own content keeps its own styles; this is the
+   frame around it.
 
      <section class="block section [section--panel | section--finale | section--bleed]" id="…">
        <p class="eyebrow section__label reveal">Our work</p>        the label: the section's number, the words, a short rule
@@ -10,6 +11,21 @@
 
    "block" and "eyebrow" stay on the markup because lib/client/home.js finds what it animates by them (the headings in
    section.block > h2, the paragraphs in section.block > p:not(.eyebrow)). The motion itself is styles/motion.css.
+
+   On the other pages the script is lib/client/service.js, which brings a section's opening in piece by piece when the
+   label, heading and lead sit in a box it knows (.sec-head, or .cta in the closing call), so they keep that box:
+
+     <section class="section" aria-labelledby="in-h">
+       <div class="sec-head rv">
+         <p class="label section__label">What's included</p>
+         <h2 class="section__title" id="in-h">…</h2>
+         <p class="section__lead">…</p>
+       </div>
+       … the section's own content …
+     </section>
+
+   A page numbers its sections' labels (01, 02, …) by itself. A page with only one or two labelled sections is not a
+   walk through numbered steps: give those sections section--unnumbered.
 
    The section's side padding puts its content in the page's column (the same as .shell in styles/ui.css), so it lines up
    with the nav bar's wordmark on the left and its call button on the right at every width. */
@@ -96,9 +112,19 @@
   font: 400 var(--text-lg) / 1.55 var(--font-sans);
 }
 
-.section--finale > .section__label { justify-content: center; }
-.section--finale > .section__title { margin-inline: auto; font-size: var(--text-5xl); line-height: 0.98; }
-.section--finale > .section__lead { margin-inline: auto; }
+.section--finale .section__label { justify-content: center; }
+.section--finale .section__title { margin-inline: auto; font-size: var(--text-5xl); line-height: 0.98; }
+.section--finale .section__lead { margin-inline: auto; }
+
+/* a section whose content is one narrow column down the middle of the page (a list of questions, a row of steps):
+   its label, heading and lead are centred over it. Everything else starts at the left edge of the page's column */
+.section--centred { text-align: center; }
+.section--centred .section__label { justify-content: center; }
+.section--centred .section__title, .section--centred .section__lead { margin-inline: auto; }
+
+/* a section that is not one of a page's numbered steps: its label has no number, and it does not count */
+.section--unnumbered { counter-increment: none; }
+.section--unnumbered .section__label::before { content: none; }
 
 /* the contact pop-up grows out of the button that opened it, and hides that button while it does (lib/client/home.js
    adds .lift) */
