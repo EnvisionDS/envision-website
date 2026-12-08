@@ -24,8 +24,7 @@
      </div>
 
    lib/client/blog.js finds the buttons by "bl-topic-btn" and the cards by ".bl-grid .bl-card": a click marks its button
-   .on (and aria-pressed), and hides the other topics' cards with the hidden attribute. Each button keeps an inline --c
-   for the scripts; nothing here reads it. */
+   .on (and aria-pressed), and hides the other topics' cards with the hidden attribute. */
 
 /* ---- the topic buttons ---- */
 .blog-topics {

@@ -97,9 +97,9 @@ component that owns the part.
 
 Accents come from the tokens. Each service, each of the four service groups and each value on the About page has a
 blue of its own, one of the six tone tokens (`--color-tone…`), named in the data (`lib/services.tsx`, `lib/menu.tsx`)
-and passed to the page as `--c`. Only the 3D pictures read it (a service's icon, sculpture and ribbon, the rings on
-Services, a blog post's icon), and one stylesheet, `styles/values-wheel.css`, where a script lights each value in its
-colour. The scripts read the site's colours through `lib/client/tokens.js`; a scene's own shading colours (a dim end, a
+and passed to the page as `--c` (the four groups reach the rings on Services as `--g1` to `--g4`). Only the 3D
+pictures read it (a service's icon, sculpture and ribbon, the rings, a blog post's icon), and one stylesheet,
+`styles/values-wheel.css`, where a script lights each value in its colour. The scripts read the site's colours through `lib/client/tokens.js`; a scene's own shading colours (a dim end, a
 rim light) stay in its script.
 
 The site's stylesheets are in no cascade layer, so they win over Tailwind's layers (`app/globals.css` names that
@@ -111,13 +111,15 @@ order: theme, base, components, utilities).
 
 1. `scripts/check-colours.cjs`: no colour is typed outside `styles/tokens.css`. It reads every stylesheet (a hex code,
    a colour function such as `rgb()`, or a named colour in a declaration) and the markup and data in `app/`,
-   `components/` and `lib/`. The scripts in `lib/client/` are left out: a 3D scene keeps its own shading colours.
+   `components/` and `lib/`. Two things are left out: the scripts in `lib/client/` (a 3D scene keeps its own shading
+   colours), and a picture written into a stylesheet as a data URL, which cannot read a token.
 2. The typecheck (`tsc --noEmit`).
 3. The production build (`next build`).
 4. `verify.cjs` and `verify-pages.cjs` (below), in a real browser, against the site just built, on a server the script
    starts on a free port and stops afterwards.
 
 Step 4 needs Playwright's Chromium on the machine. Without it the script fails and names the command that installs it.
+The whole run took about three and a half minutes on the machine it was written on.
 
 ### Checking a page (`scripts/remake/`)
 
@@ -125,8 +127,8 @@ Run these from the repo's folder, with the dev server running (`SITE_URL` names 
 `http://localhost:3211`). They use a Playwright that npx has already cached; the repo does not depend on it. No check
 can send the contact form: every request that is not a GET is blocked.
 
-- `verify.cjs`: 30 behaviour checks on the nav bar and the homepage's first screen (the intro, the mega menu, the phone
-  menu, the theme switch, the contact pop-up). Screenshots go to `_proto/shots/`. Like `verify-pages.cjs`, it exits 1
+- `verify.cjs`: 31 behaviour checks on the nav bar and the homepage's first screen (the intro, the mega menu, the phone
+  menu, the theme switch, the contact pop-up; the last is that no script error or failed request turned up). Screenshots go to `_proto/shots/`. Like `verify-pages.cjs`, it exits 1
   when a check fails.
 - `verify-pages.cjs`: 110 behaviour checks on every other page: the first screen (the title rising word by word, the
   3D scene, the 3D icon, its words in line with the wordmark), the reveals as the page scrolls, the closing call, and

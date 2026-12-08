@@ -4,12 +4,16 @@
 //
 // What it reads:
 //   - every stylesheet in styles/ and app/, except styles/tokens.css: a hex code, a colour function (rgb(), hsl(),
-//     oklch() and the like) or a named colour (white, navy) in a declaration's value. color-mix() of tokens,
-//     transparent and currentColor are fine. A mask may say black: there it means "show", not a colour.
-//   - markup and data (.ts and .tsx in app/, components/ and lib/): a hex code or a colour function in the text, and a
-//     named colour given to fill, stroke or color.
-// What it leaves alone: the 3D scenes and other scripts in lib/client/. A scene's own shading (a dim end, a rim light)
-// lives in its script; a site colour there is read from its token (lib/client/tokens.js).
+//     oklch() and the like) or a named colour (white, navy, a system colour such as CanvasText) in a declaration's
+//     value, in capitals or not. color-mix() of tokens, transparent and currentColor are fine. A mask may say black:
+//     there it means "show", not a colour.
+//   - markup and data (.ts and .tsx in app/, components/ and lib/): a hex code or a colour function in the text, a
+//     quoted word that is exactly a named colour ("navy"), and a named colour as a one-off Tailwind value (text-[red]).
+//     System colours are not read here: in markup "mark", "field" and "canvas" are ordinary words.
+// What it leaves alone:
+//   - the 3D scenes and other scripts in lib/client/. A scene's own shading (a dim end, a rim light) lives in its
+//     script; a site colour there is read from its token (lib/client/tokens.js).
+//   - a picture written into a stylesheet as a data URL (url("data:image/svg+xml,…")): it cannot read a token.
 const fs = require('fs'), path = require('path');
 
 const TOKENS = path.join('styles', 'tokens.css');
@@ -27,9 +31,14 @@ const NAMED = ('aliceblue antiquewhite aqua aquamarine azure beige bisque black 
   'palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon ' +
   'sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white ' +
   'whitesmoke yellow yellowgreen').split(' ');
+// the system colours. Read in stylesheets only: in markup "mark", "field" and "canvas" are ordinary words
+const SYSTEM = ('accentcolor accentcolortext activetext buttonborder buttonface buttontext canvas canvastext field fieldtext graytext highlight highlighttext linktext mark marktext ' +
+  'selecteditem selecteditemtext visitedtext').split(' ');
 const HEX = /(?<![&\w])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g;
-const FUNC = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/g;
-const NAME = new RegExp('(?<![\\w-])(?:' + NAMED.join('|') + ')(?![\\w-]|\\s*\\()', 'gi');
+const FUNC = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/gi;
+// in markup, color( is only the colour function when a colour space follows; anything else is a script's own call
+const COLOR_SPACE = /^\s*(?:srgb|srgb-linear|display-p3|a98-rgb|prophoto-rgb|rec2020|xyz|xyz-d50|xyz-d65)\b/i;
+const NAME = new RegExp('(?<![\\w-])(?:' + [...NAMED, ...SYSTEM].join('|') + ')(?![\\w-]|\\s*\\()', 'gi');
 
 const found = [];
 const lineOf = (text, i) => text.slice(0, i).split('\n').length;
@@ -82,8 +91,16 @@ for (const file of ['app', 'components', 'lib'].flatMap((d) => walk(d, ['.ts', '
     if (before === '/' || /^(?:href|id)=["'{]/.test(text.slice(Math.max(0, m.index - 12), m.index).split(/\s/).pop() || '')) continue;   // a link to a place on a page
     report(file, text, m.index, m[0]);
   }
-  for (const m of text.matchAll(FUNC)) if (m[0] !== 'color(') report(file, text, m.index, m[0] + '…)');
-  for (const m of text.matchAll(/(?<![\w-])(?:fill|stroke|color|stopColor|floodColor|backgroundColor|borderColor)\s*[=:]\s*\{?\s*["']([a-zA-Z]+)["']/g)) {
+  for (const m of text.matchAll(FUNC)) {
+    if (m[0].toLowerCase() === 'color(' && !COLOR_SPACE.test(text.slice(m.index + m[0].length))) continue;
+    report(file, text, m.index, m[0] + '…)');
+  }
+  // a quoted word that is exactly a named colour, given as a value: fill="white", color: "navy", "--c": "red"
+  for (const m of text.matchAll(/[=:]\s*\{?\s*["'`]([a-zA-Z]+)["'`]/g)) {
+    if (NAMED.includes(m[1].toLowerCase())) report(file, text, m.index, m[1]);
+  }
+  // a named colour as a one-off Tailwind value: text-[red], bg-[navy]
+  for (const m of text.matchAll(/-\[([a-zA-Z]+)\]/g)) {
     if (NAMED.includes(m[1].toLowerCase())) report(file, text, m.index, m[1]);
   }
 }

@@ -135,8 +135,8 @@ const check = (name, ok, detail = '') => { results.push((ok ? 'PASS  ' : 'FAIL  
   await page.setViewportSize({ width: 820, height: 1100 });
   await go('/', 7500); await page.screenshot({ path: dir + '36-home-820-dark.png' });
 
+  check('no script error and no failed request on any page opened', bad.length === 0, [...new Set(bad)].join(' | '));
   console.log(results.join('\n'));
-  console.log('\nFAILED REQUESTS / PAGE ERRORS (' + bad.length + '):\n' + [...new Set(bad)].join('\n'));
   await browser.close();
   const failed = results.filter((r) => r.startsWith('FAIL')).length;
   console.log(`\nPASS: ${results.length - failed}  FAIL: ${failed}`);

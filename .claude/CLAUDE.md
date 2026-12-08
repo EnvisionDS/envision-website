@@ -42,7 +42,7 @@ Commit locally. The remake lives on the local branch `remake`, in the worktree f
    `styles/` is never put in a cascade layer.
 5. **Wording does not change in remake work.** Not one visible word. Wording changes are their own issues.
 6. **Scripts keep working.** Keep every id, and every class a script in `lib/client/` reads or adds.
-7. **A part is done when** `scripts/remake/verify.cjs` (the nav bar and the homepage's first screen, 30 checks) and
+7. **A part is done when** `scripts/remake/verify.cjs` (the nav bar and the homepage's first screen, 31 checks) and
    `scripts/remake/verify-pages.cjs` (every other page, 110 checks) print 0 FAIL, a `styles-snapshot.cjs` recording
    before and after shows only the changes that were meant (`styles-diff.cjs`), and the typecheck and production build
    pass. `scripts/push-gate.sh` runs the colour check, the typecheck, the build and both sets of checks in one go.
