@@ -1,5 +1,6 @@
-/* Envision: the homepage's common questions (components/home/Faq.tsx): each question opens its answer, and any number
-   can be open at once (plain <details>, no script).
+/* Envision: a list of common questions: each question opens its answer, and any number can be open at once (plain
+   <details>, no script). On the homepage (components/home/Faq.tsx) and on the service pages whose questions are a list
+   (components/services/More.tsx).
 
      <div class="faq">
        <details class="faq__item reveal">
@@ -16,14 +17,13 @@
    The questions share one rhythm with the cards above them (styles/home-posts.css, styles/topics.css): 2.5rem under the
    heading, the question in --text-xl like a card's heading.
 
-   The service pages' list of questions (styles/service-questions.css) is built to the same look.
-
    Built only from the design values in styles/tokens.css. */
 
 .faq {
   margin-top: 2.5rem;
   border-top: 1px solid var(--color-line);
 }
+.sec-head + .faq { margin-top: 0; }   /* a section's heading block (styles/section.css) already leaves that space */
 
 .faq__item { border-bottom: 1px solid var(--color-line); border-radius: var(--radius-surface); }
 

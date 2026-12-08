@@ -2,15 +2,8 @@
    lib/service-more/). Three layouts, so the pages don't all look alike (lib/service-more/index.ts says which page gets
    which):
 
-     a list: each question opens its answer, as on the homepage (styles/faq.css): rows between hairlines across the
-     page's column, the question in --text-xl, a square marker whose plus folds into a minus when the row is open
-       <div class="service-faq rv">
-         <details class="service-faq__item" open>
-           <summary class="service-faq__question"><span>…</span></summary>
-           <p class="service-faq__answer">…</p>
-         </details>
-         …
-       </div>
+     a list: each question opens its answer. It is the homepage's list (.faq, styles/faq.css), not a copy of it, so
+     nothing for it is written here
 
      a conversation: the customer asks (on the right, in the logo's lighter blue), we answer (on the left, on the
      card's surface, beside our initial). The section is centred over it (section--centred)
@@ -41,63 +34,6 @@
    "play" to the conversation as it comes into view, when its bubbles rise in one after another. Only while motion is
    on (html.mo) does a bubble wait unseen for that, so the words are all there without the script. Built only from the
    design tokens in styles/tokens.css. */
-
-/* ---- the list ---- */
-.service-faq {
-  margin: 0;
-  border-top: 1px solid var(--color-line);
-}
-.service-faq__item {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid var(--color-line);
-  border-radius: var(--radius-surface);
-  background: transparent;
-}
-.service-faq__question {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  min-height: 2.75rem;
-  padding: 1.25rem 0;
-  color: var(--color-ink);
-  font: 600 var(--text-xl) / 1.3 var(--font-sans);
-  letter-spacing: -0.01em;
-  list-style: none;
-  cursor: pointer;
-  transition: color 0.25s;
-}
-.service-faq__question::-webkit-details-marker { display: none; }
-.service-faq__question:hover { color: var(--color-glow); }
-.service-faq__question:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
-/* the marker: a square with a plus, the upright bar folding away when open */
-.service-faq__question::after {
-  content: "";
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-control);
-  background:
-    linear-gradient(var(--color-accent), var(--color-accent)) center / 12px 1.5px no-repeat,
-    linear-gradient(var(--color-accent), var(--color-accent)) center / 1.5px 12px no-repeat;
-  transition: background-size 0.3s var(--ease-out), border-color 0.25s, background-color 0.25s;
-}
-.service-faq__question:hover::after { border-color: var(--color-accent); }
-.service-faq__item[open] > .service-faq__question::after {
-  border-color: var(--color-accent);
-  background-color: var(--color-tint);
-  background-size: 12px 1.5px, 1.5px 0;
-}
-.service-faq__answer {
-  max-width: 65ch;
-  margin: 0;
-  padding: 0 0 1.5rem;
-  color: var(--color-ink-soft);
-  font: 400 var(--text-base) / 1.65 var(--font-sans);
-}
 
 /* ---- the conversation ---- */
 .service-chat {
@@ -244,12 +180,11 @@ html.mo .service-chat:not(.play) :is(.service-chat__q, .service-chat__a) { opaci
   .service-chat__q, .service-chat__a { max-width: 92%; }
 }
 @media (max-width: 479.98px) {
-  .service-faq__question { gap: 1rem; }
   .service-tabs__panels { padding: 1.25rem; }
   .service-tabs__question { font-size: var(--text-xl); }
   .service-tabs__answer { font-size: var(--text-base); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .service-faq__question, .service-faq__question::after, .service-chat__q, .service-chat__a, .service-tabs__tab { transition: none; }
+  .service-chat__q, .service-chat__a, .service-tabs__tab { transition: none; }
   .service-tabs__panel:not([hidden]) { animation: none; }
 }

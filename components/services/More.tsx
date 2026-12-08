@@ -5,6 +5,7 @@ import "@/styles/section.css";
 import "@/styles/motion.css";
 import "@/styles/stairs.css";
 import "@/styles/service-cards.css";
+import "@/styles/faq.css";
 import "@/styles/service-questions.css";
 import "@/styles/service-compare.css";
 import "@/styles/service-checklist.css";
@@ -190,17 +191,17 @@ export function MoreBlock({ s, n }: { s: MoreSection; n: number }) {
             </div>
           </div>
         </>);
-    // each question opens its answer, as in the homepage's common questions
+    // each question opens its answer: the same list as the homepage's common questions (styles/faq.css)
     return frame(id, s, false,
       <>
         <Head s={s} id={id} />
-        <div className="service-faq rv">
+        <div className="faq rv">
           {s.items.map((it, i) => (
-            <details className="service-faq__item" key={it.q} open={i === 0}>
-              <summary className="service-faq__question">
+            <details className="faq__item" key={it.q} open={i === 0}>
+              <summary className="faq__question">
                 <span>{it.q}</span>
               </summary>
-              <p className="service-faq__answer">{it.a}</p>
+              <p className="faq__answer">{it.a}</p>
             </details>
           ))}
         </div>
