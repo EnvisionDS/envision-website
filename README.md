@@ -1,8 +1,10 @@
 # Envision Digital Solutions website
 
 Next.js 16 (App Router, Turbopack) with React, TypeScript and Tailwind CSS v4, the same stack as the live site at
-envisiondigitalsolutions.com.au. The font (Sora) is stored with the site through Fontsource (`lib/fonts/site.ts`), so
-the build fetches nothing from Google; Vercel Analytics is in the root layout.
+envisiondigitalsolutions.com.au. The font (Sora) is stored with the site: `next/font/local` serves the files Fontsource
+ships (`lib/fonts/site.ts`), so the build fetches nothing from Google, and `app/layout.tsx` sets it once for every
+page. Until it arrives, text is drawn in a fallback face sized to take the same space (`lib/fonts/sora-fallback.css`),
+so it barely moves when the font lands. Vercel Analytics is in the root layout.
 
 ```bash
 npm install
@@ -41,7 +43,7 @@ component that owns the part.
   page through `app/globals.css`, and available as Tailwind utilities too.
 - `styles/base.css`: the page's base: the reset, the page's ground, ink and type, bold headings, the default focus
   ring, the skip link, the backdrop behind the whole page and the containers the 3D scenes draw into. Imported by every
-  page's file under `app/`, beside the font. Its reset (`* { margin: 0; padding: 0 }`) is in no cascade layer, so a
+  page's file under `app/`. Its reset (`* { margin: 0; padding: 0 }`) is in no cascade layer, so a
   Tailwind spacing utility does not override it: spacing is written in each part's stylesheet.
 - `styles/ui.css`: the shared building blocks: the page column (`.shell`), the button (`.button`), the card (`.card`,
   with `--link` and `--lit`), the small label inside a part (`.tag`), the light inside a card that follows the cursor
@@ -52,9 +54,13 @@ component that owns the part.
   and the lead (`.section__lead`). On the homepage the `block` and `eyebrow` classes stay on the markup because
   `lib/client/home.js` finds what it animates by them; on the other pages the label, heading and lead sit in a
   `.sec-head` box, which `lib/client/service.js` brings in piece by piece.
-- `styles/motion.css`: things rising into view and headings rising word by word, for both scripts' class names.
+- `styles/motion.css`: things rising into view and headings rising word by word, for both scripts' class names. On a
+  slow load, where the first screen has already been showing for a second when the script starts, the script leaves
+  it in place (`.mo-now`) rather than hiding it and raising it again.
 - `components/site/SiteNav.tsx`, `styles/site-nav.css`, `lib/client/nav.js`: the nav bar, the same one on every page,
-  with the Services panel (the mega menu), the phone menu and the light/dark switch.
+  with the Services panel (the mega menu), the phone menu and the light/dark switch. `nav.js` also exports
+  `followScroll`, the one pass per frame that everything following the scroll shares (the bar's own parts and the
+  homepage's): every part reads layout first, then every part writes.
 - `components/site/Footer.tsx`, `styles/site-footer.css`: the footer, the same one on every page.
 - `components/site/Torch.tsx`, `styles/torch.css`: the soft light that follows the cursor (`<Torch home />` on the
   homepage, `<Torch />` elsewhere).
@@ -159,4 +165,11 @@ New work uses the design tokens by name and never a raw colour or size.
 - `lib/client/grand-scenes.js`: the three.js scenes behind the openings (the sea on the homepage, the rings on
   Services, a ribbon on each service, light converging on Contact, dust on the legal pages and the calls to book, the
   mark and Melbourne on About). A stage is any element with `data-scene="<name>"`.
+- `lib/client/rest.js`: whether anyone is using the page. A loop that draws on its own (a 3D scene, the homepage's
+  hero lens) draws every frame while a visitor scrolls, moves the pointer, touches or types, and about 30 times a
+  second once the page has been left alone for a moment.
+- `lib/client/globe.js`, `lib/client/globe-land.bin`, `scripts/globe-land.cjs`: the globe on About. Which points are
+  land comes from two masks worked out ahead of time and stored in `globe-land.bin`. `node scripts/globe-land.cjs`
+  makes that file again from `world-atlas` and `topojson-client`, which are dev dependencies used only by that
+  script; run it only if those packages change or the globe needs other masks.
 - `public/img/`: photos.
