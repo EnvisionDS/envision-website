@@ -41,6 +41,13 @@ uses only these; its old rules are taken out of the old stylesheets in the same 
   `--bleed`), the numbered label (`.section__label`), the heading (`.section__title`) and the lead (`.section__lead`).
   The `block` and `eyebrow` classes stay on the markup because `lib/client/home.js` finds what it animates by them.
 - `styles/motion.css`: the reveal and word-by-word motion the homepage sections share.
+- What is inside each homepage section, one stylesheet each, imported by the section's component in
+  `components/home/`: `styles/who.css` (Who we are), `styles/promise.css` (Our promise), `styles/finder.css` (the
+  Finder), `styles/our-work.css` (Our work and the reviews), `styles/case-window.css` (the case-study window that
+  opens from a project card), `styles/home-posts.css` (From the blog), `styles/topics.css` (Before you get in touch),
+  `styles/faq.css` (Common questions) and `styles/contact-section.css` (the closing section).
+- `styles/contact-form.css`: the contact frame and its form, used by the contact pop-up
+  (`components/home/ContactModal.tsx`) and by the `/contact` page (`components/contact/ContactContent.tsx`).
 - `components/site/Footer.tsx`, `styles/site-footer.css`: the footer, the same one on every page.
 - `components/site/Torch.tsx`, `styles/torch.css`: the soft light that follows the cursor (`<Torch home />` on the
   homepage, `<Torch />` elsewhere).
@@ -68,11 +75,13 @@ Run these from the repo's folder, with the dev server running (`SITE_URL` names 
 - `verify.cjs`: 30 behaviour checks on the nav bar and the hero (the intro, the mega menu, the phone menu, the theme
   switch, the contact pop-up). Screenshots go to `_proto/shots/`.
 
-Rebuilt so far: the nav bar, the hero section, what every homepage section shares (frame, label, heading, lead,
-motion), the footer, the intro, the back-to-top button and the torch. Still on the old stylesheets: what is inside each
-homepage section (Who we are, Our promise, the Finder, Our work and its case-study window, the blog and topics lists,
-the FAQ, the contact cards and pop-up) and every other page's content. New work uses the design tokens by name and
-never a raw colour or size.
+Rebuilt so far: the nav bar, the footer, the torch, the whole homepage (the intro, the hero section, every section and
+what is inside it, the case-study window, the back-to-top button) and the contact frame with its form (the pop-up and
+the `/contact` page). Still on the old stylesheets: the content of the Services pages, About, the blog and the legal
+pages. The homepage still loads `home.css`, `home-light.css` and `grand-site.css`. What is left in them is the base
+rules (page, headings, links) and rules for markup that is on other pages or no longer on the homepage; clearing them
+out and deleting the files is the remake's last step. New work uses the design tokens by name and never a raw colour
+or size.
 
 ## Where things live
 
