@@ -105,13 +105,16 @@
   font: 400 var(--text-sm) / 1.5 var(--font-sans);
 }
 
-/* one column: the picture goes under the words, and the scene dims behind them */
+/* one column: the picture goes under the words, and the scene dims behind them. The veil keeps some of the ground all
+   the way up, because the first lines (where the page sits in the site, the label) now lie over the scene too */
 @media (max-width: 959.98px) {
   .page-hero__grid, .page-hero__grid--even { grid-template-columns: minmax(0, 1fr); }
   .page-hero > .g-stage { opacity: 0.55; }
   .page-hero > .g-veil {
-    background: linear-gradient(0deg, color-mix(in srgb, var(--color-ground) 85%, transparent) 10%, color-mix(in srgb, var(--color-ground) 55%, transparent) 60%, transparent 90%);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--color-ground) 85%, transparent) 10%, color-mix(in srgb, var(--color-ground) 55%, transparent) 60%, color-mix(in srgb, var(--color-ground) 35%, transparent) 100%);
   }
+  /* About's mark is one dense shape, and on a narrow screen it sits right behind those first lines: fainter still */
+  .page-hero > .g-stage[data-scene="mark"] { opacity: 0.3; }
 }
 @media (max-width: 479.98px) {
   .page-hero__lead { font-size: var(--text-base); }
