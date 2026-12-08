@@ -30,8 +30,8 @@
    lib/client/home.js runs it: it builds each service on the ring (.fd-star > .halo, .win-ring, .dot, .lbl, and a .beam
    from the centre), sets how lit each one is (--v, from the answers given; --h, from the answer being pointed at),
    marks the result's service .win and the two that pair with it .pair, adds .done to the section at the end, and moves
-   the pointer's light (--x, --y) on the answers and inside the ring. It also sets a colour per service (--c, --pc);
-   the ring takes its colours from the tokens instead, so it matches both themes. */
+   the pointer's light (--x, --y) on the answers and inside the ring. The ring takes its colours from the tokens, so
+   it matches both themes. */
 
 #finder { overflow: clip; }
 

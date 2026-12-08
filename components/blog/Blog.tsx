@@ -95,7 +95,7 @@ export function BlogIndex() {
               <i>{POSTS.length}</i>
             </button>
             {TOPICS.filter((x) => x.n > 0).map((x) => (
-              <button type="button" className="bl-topic-btn blog-topics__button" data-filter={x.t} aria-pressed="false" style={{ "--c": x.g.color }} key={x.t}>
+              <button type="button" className="bl-topic-btn blog-topics__button" data-filter={x.t} aria-pressed="false" key={x.t}>
                 <span className="blog-topics__icon" aria-hidden="true">
                   <Icon>{x.g.icon}</Icon>
                 </span>

@@ -170,7 +170,7 @@ export default function ServicePage({ s }: { s: Service }) {
             {s.pairs.map((p) => {
               const t = SERVICE_BY_KEY[p.key];
               return (
-                <a className="service-pairs__card card card--link beam" href={t.href} style={{ "--c": t.color }} key={p.key}>
+                <a className="service-pairs__card card card--link beam" href={t.href} key={p.key}>
                   <span className="service-pairs__icon" aria-hidden="true">
                     <Icon hidden={false}>{p.icon}</Icon>
                   </span>
@@ -189,11 +189,11 @@ export default function ServicePage({ s }: { s: Service }) {
         <ClosingCall text={s.ctaText} href={`/contact?service=${s.key}`} contact />
 
         <nav className="service-pager" aria-label="More services">
-          <a className="service-pager__link card card--link" href={prev.href} style={{ "--c": prev.color }}>
+          <a className="service-pager__link card card--link" href={prev.href}>
             <small className="tag service-pager__label">Previous service</small>
             <span className="service-pager__name">{`\u2190 ${prev.name}`}</span>
           </a>
-          <a className="service-pager__link service-pager__link--next card card--link" href={next.href} style={{ "--c": next.color }}>
+          <a className="service-pager__link service-pager__link--next card card--link" href={next.href}>
             <small className="tag service-pager__label">Next service</small>
             <span className="service-pager__name">{`${next.name} \u2192`}</span>
           </a>

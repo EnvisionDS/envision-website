@@ -70,7 +70,7 @@ const HOW: { title: string; text: string }[] = [
 function Chip({ k }: { k: string }) {
   const s = SERVICE_BY_KEY[k];
   return (
-    <a className="service-chip" href={s.href} style={{ "--c": s.color }}>
+    <a className="service-chip" href={s.href}>
       <Icon>{s.icon}</Icon>
       <span className="service-chip__name">{s.name}</span>
       <span className="service-chip__go" aria-hidden="true">
@@ -117,7 +117,7 @@ export default function ServicesIndex() {
           {/* the four areas (styles/service-areas.css); lib/client/services-index.js turns them into the bar below */}
           <nav className="ix-jump service-areas" aria-label="Service areas">
             {GROUPS.map((g) => (
-              <a href={`#${g.id}`} className="ix-jump-a service-areas__card card card--link beam" style={{ "--c": g.color }} key={g.id}>
+              <a href={`#${g.id}`} className="ix-jump-a service-areas__card card card--link beam" key={g.id}>
                 <span className="service-areas__icon">
                   <Icon>{g.icon}</Icon>
                 </span>
@@ -137,7 +137,7 @@ export default function ServicesIndex() {
         <div className="ix-bar service-bar" id="ixBar">
           <div className="shell service-bar__row">
             {GROUPS.map((g) => (
-              <a className="service-bar__link" href={`#${g.id}`} style={{ "--c": g.color }} key={g.id}>
+              <a className="service-bar__link" href={`#${g.id}`} key={g.id}>
                 <Icon>{g.icon}</Icon>
                 <span>{g.name}</span>
               </a>
@@ -148,7 +148,7 @@ export default function ServicesIndex() {
         {/* each group (styles/service-groups.css): its count, icon and name with a line drawing in under them, then its
             services as a bento, the first one larger (on the left, then the right, group by group) */}
         {GROUPS.map((g, gi) => (
-          <section className="section section--unnumbered service-group" id={g.id} style={{ "--c": g.color }} aria-labelledby={`${g.id}-h`} key={g.id}>
+          <section className="section section--unnumbered service-group" id={g.id} aria-labelledby={`${g.id}-h`} key={g.id}>
             <header className="sec-head rv service-group__head">
               <span className="label section__label service-group__count">
                 {pad(gi + 1)}
@@ -216,7 +216,7 @@ export default function ServicesIndex() {
                 <p className="service-story__text">Each area does its own job. Scroll on to see what each one brings, and how they work together.</p>
               </li>
               {GROUPS.map((g, i) => (
-                <li className="service-story__step ix-step" style={{ "--c": g.color }} key={g.id}>
+                <li className="service-story__step ix-step" key={g.id}>
                   <p className="label section__label service-story__label service-story__count">
                     {pad(i + 1)}
                     <span>{` / ${pad(GROUPS.length)}`}</span>
