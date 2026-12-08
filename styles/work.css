@@ -199,10 +199,6 @@ html.cw-on, html.cw-on body { overflow: hidden; }
 }
 html[data-theme="light"] .proj .tag { color: #1561ad; }
 
-/* the back-to-top button: its progress ring in the logo's blue */
-:root .to-top .tt-track { stroke: rgba(91, 155, 230, .25); }
-:root .to-top .tt-fill { stroke: #5b9be6; filter: drop-shadow(0 0 4px rgba(21, 97, 173, .6)); }
-:root .to-top:hover { box-shadow: 0 0 0 6px rgba(21, 97, 173, .14), 0 0 26px rgba(21, 97, 173, .45); }
 
 /* a case study's measured results (lib/work.tsx `results`): the month, where the figures come from, and each figure with
    how it changed on the month before */

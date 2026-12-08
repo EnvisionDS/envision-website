@@ -170,11 +170,6 @@ a { color: inherit; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2rem 2.6rem; font-size: .88rem; color: var(--faint); border-top: 1px solid var(--line); }
 .foot a { color: var(--muted); }
 
-/* the torch: a soft light that follows the cursor (not on touch screens) */
-.torch { position: fixed; inset: 0; pointer-events: none; z-index: 30; mix-blend-mode: screen; opacity: 0; transition: opacity .5s;
-         background: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), rgba(143, 211, 244,.14), transparent 70%); }
-.torch.on { opacity: 1; }
-:root[data-theme="light"] .torch { mix-blend-mode: multiply; background: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), rgba(21, 97, 173,.08), transparent 70%); }
 
 /* reveal on scroll (only for things that start below the first screen) */
 .rv.pre { opacity: 0; }

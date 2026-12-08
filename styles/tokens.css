@@ -26,6 +26,10 @@
   --color-glow: #8fd3f4;                         /* the logo's ice blue: what is lit, current or focused */
   --color-glass: rgba(5, 11, 22, 0.74);          /* the ground, see-through: the nav bar once the page has scrolled */
   --color-hover: rgba(234, 243, 250, 0.07);      /* the wash behind a hovered row or icon button */
+  /* the night: what stays dark in both themes. The homepage's opening plays in the dark even in light mode */
+  --color-night: #050b16;                        /* the dark room */
+  --color-night-ink: #eaf3fa;                    /* words in the dark room */
+  --color-night-glow: #8fd3f4;                   /* what is lit in the dark room: the ice blue */
 
   /* ---- type: Sora for everything, in nine sizes ---- */
   --font-*: initial;
@@ -81,5 +85,8 @@
   --color-glow: #2275cc;
   --color-glass: rgba(243, 246, 250, 0.8);
   --color-hover: rgba(15, 29, 48, 0.06);
+  --color-night: #050b16;                        /* the night stays dark in light mode too */
+  --color-night-ink: #eaf3fa;
+  --color-night-glow: #8fd3f4;
   --shadow-panel: 0 28px 60px -28px rgba(15, 29, 48, 0.28);
 }

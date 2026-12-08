@@ -302,30 +302,8 @@
   #contact .pill { margin-top: 1.8rem; justify-self: auto; }
   .email { margin-top: 1.6rem; font-family: "Sora", sans-serif; font-size: 1.15rem; }
   .email a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent-2); }
-  footer { padding: 3.5rem 6vw 2rem; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); max-width: 1200px; margin: 0 auto; }
-  .fcols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
-  @media (max-width: 860px) { .fcols { grid-template-columns: 1fr 1fr; } }
-  .fcols h4 { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text); margin-bottom: .9rem; }
-  .fcols ul { list-style: none; display: grid; gap: .45rem; }
-  footer a { color: var(--muted); text-decoration: none; } footer a:hover { color: var(--text); }
-  .fbrand { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--text); margin-bottom: .5rem; }
-  .fline { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .8rem; }
-  .fline a { margin-left: 1rem; }
 
 
-  /* ---------- THE TORCH: the cursor is a light ----------
-     Two full-screen layers follow the cursor (via the --mx/--my variables set by JS):
-       .torch-glow  a soft blue light that brightens whatever it passes over (mix-blend-mode: screen)
-       .torch-grid  a faint dot grid that is only VISIBLE inside the beam — the "seeing what's hidden" idea.
-     Both ignore the mouse (pointer-events: none) so nothing underneath changes behaviour. */
-  #torch { position: fixed; inset: 0; z-index: 4; pointer-events: none; --mx: -1000px; --my: -1000px; transition: opacity .6s ease; }
-  .torch-glow { position: absolute; inset: 0; mix-blend-mode: screen;
-    background: radial-gradient(circle 230px at var(--mx) var(--my), rgba(143, 211, 244,.22), rgba(143, 211, 244,.08) 45%, transparent 70%); }
-  .torch-grid { position: absolute; inset: 0; opacity: .9;
-    background: radial-gradient(circle, rgba(221, 233, 244,.55) 1px, transparent 1.4px) 0 0 / 22px 22px;
-    -webkit-mask-image: radial-gradient(circle 180px at var(--mx) var(--my), #000 0, rgba(0, 0, 0,.35) 50%, transparent 100%);
-            mask-image: radial-gradient(circle 180px at var(--mx) var(--my), #000 0, rgba(0, 0, 0,.35) 50%, transparent 100%); }
-  @media (hover: none), (prefers-reduced-motion: reduce) { #torch { display: none; } }   /* no torch on touch screens */
 
 
 
@@ -380,32 +358,6 @@
   @keyframes moLabel { from { opacity: 0; translate: 0 18px; letter-spacing: .6em; filter: blur(4px); } }
   @media (prefers-reduced-motion: reduce) { .reveal:not(.visible) { opacity: 1; } .reveal.visible { animation: none; } html { scroll-behavior: auto; } }
 
-  /* ---------- LAYER 0: INTRO SCREEN (v150: the logo becomes the word) ----------
-     The Envision mark builds itself in the dark: the blue disc rises, its eight arms grow out from the centre and a
-     ring lands on the end of each one. The mark turns into place, then lets go: the disc and arms fold away and the
-     eight rings fly out to the eight letters of "envision", each ring turning into its letter as it lands. Then the
-     word docks onto the nav logo. The script drives the motion; these rules only set up the pieces. */
-  #intro { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; }
-  #intro.gone { display: none; }
-  #introBg { position: absolute; inset: 0; background: var(--bg); transition: opacity .8s ease; }
-  #intro.unveil #introBg { opacity: 0; }
-  #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-           --introfs: max(calc(clamp(3.5rem, 14vw, 11rem) - 100px), 2.2rem); --marksz: min(44vmin, 240px); }
-  #introWord { font-family: "Sora", sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: var(--introfs); line-height: 1; display: flex; position: relative; transform-origin: top left; will-change: transform; }
-  #introWord span { display: inline-block; }
-  #introWord.dock { transition: transform .85s cubic-bezier(.65,0,.25,1), color .55s ease .25s; }
-  /* the room is dark for the intro in both themes (light mode brightens as the backdrop fades away) */
-  @media (prefers-reduced-motion: no-preference) { #intro:not(.mark-still) #introBg { background: #050b16; } }
-  #intro.mark-on:not(.docking) #introWord { color: #eaf3fa; }
-  #intro.mark-on #introWord span { opacity: 0; }          /* each letter appears as its ring lands */
-  /* the mark, centred on the word: the same drawing as favicon.svg, with each ring as its own element so it can fly */
-  #introMark { position: absolute; left: 50%; top: 50%; width: var(--marksz); height: var(--marksz); margin: calc(var(--marksz) / -2) 0 0 calc(var(--marksz) / -2); }
-  #introMark svg, #introMark .spin { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  #introMark .glow { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(closest-side, rgba(91, 155, 230,.22), rgba(21, 97, 173,.07) 55%, transparent); }
-  /* the rings are ice blue with a soft glow, like the lit-up parts of the page */
-  .intro-ring { position: absolute; border-radius: 50%; border: 0 solid #8fd3f4; box-sizing: border-box;
-                box-shadow: 0 0 calc(var(--marksz) * .03) rgba(143, 211, 244,.4); }
-  @media (prefers-reduced-motion: reduce) { #introWord.dock { transition: none; } }
 
 
   /* ---------- POLISH (v111): mobile menu, hero proof line, keyboard focus, skip link ---------- */
@@ -479,7 +431,6 @@
      A hidden map of Melbourne (streets, the river, suburbs, businesses) sits behind the copy. You only see the parts
      your beam touches, and they glow for a moment after it moves on. Five "opportunities" are hidden in the map:
      hold the beam on one and it is found. Click (or tap) to send a pulse that lights everything for a second. */
-  #torch.off { opacity: 0; }
 
   /* a dark halo behind the copy, so the lit map never fights the words */
   /* the headline is read by torchlight (v140): every letter starts unseen, a soft light travels across the line, and each
@@ -617,19 +568,6 @@
   /* the light switch: the new theme spreads out from the button like a light being switched on */
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-  /* back to top */
-  .to-top { position: fixed; right: max(18px, 2.2vw); bottom: max(18px, 3vh); z-index: 6; width: 52px; height: 52px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
-            background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--text); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .4s, transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .3s; --p: 0; }
-  .to-top.on { opacity: 1; transform: none; pointer-events: auto; }
-  .to-top svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
-  .to-top .tt-track { fill: none; stroke: rgba(143, 211, 244,.22); stroke-width: 1.5; }
-  .to-top .tt-fill { fill: none; stroke: #8fd3f4; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p) * 100);
-                     filter: drop-shadow(0 0 4px rgba(143, 211, 244,.8)); transition: stroke-dashoffset .15s linear; }
-  .to-top .tt-arrow { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); transform-origin: 24px 24px; transition: transform .3s; }
-  .to-top:hover { box-shadow: 0 0 0 6px rgba(143, 211, 244,.10), 0 0 26px rgba(143, 211, 244,.35); }
-  .to-top:hover .tt-arrow { transform: rotate(90deg) translateX(-2px); }
-  @media (prefers-reduced-motion: reduce) { .to-top, .to-top .tt-fill { transition: none; } }
 
   /* ---------- HERO LABEL (v122): a camera viewfinder. Corner brackets close in to "focus" on the words,
      a small reticle pulses, and a band of light sweeps across the text once (and again on hover). ---------- */
@@ -779,6 +717,4 @@
 .arrive { animation: arrive .4s ease-out; }
 @keyframes arrive { from { opacity: .15; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .arrive { animation: none; } }
-/* arriving on a link to a section, or back from another page: the opening is hidden before the first paint (app/page.tsx) */
-html[data-skip-intro] #intro { display: none; }
 }

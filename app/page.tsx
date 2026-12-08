@@ -14,6 +14,7 @@
 import type { Metadata } from "next";
 import Intro from "@/components/home/Intro";
 import SiteNav from "@/components/site/SiteNav";
+import Torch from "@/components/site/Torch";
 import CaseWindow from "@/components/home/CaseWindow";
 import ContactModal from "@/components/home/ContactModal";
 import Hero from "@/components/home/Hero";
@@ -54,10 +55,7 @@ export default function Home() {
     <>
       <script dangerouslySetInnerHTML={{ __html: SKIP_INTRO }} />
       <Intro />
-      <div id="torch" aria-hidden="true">
-        <div className="torch-glow"></div>
-        <div className="torch-grid"></div>
-      </div>
+      <Torch home />
       <a className="skip" href="#who">
         Skip to content
       </a>
