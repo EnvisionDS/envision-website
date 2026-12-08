@@ -151,3 +151,9 @@
   .who-more, .who-more span { transition: none; }
   .wa-dots { display: none; }
 }
+/* without the scroll the three steps stand one under another and fill the screen. On a narrow screen the scene would
+   then lie behind their words, so it gets the top of the section to itself and the steps start under it */
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .wa-pin > .wa-stage { top: calc(var(--nav-height) + 3.5rem); bottom: auto; height: 40svh; }
+  .wa-steps { margin-top: 26svh; }
+}
