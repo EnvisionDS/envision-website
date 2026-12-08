@@ -147,12 +147,8 @@
 .service-ticks--plain .service-ticks__item:first-child { border-top: 0; padding-top: 0; }
 .service-ticks--plain .service-ticks__item:last-child { padding-bottom: 0; }
 
-/* ---- the two cards that stand out: who it is best for, and a free offer. The card, edged in the lighter blue and lit
-   softly with the logo blue from its top left corner, the way a panel section is lit from the top ---- */
-.service-fit, .service-snap {
-  border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
-  background-image: radial-gradient(90% 140% at 0% 0%, var(--color-tint), transparent 75%);
-}
+/* ---- the two cards that stand out: who it is best for, and a free offer. Both are the lit card (.card--lit in
+   styles/ui.css); what is inside each is below ---- */
 
 /* best for: the label in the first column, the sentence across the other two, in line with the cards above */
 .service-fit {

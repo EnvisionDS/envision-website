@@ -2086,7 +2086,7 @@ export const SERVICES: Service[] = [
             </ul>
           </div>
         </div>
-        <div className="service-snap card beam rv">
+        <div className="service-snap card card--lit beam rv">
           <div className="service-snap__copy">
             <p className="tag service-snap__label">Free offer · No cost, no obligation</p>
             <h3 className="service-snap__title">Get a free Location Strategy snapshot for your area.</h3>

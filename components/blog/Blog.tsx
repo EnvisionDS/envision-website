@@ -35,7 +35,7 @@ const ARROW = (
 // written and how long it takes to read. "bl-card" (and "bl-grid" on the grid) is how lib/client/blog.js finds it.
 export function PostCard({ p, big = false }: { p: Post; big?: boolean }) {
   return (
-    <a className={`bl-card home-posts__card card card--link beam rv${big ? " blog-cards__card--big" : ""}`} href={`/blog/${p.slug}`} data-topic={p.topic}>
+    <a className={`bl-card home-posts__card card card--link beam rv${big ? " card--lit blog-cards__card--big" : ""}`} href={`/blog/${p.slug}`} data-topic={p.topic}>
       <span className="home-posts__topic tag">{p.topic}</span>
       <h3 className="home-posts__title">{p.title}</h3>
       <p className="home-posts__excerpt">{p.excerpt}</p>

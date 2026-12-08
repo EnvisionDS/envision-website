@@ -238,7 +238,7 @@ export default function AboutContent() {
                 </span>
                 <span className="viewfinder__text">About Envision</span>
               </p>
-              <h1 className="page-hero__title" id="ag-h">
+              <h1 className="page-hero__title page-hero__title--long" id="ag-h">
                 Digital marketing meets <em className="grad">smarter</em> decision-making.
               </h1>
               <p className="lede page-hero__lead">

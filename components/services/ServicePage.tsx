@@ -120,7 +120,7 @@ export default function ServicePage({ s }: { s: Service }) {
               );
             })}
           </ul>
-          <div className="service-fit card beam rv">
+          <div className="service-fit card card--lit beam rv">
             <p className="tag service-fit__label">Best for</p>
             <p className="fit-t service-fit__text">{s.bestFor}</p>
           </div>

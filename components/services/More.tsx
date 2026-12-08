@@ -137,7 +137,7 @@ export function MoreBlock({ s, n }: { s: MoreSection; n: number }) {
         <Head s={s} id={id} />
         <div className={`service-cards${s.layout === "bento" ? " service-cards--bento" : ""}${four} rv`}>
           {s.items.map((it, i) => (
-            <article className="service-cards__card card beam" key={it.title}>
+            <article className={`service-cards__card card${s.layout === "bento" && i === 0 ? " card--lit" : ""} beam`} key={it.title}>
               <span className="service-cards__num">{nn(i)}</span>
               <h3 className="service-cards__title">{it.title}</h3>
               <p className="service-cards__text">{it.text}</p>

@@ -88,12 +88,8 @@
 /* the arrow in "Read the article" is a drawn one, the size of the words */
 .blog-cards .home-posts__go svg { display: block; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* the newest post: the same card, larger, lit softly from its top left corner */
+/* the newest post: the same card, larger, and the lit card (.card--lit in styles/ui.css) */
 .home-posts__card.blog-cards__card--big { grid-column: 1 / -1; padding: clamp(1.75rem, 4vw, 3rem); }
-.home-posts__card.blog-cards__card--big,
-.home-posts__card.blog-cards__card--big:hover {
-  background-image: radial-gradient(80% 90% at 0% 0%, var(--color-tint), transparent 65%);
-}
 .blog-cards__card--big .home-posts__title { max-width: 22ch; margin-bottom: 1rem; font-size: var(--text-3xl); font-weight: 700; line-height: 1.12; }
 .blog-cards__card--big .home-posts__excerpt { max-width: 60ch; font-size: var(--text-lg); }
 

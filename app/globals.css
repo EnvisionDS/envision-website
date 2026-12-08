@@ -2,10 +2,9 @@
    (styles/) set the look of every element, and the reset would change spacing and type across the pages. Tailwind's
    utility classes are there for new work.
 
-   The order below decides who wins when two rules set the same thing, last named first. The old stylesheets all sit in
-   "legacy", so a Tailwind utility beats them; the remake's own stylesheets (styles/tokens.css, ui.css, site-nav.css,
-   hero.css) are in no layer at all, which beats every layer. A rebuilt part of the site therefore always wins over an
-   old rule, however specific that old rule's selector is. */
+   The order below decides who wins when two rules set the same thing, last named first. The site's own stylesheets
+   (styles/) are in no layer at all, which beats every layer, a Tailwind utility included. "legacy" held the old
+   stylesheets while the site was rebuilt part by part; they are gone, and the layer is empty. */
 @layer theme, base, legacy, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);

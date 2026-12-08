@@ -2,7 +2,8 @@
    .shell   the page's column: the same width and side space on every page
    .button  the one button: solid (the logo blue) or --ghost (an outline)
    .grad    the lit words in a heading
-   .card    a raised surface for one piece of content: a project, a post, a fact, an answer
+   .card    a raised surface for one piece of content: a project, a post, a fact, an answer (--link when the whole
+            card is a link; --lit for the one that stands out among its neighbours)
    .tag     a small label inside a part: a category, a count, a step
    .beam    a soft light inside a card that follows the cursor
    .arrow-link  words that lead somewhere, with an arrow after them
@@ -88,6 +89,16 @@
 .card--link { cursor: pointer; text-decoration: none; transition: border-color 0.25s, background-color 0.25s; }
 .card--link:hover { border-color: var(--color-line-strong); background: var(--color-raised); }
 .card--link:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; }
+
+/* .card--lit  the card that stands out among its neighbours (who a service is best for, a free offer, the newest post,
+   the first point of a set): edged in the lighter blue and lit softly from its top left corner, the way a panel
+   section is lit from the top. Its size and spacing belong to the part using it. */
+.card--lit {
+  --card-light: radial-gradient(100% 120% at 0% 0%, var(--color-tint), transparent 70%);
+  border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-line));
+  background-image: var(--card-light);
+}
+.card--lit.card--link:hover { border-color: color-mix(in srgb, var(--color-accent) 60%, var(--color-line)); background-image: var(--card-light); }
 @media (prefers-reduced-motion: reduce) {
   .card--link { transition: none; }
 }
