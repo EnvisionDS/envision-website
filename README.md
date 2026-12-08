@@ -31,6 +31,11 @@ uses only these; its old rules are taken out of the old stylesheets in the same 
 
 - `styles/tokens.css`: the design tokens. Every colour (dark and light), text size, corner and layout width, named
   once. Loaded on every page through `app/globals.css`, and available as Tailwind utilities too.
+- `styles/base.css`: the page's base: the reset, the page's ground, ink and type, bold headings, the default focus
+  ring, the skip link, the backdrop behind the whole page and the containers the 3D scenes draw into. Imported by a
+  page once it is rebuilt (so far the homepage, in `app/page.tsx`); a page that still loads old stylesheets gets its
+  base from them. Its reset (`* { margin: 0; padding: 0 }`) is in no cascade layer, so a Tailwind spacing utility
+  does not override it: spacing is written in each part's stylesheet.
 - `styles/ui.css`: the shared building blocks made from them: the page column (`.shell`), the button (`.button`), the
   card (`.card`), the small label inside a part (`.tag`), the viewfinder label (`.viewfinder`) and the gradient on
   emphasised words (`.grad`).
@@ -78,10 +83,9 @@ Run these from the repo's folder, with the dev server running (`SITE_URL` names 
 Rebuilt so far: the nav bar, the footer, the torch, the whole homepage (the intro, the hero section, every section and
 what is inside it, the case-study window, the back-to-top button) and the contact frame with its form (the pop-up and
 the `/contact` page). Still on the old stylesheets: the content of the Services pages, About, the blog and the legal
-pages. The homepage still loads `home.css`, `home-light.css` and `grand-site.css`. What is left in them is the base
-rules (page, headings, links) and rules for markup that is on other pages or no longer on the homepage; clearing them
-out and deleting the files is the remake's last step. New work uses the design tokens by name and never a raw colour
-or size.
+pages. The homepage loads no old stylesheet any more. The old files stay in `styles/` because the other pages still
+load them; what is left in them is those pages' rules and rules for markup that no longer exists, and deleting them is
+the remake's last step. New work uses the design tokens by name and never a raw colour or size.
 
 ## Where things live
 
