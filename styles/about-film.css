@@ -171,9 +171,11 @@
   letter-spacing: 0.12em;
 }
 
-/* a phone: a taller screen, and the track without its words */
+/* a phone: a taller screen, the scene drawn in its upper part so the caption below it stays clear, and the track
+   without its words */
 @media (max-width: 767.98px) {
   .film__screen { aspect-ratio: 4 / 5; }
+  .film__screen .film__stage { bottom: 42%; }   /* two classes, to win over .g-stage (styles/base.css) whichever loads last */
   .film__captions { bottom: 6rem; }
   .film__track span { display: none; }
 }
