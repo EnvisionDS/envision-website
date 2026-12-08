@@ -5,8 +5,8 @@ read "The remake: one base for the whole site" and "Where things live" before ch
 
 ## Linear
 
-Team `ENV` (Envision), project **Envision website**. The remake is ENV-459, with its steps as sub-issues
-(ENV-460 to ENV-463). Wording work is tracked on its own (ENV-453, ENV-454).
+Team `ENV` (Envision), project **Envision website**. The remake of the whole site was ENV-459, with its steps as
+sub-issues (ENV-460 to ENV-463); it went live on 9 Dec 2026. Wording work is tracked on its own (ENV-453, ENV-454).
 
 ## Stack facts
 
@@ -29,12 +29,6 @@ goes depends on its size (Danny, 9 Dec 2026):
   **A big change goes on a branch with a pull request**, so it has a preview deployment, and reaches `main` only when
   Danny says to make it live: a new page or section, a redesign, a change to what every page shares (the nav bar, the
   footer, the tokens, the base), or anything Danny has not seen. When unsure, it is big.
-
-The remake is the big change in progress: branch `remake`, draft pull request 2, in the worktree folder
-`~/dev/envision/apps/envision-website-remake`; the folder `~/dev/envision/apps/envision-website` stays on `main`.
-Follow-up commits are pushed to `remake`. Until it is merged, a change that goes to `main` is also made on `remake`,
-by hand: the pages there are rebuilt, and git's automatic merge of the two duplicated lines without reporting a
-conflict.
 
 ## The remake's rules
 
