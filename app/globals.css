@@ -3,9 +3,8 @@
    utility classes are there for new work.
 
    The order below decides who wins when two rules set the same thing, last named first. The site's own stylesheets
-   (styles/) are in no layer at all, which beats every layer, a Tailwind utility included. "legacy" held the old
-   stylesheets while the site was rebuilt part by part; they are gone, and the layer is empty. */
-@layer theme, base, legacy, components, utilities;
+   (styles/) are in no layer at all, which beats every layer, a Tailwind utility included. */
+@layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
