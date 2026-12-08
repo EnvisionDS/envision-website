@@ -6,10 +6,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 import { POSTS, POST_BY_SLUG } from "@/lib/blog";
 import "@/lib/fonts/site";
-import "@/styles/service.css";
-import "@/styles/blog.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import "@/styles/base.css";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));

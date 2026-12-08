@@ -1,0 +1,200 @@
+/* Envision: a blog post (/blog/<slug>, components/blog/Blog.tsx; the posts are in lib/blog.tsx): the reading line
+   along the top of the screen, the article set as long-form text, and the panel beside it that stays in view while you
+   read. "Keep reading" under it is the blog's grid of cards (styles/blog-list.css). Built only from the design tokens in
+   styles/tokens.css and the shared building blocks in styles/ui.css (the card, the small label, the button, the arrow
+   link). The first screen is styles/page-hero.css.
+
+     <div class="bl-progress blog-progress" aria-hidden="true"><i></i></div>      lib/client/blog.js sets --rp (0 to 1)
+     <section class="section section--unnumbered blog-article" aria-label="The article">
+       <article class="prose bl-body blog-prose"> <p>…</p> <h2 id="…">…</h2> <p>…</p> … </article>
+       <aside class="blog-side">
+         <div class="blog-side__panel card">
+           <nav class="bl-toc blog-side__contents" aria-label="In this article">
+             <p class="tag">In this article</p>
+             <ol> <li><a href="#…">…</a></li> … </ol>                                numbered by the stylesheet
+           </nav>
+           <div class="blog-side__by"> <span class="blog-side__mark" aria-hidden="true">e</span> <span><b>…</b><time>…</time></span> </div>
+           <div class="blog-side__ask"> <p>…</p> <a class="button" href="/contact">…</a> </div>
+           <a class="arrow-link blog-side__all" href="/blog"><span aria-hidden="true">←</span> All posts</a>
+         </div>
+       </aside>
+     </section>
+
+   lib/client/blog.js finds the line by "bl-progress", the article by "bl-body" and the contents links by ".bl-toc a",
+   and marks the link of the section being read .on. "prose" stays on the article because lib/client/service.js finds
+   its paragraphs by ".prose p" and brings each one in word by word. */
+
+/* ---- the reading line: the logo's blues filling from the left as the article is read ---- */
+.blog-progress { position: fixed; z-index: 11; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; }
+.blog-progress i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-brand), var(--color-accent), var(--color-glow));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  transform: scaleX(var(--rp, 0));
+  transform-origin: 0 50%;
+}
+
+/* ---- the article beside its panel ---- */
+.blog-article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+/* ---- the article: body text in --text-lg at a comfortable measure, headings a step below the section headings ---- */
+.blog-prose { display: block; max-width: 68ch; margin: 0; color: var(--color-ink-soft); }
+
+.blog-prose > p,
+.blog-prose li {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: 400 var(--text-lg) / 1.75 var(--font-sans);
+}
+/* the opening paragraph leads in a little larger and brighter */
+.blog-prose > p:first-child { color: var(--color-ink); font-size: var(--text-xl); line-height: 1.6; }
+
+.blog-prose h2 {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink);
+  font: 700 var(--text-2xl) / 1.2 var(--font-sans);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  /* a link from the contents lands clear of the nav bar, and inside the band lib/client/blog.js watches (15% to 30% down
+     the screen), so the link clicked is the one marked */
+  scroll-margin-top: max(calc(var(--nav-height) + 2rem), 17vh);
+}
+.blog-prose h3 {
+  max-width: none;
+  margin: 0;
+  color: var(--color-ink);
+  font: 600 var(--text-xl) / 1.3 var(--font-sans);
+  letter-spacing: -0.01em;
+  scroll-margin-top: max(calc(var(--nav-height) + 2rem), 17vh);
+}
+
+/* the space between blocks: a paragraph's worth between paragraphs, more before a heading, less after it */
+.blog-prose > * + * { margin-top: 1.25rem; }
+.blog-prose > * + h2 { margin-top: 3rem; }
+.blog-prose > * + h3 { margin-top: 2.25rem; }
+.blog-prose > h2 + *, .blog-prose > h3 + * { margin-top: 0.9rem; }
+
+/* lists: dots, or numbers in the lighter blue */
+.blog-prose ul, .blog-prose ol { display: grid; gap: 0.6rem; margin-inline: 0; padding: 0; list-style: none; }
+.blog-prose ol { counter-reset: blog-prose-list; }
+.blog-prose li { position: relative; padding-left: 1.6rem; }
+.blog-prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-round);
+  background: var(--color-accent);
+}
+.blog-prose ol > li { counter-increment: blog-prose-list; }
+.blog-prose ol > li::before {
+  content: counter(blog-prose-list) ".";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* a quote: larger, in the main ink, set off by a rule in the lighter blue */
+.blog-prose blockquote {
+  margin-inline: 0;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 2px solid var(--color-accent);
+}
+.blog-prose blockquote p { max-width: none; margin: 0; color: var(--color-ink); font: 400 var(--text-xl) / 1.55 var(--font-sans); }
+.blog-prose blockquote p + p { margin-top: 0.75rem; }
+
+.blog-prose a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
+.blog-prose a:hover { color: var(--color-glow); }
+.blog-prose a:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+.blog-prose strong, .blog-prose b { color: var(--color-ink); font-weight: 600; }
+
+/* ---- the panel beside the article, in view while you read ---- */
+.blog-side { position: sticky; top: calc(var(--nav-height) + 2rem); }
+.blog-side__panel { display: grid; gap: 1.5rem; padding: 1.75rem; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* the contents: numbered rows on a rail; the section being read is lit (lib/client/blog.js sets .on) */
+.blog-side__contents .tag { max-width: none; margin: 0; }
+.blog-side__contents ol { display: grid; margin: 0.75rem 0 0; padding: 0; list-style: none; counter-reset: blog-contents; }
+.blog-side__contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0 0.6rem 0.9rem;
+  box-shadow: inset 2px 0 0 var(--color-line);
+  color: var(--color-ink-soft);
+  font: 400 var(--text-sm) / 1.4 var(--font-sans);
+  text-decoration: none;
+  transition: color 0.2s, box-shadow 0.2s;
+}
+.blog-side__contents a::before {
+  counter-increment: blog-contents;
+  content: counter(blog-contents, decimal-leading-zero);
+  flex: none;
+  width: 1.5rem;
+  color: var(--color-ink-faint);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+.blog-side__contents a:hover { color: var(--color-ink); }
+.blog-side__contents a:hover::before { color: var(--color-accent); }
+.blog-side__contents a.on { color: var(--color-ink); box-shadow: inset 2px 0 0 var(--color-accent); }
+.blog-side__contents a.on::before { color: var(--color-glow); }
+.blog-side__contents a:focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; border-radius: var(--radius-control); }
+
+/* who wrote it */
+.blog-side__by { display: flex; align-items: center; gap: 0.8rem; padding-top: 1.5rem; border-top: 1px solid var(--color-line); }
+.blog-side__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-round);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  font: 700 var(--text-lg) / 1 var(--font-sans);
+}
+.blog-side__by b { display: block; color: var(--color-ink); font: 600 var(--text-sm) / 1.4 var(--font-sans); }
+.blog-side__by time { display: block; color: var(--color-ink-faint); font: 400 var(--text-sm) / 1.4 var(--font-sans); }
+
+/* the ask, with the one button */
+.blog-side__ask { display: grid; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--color-line); }
+.blog-side__ask p { max-width: none; margin: 0; color: var(--color-ink-soft); font: 400 var(--text-base) / 1.55 var(--font-sans); }
+.blog-side__ask .button { width: 100%; }
+.blog-side__ask .button > [aria-hidden="true"] { display: inline-block; transition: transform 0.25s var(--ease-out); }
+.blog-side__ask .button:hover > [aria-hidden="true"] { transform: translateX(3px); }
+
+/* back to every post: the arrow before the words steps back on hover */
+.blog-side__all { justify-self: start; }
+a.arrow-link.blog-side__all:hover > [aria-hidden="true"] { transform: translateX(-3px); }
+
+/* one column: the panel goes under the article and stops following the page */
+@media (max-width: 959.98px) {
+  .blog-article { grid-template-columns: minmax(0, 1fr); }
+  .blog-side { position: static; max-width: 34rem; }
+}
+@media (max-width: 479.98px) {
+  .blog-prose > p, .blog-prose li { font-size: var(--text-base); }
+  .blog-prose > p:first-child { font-size: var(--text-lg); }
+  .blog-prose h2 { font-size: var(--text-xl); }
+  .blog-prose > * + h2 { margin-top: 2.5rem; }
+  .blog-side__panel { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-prose a, .blog-side__contents a, .blog-side__contents a::before, .blog-side__ask .button > [aria-hidden="true"] { transition: none; }
+  .blog-side__ask .button:hover > [aria-hidden="true"], a.arrow-link.blog-side__all:hover > [aria-hidden="true"] { transform: none; }
+}

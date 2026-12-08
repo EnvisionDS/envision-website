@@ -4,10 +4,7 @@ import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
 import "@/lib/fonts/site";
-import "@/styles/service.css";
-import "@/styles/blog.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import "@/styles/base.css";
 
 export const metadata: Metadata = {
   title: "Blogs | Envision",
