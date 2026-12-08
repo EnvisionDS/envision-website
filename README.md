@@ -41,6 +41,20 @@ Every old stylesheet is wrapped in the `legacy` cascade layer (`@layer legacy { 
 in no layer, so a rule in a rebuilt part always wins over an old rule, however specific the old selector is. The layer
 order is set in `app/globals.css`. A new stylesheet is never put in a layer.
 
+### Checking a rebuilt part (`scripts/remake/`)
+
+Run these from the repo's folder, with the dev server running (`SITE_URL` names it; the default is
+`http://localhost:3211`). They use a Playwright that npx has already cached; the repo does not depend on it.
+
+- `dump-rules.cjs '<regex>'`: prints every old rule whose selector matches, to see what a part's look is made of.
+- `prune-css.cjs '<regex>' … [--write]`: removes the old rules for a part once it is rebuilt.
+- `dead-css.cjs [--write]`: removes old rules that can never apply (no markup or script uses the name).
+- `styles-snapshot.cjs <out.json>` and `styles-diff.cjs <before.json> <after.json>`: record the computed look of every
+  element on nine pages at two widths in both themes, and list what changed between two recordings. A rebuilt part
+  should change only its own elements, and only where the change was meant.
+- `verify.cjs`: 30 behaviour checks on the nav bar and the hero (the intro, the mega menu, the phone menu, the theme
+  switch, the contact pop-up). Screenshots go to `_proto/shots/`.
+
 Rebuilt so far: the nav bar and the homepage's first screen. Everything else still runs on the stylesheets described
 below. New work uses the design values by name and never a raw colour or size.
 
