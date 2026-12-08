@@ -32,10 +32,9 @@ body:has(main.ag) { --bg: #050b16; }
 .ag-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* small type: the eyebrow over each section, with its number in gold */
-.ag-eyebrow, .ag-kicker { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.6rem; font: 500 .74rem/1 var(--body); letter-spacing: .32em; text-transform: uppercase; color: var(--soft); }
+.ag-eyebrow { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.6rem; font: 500 .74rem/1 var(--body); letter-spacing: .32em; text-transform: uppercase; color: var(--soft); }
 .ag-eyebrow span { color: var(--gold); letter-spacing: .12em; }
-.ag-eyebrow::after, .ag-kicker::before { content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
-.ag-kicker::before { order: 0; } .ag-kicker { color: var(--gold); }
+.ag-eyebrow::after { content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
 .ag-head h2 { font-size: clamp(2.5rem, 5.6vw, 5.2rem); line-height: 1; max-width: 16ch; margin: 0 0 clamp(2.5rem, 5vw, 4.5rem); }
 
 /* buttons */

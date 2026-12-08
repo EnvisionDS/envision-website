@@ -92,7 +92,6 @@ a { color: inherit; }
              color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 30%, transparent);
              background: radial-gradient(150px circle at var(--lx) var(--ly), color-mix(in srgb, var(--c) 70%, transparent), transparent 70%); -webkit-background-clip: text; background-clip: text; }
 .lens .ring { position: absolute; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
-.lens .r1 { inset: 30%; } .lens .r2 { inset: 16%; border-style: dashed; animation: spin 60s linear infinite; } .lens .r3 { inset: 2%; }
 .lens .ticks { position: absolute; inset: 8%; border-radius: 50%; animation: spin 120s linear infinite reverse;
                background: repeating-conic-gradient(color-mix(in srgb, var(--c) 45%, transparent) 0 .4deg, transparent .4deg 6deg);
                -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 10px), #000 calc(100% - 10px)); mask: radial-gradient(closest-side, transparent calc(100% - 10px), #000 calc(100% - 10px)); }
@@ -146,10 +145,7 @@ a { color: inherit; }
 .steps li.up { border-color: color-mix(in srgb, var(--c) 50%, transparent); background-color: color-mix(in srgb, var(--c) 6%, var(--surface)); }
 .steps li.up .n { box-shadow: 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
 
-.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.pairs-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.pairs-wide .pair { grid-template-rows: auto auto 1fr auto; }   /* the links line up along the bottom of a row */
-.pair-ask { border-style: dashed; background: transparent; }
+.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }   /* the links line up along the bottom of a row */
 .pair { display: grid; gap: .6rem; padding: 1.6rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); text-decoration: none; transition: border-color .3s, transform .3s; }
 .pair:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(-3px); }
 .pair .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }

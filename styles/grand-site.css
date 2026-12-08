@@ -83,16 +83,15 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; point
 :root .wl-t { font-family: var(--serif); font-size: clamp(2.4rem, 3.8vw, 3.8rem); line-height: 1; }
 :root .pm-n { font-family: var(--serif); font-style: normal; font-weight: 700; -webkit-text-stroke: 1px color-mix(in srgb, var(--gold) 60%, transparent); }
 :root .pm-row h3, :root .pm-head h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.08; }
-:root .proj .shot b, :root .review blockquote, :root .faq summary, :root .tl-card h4, :root .flow h3, :root .scard h3, :root .sm-tile-t, :root .q b { font-family: var(--serif); font-weight: 700; }
+:root .proj .shot b, :root .review blockquote, :root .faq summary, :root .flow h3, :root .q b { font-family: var(--serif); font-weight: 700; }
 :root .faq summary { font-size: 1.35rem; }
 :root .review blockquote { font-size: 1.3rem; line-height: 1.4; }
-:root .sm-big { font-family: var(--serif); font-weight: 700; }
 :root .fd-q, :root .proj h3 { font-family: var(--serif); font-weight: 700; }
 /* the slate panels become near-black rooms with a hairline and a breath of gold at the top */
 :root body section.block.panel { border-radius: 0; border: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin: 0; }
-:root body section.block.panel.tone-slate, :root body section.block.panel.tone-ink, :root body section.block.panel.navy {
+:root body section.block.panel.tone-slate, :root body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%), #07101f; }
-:root[data-theme="light"] body section.block.panel.tone-slate, :root[data-theme="light"] body section.block.panel.tone-ink, :root[data-theme="light"] body section.block.panel.navy {
+:root[data-theme="light"] body section.block.panel.tone-slate, :root[data-theme="light"] body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 70%), #f6f9fc; box-shadow: none; }
 :root section.block.finale { background: radial-gradient(70% 55% at 50% 100%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%), var(--bg); }
 
@@ -203,9 +202,9 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 :root[data-theme="light"] html::before, html[data-theme="light"]::before { background-image: radial-gradient(circle at center, rgba(21, 97, 173, .2) 0 1px, transparent 1.4px); opacity: .5; }
 
 /* the panels and the header become glass over it */
-:root body section.block.panel.tone-slate, :root body section.block.panel.tone-ink, :root body section.block.panel.navy {
+:root body section.block.panel.tone-slate, :root body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 24%, transparent), transparent 70%), rgba(7, 16, 32, .58); }
-:root[data-theme="light"] body section.block.panel.tone-slate, :root[data-theme="light"] body section.block.panel.tone-ink, :root[data-theme="light"] body section.block.panel.navy {
+:root[data-theme="light"] body section.block.panel.tone-slate, :root[data-theme="light"] body section.block.panel.navy {
   background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--brand) 8%, transparent), transparent 70%), rgba(255, 252, 245, .62); }
 /* the veils behind the openings' text fade to clear rather than to a flat colour, so the ground shows through */
 .g-veil.left { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 85%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 34%, transparent 64%); }
