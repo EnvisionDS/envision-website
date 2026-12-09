@@ -1,82 +1,53 @@
-/*
-   ================================================================
-   BEGINNER'S GUIDE — read the comments top to bottom.
-   A simple dark landing page:
-   LAYER 0: Intro — the Envision logo builds itself, then its eight rings fly out and become the eight
-           letters of "envision", and the word shrinks and docks onto the logo in the top-left of the nav.
-   NAV:     logo (home) · Services / Our work / About / Contact · discovery-call button
-   HERO:    big centred headline with gradient words, pill CTA, and the company logo built from
-           ~2,000 tiny cubes (three.js) rising from the bottom of the screen.
-   ABOUT:   includes "What we stand for", the logo as a wheel holding the mission, vision and six values.
-   LAYER 2: Reveal-on-scroll for the sections below.
-   ================================================================
-*/
 import type { Metadata } from "next";
-import Intro from "@/components/home/Intro";
-import HomeNav from "@/components/home/HomeNav";
-import CaseWindow from "@/components/home/CaseWindow";
-import ContactModal from "@/components/home/ContactModal";
-import Hero from "@/components/home/Hero";
-import WhoWeAre from "@/components/home/WhoWeAre";
-import OurPromise from "@/components/home/OurPromise";
-import Finder from "@/components/home/Finder";
-import OurWork from "@/components/home/OurWork";
-import FromTheBlog from "@/components/home/FromTheBlog";
-import Topics from "@/components/home/Topics";
-import Faq from "@/components/home/Faq";
-import ContactSection from "@/components/home/ContactSection";
-import BackToTop from "@/components/home/BackToTop";
-import HomeFooter from "@/components/home/HomeFooter";
-import HomeScripts from "@/components/scripts/HomeScripts";
-import "@/lib/fonts/home";
-import "@/styles/home-base.css";
-import "@/styles/contact.css";
-import "@/styles/mega.css";
-import "@/styles/home.css";
-import "@/styles/home-light.css";
-import "@/styles/work.css";
-import "@/styles/home-blog.css";
-import "@/styles/home-who.css";
-import "@/lib/fonts/grand";
-import "@/styles/grand-site.css";
+import Hero from "@/components/sections/home/Hero";
+import WhoWeAre from "@/components/sections/home/WhoWeAre";
+import ServicesRail from "@/components/sections/home/ServicesRail";
+import Promise from "@/components/sections/home/Promise";
+import Finder from "@/components/sections/home/Finder";
+import Work from "@/components/sections/home/Work";
+import FromTheBlog from "@/components/sections/home/FromTheBlog";
+import Topics from "@/components/sections/home/Topics";
+import Faq from "@/components/sections/home/Faq";
+import ContactSection from "@/components/sections/home/ContactSection";
+import Marquee from "@/components/fx/Marquee";
+import { hero } from "@/lib/content/home";
+import { MENU_SERVICES } from "@/lib/nav";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Envision Digital",
-  description:
-    "Websites, search visibility and conversion strategy for Melbourne businesses that want the phone to ring.",
+  description: "Websites, search visibility and conversion strategy for Melbourne businesses that want the phone to ring.",
 };
-
-// coming back from another page, or arriving on a link to a section, skips the opening: hide it before the first paint
-// (lib/client/home.js then takes it down properly)
-const SKIP_INTRO = `try { if (sessionStorage.getItem("envision-skip-intro") === "1" || /^#[\\w-]+$/.test(location.hash)) document.documentElement.dataset.skipIntro = ""; } catch (e) {}`;
 
 export default function Home() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: SKIP_INTRO }} />
-      <Intro />
-      <div id="torch" aria-hidden="true">
-        <div className="torch-glow"></div>
-        <div className="torch-grid"></div>
+      <Hero
+        eyebrow={hero.eyebrow}
+        titles={hero.rotatingTitles.map((t) => ({ title: t.title.map((s) => (typeof s === "string" ? s : "em" in s ? { em: s.em } : "strong" in s ? s.strong : s.link)), services: t.services }))}
+        sub={hero.sub}
+        ctas={{ primary: hero.ctas[0], secondary: hero.ctas[1] }}
+      />
+      {/* every service, drifting past */}
+      <div className="border-y border-border bg-surface/60 py-5">
+        <Marquee seconds={70}>
+          {MENU_SERVICES.map((s) => (
+            <Link key={s.key} href={s.href} className="group flex items-center gap-6 px-6 text-lg font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-ink">
+              {s.name}
+              <span className="size-1.5 rounded-full bg-sky/60 transition-colors group-hover:bg-sky" aria-hidden="true" />
+            </Link>
+          ))}
+        </Marquee>
       </div>
-      <a className="skip" href="#who">
-        Skip to content
-      </a>
-      <HomeNav />
-      <ContactModal />
-      <CaseWindow />
-      <Hero />
       <WhoWeAre />
-      <OurPromise />
+      <ServicesRail />
+      <Promise />
       <Finder />
-      <OurWork />
+      <Work />
       <FromTheBlog />
       <Topics />
       <Faq />
       <ContactSection />
-      <BackToTop />
-      <HomeFooter />
-      <HomeScripts />
     </>
   );
 }

@@ -1,0 +1,165 @@
+/* A service's own extra section (lib/services.tsx `extra`, today only Location Strategy's "In detail" and the free
+   snapshot offer). Its markup still carries the old site's class names (band, wrap, sec-head, cols, col, snap, incl),
+   so they are given the new look here, scoped to this wrapper. Colours come from the theme tokens. */
+
+.extra :global(.band) {
+  padding-block: 6rem;
+}
+@media (min-width: 640px) {
+  .extra :global(.band) {
+    padding-block: 8rem;
+  }
+}
+.extra :global(.wrap) {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .extra :global(.wrap) {
+    padding-inline: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .extra :global(.wrap) {
+    padding-inline: 3rem;
+  }
+}
+
+/* the heading block */
+.extra :global(.label) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.extra :global(.label)::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(to right, var(--sky), transparent);
+}
+.extra :global(.sec-head h2) {
+  margin-top: 1.25rem;
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+/* the three lists */
+.extra :global(.cols) {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .extra :global(.cols) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.extra :global(.col) {
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  padding: 2rem;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.extra :global(.col:hover) {
+  border-color: color-mix(in srgb, var(--sky) 40%, transparent);
+  transform: translateY(-4px);
+}
+.extra :global(.col h3) {
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+.extra :global(.col ul) {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.extra :global(.col li) {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+.extra :global(.col li)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--sky);
+  box-shadow: 0 0 12px var(--sky);
+}
+
+/* the free snapshot offer */
+.extra :global(.snap) {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 2rem;
+  border: 1px solid color-mix(in srgb, var(--sky) 40%, transparent);
+  border-radius: 2rem;
+  background:
+    radial-gradient(600px circle at 0% 0%, color-mix(in srgb, var(--sky) 16%, transparent), transparent 60%),
+    var(--card);
+  padding: 2rem;
+}
+@media (min-width: 900px) {
+  .extra :global(.snap) {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3.5rem;
+    padding: 3.5rem;
+  }
+}
+.extra :global(.snap h3) {
+  margin-top: 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.extra :global(.snap p:not(.label)) {
+  margin-top: 1rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.extra :global(.incl) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.extra :global(.incl li) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--background) 60%, transparent);
+  padding: 0.95rem 1.1rem;
+  color: var(--foreground);
+}
+.extra :global(.incl svg) {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.3rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  fill: none;
+  stroke: var(--primary-foreground);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

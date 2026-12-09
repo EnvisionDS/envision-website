@@ -1,6 +1,8 @@
 // The wording of the Privacy Policy and the Terms & Conditions (as on the live site, April 2026).
 // components/legal/LegalPage.tsx lays them out; "id" is each section's link target in the contents list.
-import type { LegalSection } from "@/components/legal/LegalPage";
+import type { ReactNode } from "react";
+
+export type LegalSection = { id: string; title: string; body: ReactNode };
 
 const CONTACT = (
   <div className="legal-card">

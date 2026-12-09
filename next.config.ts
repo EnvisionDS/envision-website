@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   // the live site's pages that this version folds into the homepage
   async redirects() {
     return [
-      { source: "/examples", destination: "/#work", permanent: false },
+      { source: "/examples", destination: "/work", permanent: false },
       // the old site's resources page: its questions and answers now live in the homepage FAQ
       { source: "/resources", destination: "/#faq", permanent: false },
       // the four service categories no longer have pages of their own: each goes to its part of the Services page
