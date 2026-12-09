@@ -133,6 +133,11 @@ Run these from the repo's folder, with the dev server running (`SITE_URL` names 
 `http://localhost:3211`). They use a Playwright that npx has already cached; the repo does not depend on it. No check
 can send the contact form: every request that is not a GET is blocked.
 
+On a Mac the two behaviour checks start the browser with the pages' 3D drawn on the graphics chip, as a visitor's
+device draws it (`LAUNCH` in `browser.cjs`). Drawn on the processor, which is what a headless browser does when left to
+itself, a scene takes every core and many seconds on a busy machine, and the checks failed on timing alone.
+`CHECKS_SOFTWARE_3D=1` goes back to that.
+
 - `verify.cjs`: 32 behaviour checks on the nav bar and the homepage's first screen (the intro, the mega menu, the phone
   menu, the theme switch, the contact pop-up; the last is that no script error or failed request turned up). Screenshots go to `_proto/shots/`. Like `verify-pages.cjs`, it exits 1
   when a check fails.

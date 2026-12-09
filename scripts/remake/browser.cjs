@@ -22,5 +22,12 @@ function find() {
 
 module.exports = require(find());
 module.exports.SITE_URL = process.env.SITE_URL || 'http://localhost:3211';
+// How the behaviour checks (verify, verify-pages) start the browser: on a Mac, with the pages' 3D drawn on the graphics
+// chip, as a visitor's device draws it. Left to itself a headless Chromium draws WebGL on the processor, which takes
+// every core and many seconds a scene, so on a machine that is busy with anything else a page's first screen could
+// take longer to arrive than the checks wait, and they failed on timing alone (the same build passing and failing by
+// turns). What is checked, and how long each check waits, is the same either way. CHECKS_SOFTWARE_3D=1 goes back to
+// drawing on the processor; other systems are left as they were.
+module.exports.LAUNCH = { args: process.platform === 'darwin' && !process.env.CHECKS_SOFTWARE_3D ? ['--use-angle=metal'] : [] };
 // where screenshots go: the repo's ignored working folder, unless SHOTS_DIR says otherwise
 module.exports.shotsDir = () => { const d = process.env.SHOTS_DIR || path.join(process.cwd(), '_proto', 'shots'); fs.mkdirSync(d, { recursive: true }); return d + path.sep; };
