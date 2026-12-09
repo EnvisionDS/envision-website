@@ -113,23 +113,23 @@ export default function BuiltChecklist({ c, n, title }: { c: Case; n: string; ti
           <Reveal delay={0.15}>
             <div
               ref={card}
-              className="relative overflow-hidden rounded-[2rem] bg-card shadow-[0_40px_80px_-40px_rgba(58,38,12,.35)] ring-1 ring-black/[0.05]"
+              className="relative overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_40px_100px_-50px_color-mix(in_srgb,var(--brand)_60%,transparent)]"
             >
-              <div className="flex items-center gap-3 border-b border-border px-6 py-4">
+              <div className="flex items-center gap-3 border-b border-border px-5 py-3.5">
                 <span aria-hidden="true" className="flex gap-1.5">
-                  <i className="size-2.5 rounded-full bg-area/30" />
-                  <i className="size-2.5 rounded-full bg-area/30" />
-                  <i className="size-2.5 rounded-full bg-area/30" />
+                  <i className="size-2.5 rounded-full bg-faint/40" />
+                  <i className="size-2.5 rounded-full bg-faint/40" />
+                  <i className="size-2.5 rounded-full bg-faint/40" />
                 </span>
-                <h3 className="min-w-0 flex-1 text-lg leading-tight text-ink">{ui.title(c.name)}</h3>
-                <span aria-hidden="true" className="shrink-0 rounded-full bg-area-light px-3 py-1 text-xs tabular-nums text-area-deep">
-                  <b className="font-semibold">{ui.count(done, total).split(" ")[0]}</b>
+                <h3 className="min-w-0 flex-1 text-sm leading-tight font-semibold tracking-normal text-ink">{ui.title(c.name)}</h3>
+                <span aria-hidden="true" className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-xs tabular-nums text-muted-foreground">
+                  <b className="font-semibold text-sky">{ui.count(done, total).split(" ")[0]}</b>
                   {ui.count(done, total).slice(String(done).length)}
                 </span>
               </div>
-              <div aria-hidden="true" className="h-1 bg-area-light">
+              <div aria-hidden="true" className="h-0.5 bg-surface-2">
                 <div
-                  className="h-full origin-left rounded-r-full bg-area transition-transform duration-500 ease-out"
+                  className="h-full origin-left bg-gradient-to-r from-brand via-sky to-ice transition-transform duration-500 ease-out"
                   style={{ transform: `scaleX(${total ? done / total : 1})` }}
                 />
               </div>
@@ -145,16 +145,16 @@ export default function BuiltChecklist({ c, n, title }: { c: Case; n: string; ti
                         rows.current[k] = r;
                       }}
                       className={cn(
-                        "flex items-start gap-4 px-6 py-3.5 transition-colors duration-300 sm:py-4",
-                        isAct && "bg-area-light/60",
+                        "flex items-start gap-4 px-5 py-3.5 transition-colors duration-300 sm:py-4",
+                        isAct && "bg-sky/[0.07]",
                       )}
                     >
                       <span
                         data-box
                         aria-hidden="true"
                         className={cn(
-                          "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-300",
-                          isDone ? "border-[color:var(--area-ink,var(--area))] bg-[color:var(--area-ink,var(--area))] text-[#fffdf8]" : "border-border text-transparent",
+                          "mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border transition-colors duration-300",
+                          isDone ? "border-sky bg-sky/15 text-sky" : "border-border text-transparent",
                         )}
                       >
                         <svg viewBox="0 0 24 24" className="size-4 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.6]">
@@ -178,7 +178,7 @@ export default function BuiltChecklist({ c, n, title }: { c: Case; n: string; ti
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "max-sm:hidden mt-0.5 shrink-0 rounded-full bg-area-light px-2.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-area-deep transition-all duration-300",
+                          "max-sm:hidden mt-0.5 shrink-0 rounded-full border border-sky/30 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-sky transition-all duration-300",
                           isDone ? "scale-100 opacity-100" : "scale-75 opacity-0",
                         )}
                       >
@@ -192,8 +192,8 @@ export default function BuiltChecklist({ c, n, title }: { c: Case; n: string; ti
               {/* the finish: the site goes live */}
               <div
                 className={cn(
-                  "flex items-center gap-3 border-t border-border px-6 py-4 transition-all duration-500",
-                  fin ? "bg-area-light opacity-100" : "opacity-40",
+                  "flex items-center gap-3 border-t border-border px-5 py-4 transition-all duration-500",
+                  fin ? "bg-sky/[0.08] opacity-100" : "opacity-40",
                 )}
               >
                 <span aria-hidden="true" className="relative flex size-3">
@@ -215,7 +215,7 @@ export default function BuiltChecklist({ c, n, title }: { c: Case; n: string; ti
               >
                 <motion.i
                   key={done}
-                  className="absolute -left-3 -top-3 size-6 rounded-full border-2 border-area"
+                  className="absolute -left-3 -top-3 size-6 rounded-full border-2 border-sky"
                   initial={{ scale: 0.3, opacity: 0.9 }}
                   animate={{ scale: 1.8, opacity: 0 }}
                   transition={{ duration: 0.55, ease: "easeOut" }}

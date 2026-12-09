@@ -1,114 +1,109 @@
 "use client";
-// OUR SERVICES on the homepage: a deep navy band where the four service areas line up as tall cards, each in its own
-// colours with its orb, its summary and its five services as direct links. On wide screens the band holds while the
-// cards slide past sideways with the scroll; on phones they scroll sideways by touch.
+// OUR SERVICES on the homepage: the four categories as four large panels. On a wide screen the section is held while
+// the panels slide past sideways with the scroll; on a phone they simply stack. Each panel lists its five services as
+// direct links, so any service is one click from the homepage.
 import Link from "next/link";
 import { useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import CssOrb from "@/components/three/CssOrb";
-import { gsap, useGSAP } from "@/lib/gsap";
+import SectionHead from "@/components/kit/SectionHead";
+import { Glyph } from "@/components/layout/Header";
 import { NAV_GROUPS } from "@/lib/nav";
-import { AREAS, areaStyle } from "@/lib/palette";
 import { servicesIndexHero } from "@/lib/content/services-ui";
+import { spot } from "@/hooks/use-spotlight";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const TOTAL = NAV_GROUPS.reduce((n, g) => n + g.services.length, 0);
 
 export default function ServicesRail() {
-  const section = useRef<HTMLElement>(null);
-  const viewport = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const progress = useRef<HTMLDivElement>(null);
+  const fill = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        const distance = () => Math.max(0, track.current!.scrollWidth - window.innerWidth);
-        gsap.set(viewport.current, { overflow: "visible" });
-        gsap.to(track.current, {
+        const el = track.current!;
+        const distance = () => el.scrollWidth - el.clientWidth;
+        const tween = gsap.to(el.children, {
           x: () => -distance(),
           ease: "none",
           scrollTrigger: {
-            trigger: section.current,
+            trigger: ref.current,
             start: "top top",
             end: () => `+=${distance()}`,
             pin: true,
-            scrub: 0.8,
+            scrub: 0.6,
             invalidateOnRefresh: true,
-            onUpdate: (self) => gsap.set(progress.current, { scaleX: self.progress }),
+            onUpdate: (st) => {
+              if (fill.current) fill.current.style.transform = `scaleX(${st.progress})`;
+            },
           },
         });
-        gsap.from("[data-rail-card]", { y: 80, opacity: 0, stagger: 0.08, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: section.current, start: "top 70%" } });
+        return () => tween.kill();
       });
       return () => mm.revert();
     },
-    { scope: section },
+    { scope: ref },
   );
 
   return (
-    <section
-      id="services"
-      ref={section}
-      style={{ ["--area-deep" as string]: "#061a36" }}
-      className="on-deep grain-local relative overflow-hidden py-24 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0"
-    >
-      <div className="shell flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p className="eyebrow">{servicesIndexHero.kicker}</p>
-          <h2 className="mt-4 max-w-[14ch] text-[clamp(2.5rem,5.4vw,4.8rem)] leading-[0.95]">{servicesIndexHero.heading}</h2>
-          <p className="mt-5 max-w-xl text-muted-foreground">{servicesIndexHero.lede(TOTAL)}</p>
-        </div>
-        <Link href="/services" className="group inline-flex items-center gap-2 border-b border-border pb-1 text-sm font-medium hover:border-ink">
+    <section ref={ref} id="services" className="relative overflow-hidden py-24 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0">
+      <div className="shell flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHead n="02" eyebrow={servicesIndexHero.kicker} heading={servicesIndexHero.heading} intro={servicesIndexHero.lede(TOTAL)} size="md" />
+        <Link href="/services" className="group inline-flex shrink-0 items-center gap-2 font-semibold text-ink">
           View all services
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          <ArrowRight className="size-4 text-sky transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
 
-      <div ref={viewport} className="mt-12 snap-x snap-mandatory scroll-px-5 overflow-x-auto pb-4 [scrollbar-width:none] sm:scroll-px-8 lg:mt-12 lg:snap-none">
-        <div ref={track} className="flex w-max gap-5 px-5 sm:px-8 lg:gap-6 lg:px-[max(3rem,calc((100vw-1320px)/2+3rem))]">
-          {NAV_GROUPS.map((g, i) => {
-            const p = AREAS[g.id].palette;
-            return (
-              <article
-                key={g.id}
-                data-rail-card
-                style={{ ...areaStyle(g.id), background: p.light, color: p.deep }}
-                className="group relative flex w-[82vw] max-w-[380px] shrink-0 snap-start flex-col rounded-[2rem] p-6 lg:w-[min(400px,46svh)] lg:max-w-none"
-              >
-                <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] opacity-70">
-                  <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{g.services.length} services</span>
-                </div>
-                <CssOrb orb={AREAS[g.id].orb} className="mx-auto my-3 w-[62%] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-rotate-12 group-hover:scale-[1.06]" />
-                <h3 className="text-[2rem] leading-none" style={{ color: p.deep }}>
-                  <Link href={`/services#${g.id}`} className="outline-none after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] focus-visible:after:ring-4 focus-visible:after:ring-area">
-                    {g.name}
+      <div ref={track} className="mt-12 flex flex-col gap-5 px-5 sm:px-8 lg:mt-14 lg:flex-row lg:gap-6 lg:overflow-visible lg:px-[max(3rem,calc((100vw-1320px)/2+3rem))]">
+        {NAV_GROUPS.map((g, i) => (
+          <article
+            key={g.id}
+            {...spot}
+            className="spotlight ring-glow group/card relative flex shrink-0 flex-col overflow-hidden rounded-[2rem] border border-border bg-surface p-7 sm:p-9 lg:h-[min(62svh,560px)] lg:w-[min(560px,42vw)]"
+          >
+            <div className="flex items-start justify-between">
+              <span className="grid size-14 place-items-center rounded-2xl border border-sky/30 bg-sky/10 text-sky transition-transform duration-500 group-hover/card:-rotate-6 group-hover/card:scale-110">
+                <Glyph className="size-7">{g.icon}</Glyph>
+              </span>
+              <span className="text-6xl leading-none font-bold tracking-tighter text-foreground/[0.07] tabular-nums">0{i + 1}</span>
+            </div>
+            <h3 className="mt-7 text-[1.7rem] leading-tight font-bold tracking-[-0.03em]">
+              <Link href={`/services#${g.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+                {g.name}
+              </Link>
+            </h3>
+            <p className="mt-3 max-w-[44ch] text-[0.95rem] leading-relaxed text-muted-foreground">{g.summary}</p>
+            <ul className="relative z-10 mt-auto grid gap-1 pt-7">
+              {g.services.map((s) => (
+                <li key={s.key}>
+                  <Link
+                    href={s.href}
+                    className="group/link flex items-center justify-between gap-3 border-t border-border py-2.5 text-[0.95rem] text-foreground transition-colors hover:text-sky"
+                  >
+                    <span className="flex items-center gap-3">
+                      <Glyph className="size-4 text-faint transition-colors group-hover/link:text-sky">{s.icon}</Glyph>
+                      {s.name}
+                    </span>
+                    <ArrowUpRight className="size-4 text-faint transition-all group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-sky" />
                   </Link>
-                </h3>
-                <p className="mt-3 text-[0.92rem] leading-snug opacity-75">{g.summary}</p>
-                <ul className="relative z-10 mt-5 grid">
-                  {g.services.map((s) => (
-                    <li key={s.key}>
-                      <Link
-                        href={s.href}
-                        className="group/link flex items-center justify-between gap-3 border-t py-2 text-[0.9rem] font-medium"
-                        style={{ borderColor: `color-mix(in oklab, ${p.deep} 14%, transparent)` }}
-                      >
-                        {s.name}
-                        <ArrowUpRight className="size-4 opacity-50 transition-all group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:opacity-100" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
 
-      <div className="shell mt-6 hidden lg:block" aria-hidden="true">
-        <div className="h-px w-full bg-border">
-          <div ref={progress} className="h-px origin-left scale-x-0 bg-ink" />
+      {/* how far along the row you are (wide screens) */}
+      <div className="shell mt-10 hidden lg:block" aria-hidden="true">
+        <div className="relative h-px w-full bg-border">
+          <span ref={fill} className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-brand via-sky to-ice" />
         </div>
       </div>
     </section>

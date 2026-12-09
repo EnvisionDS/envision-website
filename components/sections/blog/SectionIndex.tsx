@@ -1,6 +1,6 @@
 "use client";
 // A contents list for long reading (blog posts' "In this article", legal pages' "On this page"): one link per section,
-// numbered in italic serif, and the section you are reading is lit, with a marker in the page's colour that glides beside it. Used in a sticky side column.
+// numbered, and the section you are reading is lit, with a marker that glides beside it. Used in a sticky side column.
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -51,7 +51,7 @@ export default function SectionIndex({
               {active ? (
                 <motion.span
                   layoutId={`toc-${ariaLabel}`}
-                  className="absolute -left-[2px] top-1 bottom-1 w-[3px] rounded-full bg-area"
+                  className="absolute -left-px top-0 h-full w-0.5 bg-gradient-to-b from-sky to-ice"
                   transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
                 />
               ) : null}
@@ -63,7 +63,7 @@ export default function SectionIndex({
                   active ? "text-ink" : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                {numbered ? <span className={cn("shrink-0 font-display italic tabular-nums", active ? "text-[color:var(--area-ink,var(--area))]" : "text-faint")}>{it.n ?? String(i + 1).padStart(2, "0")}</span> : null}
+                {numbered ? <span className={cn("shrink-0 tabular-nums", active ? "text-sky" : "text-faint")}>{it.n ?? String(i + 1).padStart(2, "0")}</span> : null}
                 <span>{it.t}</span>
               </a>
             </li>

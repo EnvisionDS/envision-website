@@ -51,19 +51,20 @@ export default function Work() {
             <article key={c.id} data-card className="md:sticky md:h-[min(78svh,680px)] md:pb-10" style={{ top: `${110 + i * 22}px` }}>
               <div
                 data-inner
-                className="group relative grid h-full origin-top overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-50px_rgba(10,26,51,.5)] md:grid-cols-[1fr_1.25fr]"
-                style={{ background: `color-mix(in oklab, ${c.color} 14%, #fffdf8)` }}
+                className="group relative grid h-full origin-top overflow-hidden rounded-[2rem] border border-border bg-surface md:grid-cols-[1fr_1.25fr]"
+                style={{ ["--c" as string]: c.color }}
               >
+                <div className="absolute -left-24 -top-24 size-72 rounded-full opacity-25 blur-3xl" style={{ background: c.color }} />
                 <div className="relative flex flex-col p-7 sm:p-10">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                     {c.sector} · {c.place}
                   </p>
-                  <h3 className="mt-5 text-[clamp(2.4rem,4.4vw,4rem)] leading-none" style={{ color: `color-mix(in oklab, ${c.color} 45%, #0a1a33)` }}>{c.name}</h3>
-                  <p className="display mt-4 text-2xl italic">“{c.headline}”</p>
+                  <h3 className="mt-5 text-[clamp(2rem,3.6vw,3.2rem)] leading-none font-bold tracking-[-0.04em]">{c.name}</h3>
+                  <p className="mt-4 text-lg font-semibold text-foreground">“{c.headline}”</p>
                   <p className="mt-4 line-clamp-4 leading-relaxed text-muted-foreground">{c.summary}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {[work.card.tag, ...c.tags].map((t) => (
-                      <li key={t} className="rounded-full border border-ink/15 px-3 py-1 text-xs text-foreground/80">
+                      <li key={t} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
                         {t}
                       </li>
                     ))}
@@ -72,13 +73,13 @@ export default function Work() {
                     href={`/work/${c.id}`}
                     className="mt-auto inline-flex w-fit items-center gap-2 pt-8 font-semibold text-ink after:absolute after:inset-0 after:content-['']"
                   >
-                    <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-ink">{work.card.open.label}</span>
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <span className="border-b border-sky/50 pb-0.5 transition-colors group-hover:border-sky">{work.card.open.label}</span>
+                    <ArrowRight className="size-4 text-sky transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
                 {/* the site, in a browser window that tilts toward you on hover */}
                 <div className="relative hidden items-center p-8 pl-0 md:flex [perspective:1400px]">
-                  <div className="w-full overflow-hidden rounded-2xl border border-ink/10 bg-card shadow-[0_40px_80px_-40px_rgba(10,26,51,.55)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] [transform:rotateY(-8deg)_rotateX(4deg)] group-hover:[transform:rotateY(0deg)_rotateX(0deg)_scale(1.02)]">
+                  <div className="w-full overflow-hidden rounded-2xl border border-border bg-background shadow-[0_40px_100px_-40px_rgba(0,0,0,.8)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] [transform:rotateY(-8deg)_rotateX(4deg)] group-hover:[transform:rotateY(0deg)_rotateX(0deg)_scale(1.02)]">
                     <div className="flex items-center gap-2 border-b border-border bg-muted/50 px-4 py-2.5" aria-hidden="true">
                       <i className="size-2 rounded-full bg-[#ff5f57]" />
                       <i className="size-2 rounded-full bg-[#febc2e]" />
@@ -101,12 +102,12 @@ export default function Work() {
         {/* reviews: the real ones haven't been supplied yet */}
         <div id={work.reviews.id} className="mt-20">
           <Reveal>
-            <h3 className="text-4xl">{work.reviews.heading}</h3>
+            <h3 className="text-2xl font-bold tracking-tight">{work.reviews.heading}</h3>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {work.reviews.items.map((r, k) => (
-              <Reveal key={r.name} delay={k * 0.06} className="flex flex-col rounded-3xl border border-dashed border-ink/20 bg-card/60 p-6">
-                <div className="flex gap-0.5 text-[#e39a2d]" aria-label={`${work.reviews.stars} stars`}>
+              <Reveal key={r.name} delay={k * 0.06} className="flex flex-col rounded-3xl border border-dashed border-border bg-surface/50 p-6">
+                <div className="flex gap-0.5 text-sky" aria-label={`${work.reviews.stars} stars`}>
                   {Array.from({ length: work.reviews.stars }).map((_, s) => (
                     <Star key={s} className="size-4 fill-current" />
                   ))}

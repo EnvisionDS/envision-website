@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Fraunces } from "next/font/google";
+import Script from "next/script";
 import "@fontsource/sora/400.css";
 import "@fontsource/sora/500.css";
 import "@fontsource/sora/600.css";
@@ -13,9 +13,6 @@ import CommandMenu from "@/components/layout/CommandMenu";
 import SmoothScroll from "@/components/fx/SmoothScroll";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { searchIndex } from "@/lib/search";
-
-// the display serif, with its soft and wonky axes (switched on for headings in globals.css)
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://envisiondigitalsolutions.com.au"),
@@ -33,12 +30,23 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#061a36",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#03070e" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f7fb" },
+  ],
 };
+
+// dark unless light was chosen (the theme switch saves it), applied before the page paints
+const THEME = `try { if (localStorage.getItem("envision-theme") === "light") document.documentElement.classList.remove("dark"); } catch (e) {}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-AU" className={fraunces.variable}>
+    <html lang="en-AU" className="dark" suppressHydrationWarning>
+      <head>
+        <Script id="theme" strategy="beforeInteractive">
+          {THEME}
+        </Script>
+      </head>
       <body>
         <a
           href="#main"

@@ -19,12 +19,12 @@ export default function Faq() {
           </Reveal>
         </div>
         <Reveal delay={0.1}>
-          <Accordion type="single" collapsible defaultValue="q0" className="border-t border-ink/15">
+          <Accordion type="single" collapsible defaultValue="q0" className="border-t border-border">
             {faq.items.map((f, i) => (
-              <AccordionItem key={f.q} value={`q${i}`} className="border-ink/15">
-                <AccordionTrigger className="gap-6 py-6 text-left font-display text-xl text-ink hover:no-underline sm:text-2xl [&>svg]:size-5 [&>svg]:text-ink">
+              <AccordionItem key={f.q} value={`q${i}`} className="border-border">
+                <AccordionTrigger className="gap-6 py-6 text-left text-lg font-semibold text-ink hover:no-underline sm:text-xl [&>svg]:size-5 [&>svg]:text-sky">
                   <span className="flex gap-5">
-                    <span className="mt-1.5 font-sans text-xs font-semibold tabular-nums text-faint">0{i + 1}</span>
+                    <span className="mt-1 text-xs font-semibold tabular-nums text-faint">0{i + 1}</span>
                     {f.q}
                   </span>
                 </AccordionTrigger>

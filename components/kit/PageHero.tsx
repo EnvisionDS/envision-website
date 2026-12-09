@@ -1,6 +1,5 @@
-// The opening of every inner page: a deep colour band (the page's service area, or Envision navy) with breadcrumbs,
-// the small capitals, a large serif heading whose words rise in, an intro, optional actions, and on the right either
-// a visual of the page's own or the area's 3D orb.
+// The opening of every inner page: breadcrumbs, the small capitals, a large heading whose words rise in, an intro,
+// optional actions, and an optional visual on the right. A soft glow and a fading grid sit behind.
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import SplitWords from "@/components/fx/SplitWords";
@@ -8,8 +7,6 @@ import Reveal from "@/components/fx/Reveal";
 import { toSegs } from "./Rich";
 import type { Rich as RichT } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
-import OrbCanvas from "@/components/three/OrbCanvas";
-import { areaOf, areaStyle } from "@/lib/palette";
 
 export default function PageHero({
   crumbs,
@@ -18,8 +15,6 @@ export default function PageHero({
   intro,
   actions,
   aside,
-  area,
-  orb,
   className,
 }: {
   crumbs?: { label: string; href?: string }[];
@@ -28,17 +23,15 @@ export default function PageHero({
   intro?: React.ReactNode;
   actions?: React.ReactNode;
   aside?: React.ReactNode;
-  /** a service area id (web, mkt, auto, consult) for its colours; Envision navy when left out */
-  area?: string;
-  /** show the area's 3D orb on the right (when there's no aside) */
-  orb?: boolean;
   className?: string;
 }) {
-  const side = aside ?? (orb ? <OrbCanvas orb={areaOf(area).orb} sceneKey={area ?? "home"} className="mx-auto aspect-square w-full max-w-[520px]" /> : null);
   return (
-    <section style={areaStyle(area)} className={cn("on-deep grain-local relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24", className)}>
-      <div aria-hidden="true" className="pointer-events-none absolute right-[-10%] top-[5%] -z-10 size-[60vmax] rounded-full bg-area opacity-30 blur-[120px] lg:size-[44vmax]" />
-      <div className={cn("shell grid items-center gap-12", side && "lg:grid-cols-[1.2fr_1fr]")}>
+    <section className={cn("relative isolate overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-24", className)}>
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute -top-40 left-1/2 h-[640px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand)_30%,transparent),transparent)] blur-2xl" />
+        <div className="grid-bg absolute inset-0 opacity-70" />
+      </div>
+      <div className={cn("shell grid items-center gap-12", aside && "lg:grid-cols-[1.25fr_1fr]")}>
         <div>
           {crumbs?.length ? (
             <Reveal y={8}>
@@ -65,7 +58,7 @@ export default function PageHero({
               <p className="eyebrow">{eyebrow}</p>
             </Reveal>
           ) : null}
-          <SplitWords as="h1" now delay={0.1} text={toSegs(title)} className="mt-6 max-w-[16ch] text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.95]" />
+          <SplitWords as="h1" now delay={0.1} text={toSegs(title)} className="mt-5 max-w-[18ch] text-[clamp(2.5rem,6vw,5.4rem)] leading-[1] font-bold tracking-[-0.045em]" />
           {intro ? (
             <Reveal delay={0.35}>
               <div className="mt-7 max-w-[56ch] text-base leading-relaxed text-muted-foreground sm:text-lg">{intro}</div>
@@ -77,9 +70,9 @@ export default function PageHero({
             </Reveal>
           ) : null}
         </div>
-        {side ? (
+        {aside ? (
           <Reveal delay={0.25} className="relative">
-            {side}
+            {aside}
           </Reveal>
         ) : null}
       </div>

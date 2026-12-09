@@ -1,6 +1,6 @@
 "use client";
-// 04, THE RESULTS (only for projects whose client has shared figures), on a pastel band in the project's colour: from
-// where we started to now, played month by month as you scroll. On wide screens the chapter holds still while the timeline moves from the first month to the
+// 04, THE RESULTS (only for projects whose client has shared figures): from where we started to now, played month by
+// month as you scroll. On wide screens the chapter holds still while the timeline moves from the first month to the
 // last, each month's bars rise and every figure counts on to that month's number (follows the scroll). On phones the
 // same plays as the chart scrolls through the screen. The figures are exactly those in lib/work.tsx; the page is
 // written with the latest month's numbers, so it reads complete without JavaScript or with reduced motion.
@@ -100,25 +100,25 @@ export default function CaseResults({ c, r, n, title }: { c: Case; r: Results; n
 
   const id = `results-${c.id}`;
   return (
-    <section ref={root} aria-labelledby={id} className="group relative bg-area-light data-[pin]:h-[280vh]">
+    <section ref={root} aria-labelledby={id} className="group relative data-[pin]:h-[280vh]">
       <div className="shell py-20 sm:py-28 group-data-[pin]:sticky group-data-[pin]:top-0 group-data-[pin]:flex group-data-[pin]:h-svh group-data-[pin]:items-center group-data-[pin]:py-0 group-data-[pin]:pt-16">
         <div className="grid w-full gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 group-data-[pin]:gap-y-8">
           {/* the heading, the period and where the figures come from */}
           <div className="lg:col-start-1 lg:row-start-1">
             <ChapterHead n={n} title={title} id={id} />
             <Reveal delay={0.08}>
-              <p className="mt-6 inline-flex rounded-full bg-area-deep px-3.5 py-1.5 text-xs font-semibold text-[#fffdf8]">{r.period}</p>
-              <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">{r.source}</p>
+              <p className="mt-6 inline-flex rounded-full border border-sky/30 bg-sky/10 px-3 py-1 text-xs font-semibold text-sky">{r.period}</p>
+              <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-faint">{r.source}</p>
             </Reveal>
           </div>
 
           {/* the chart: a timeline of the months, and each figure's bars rising month by month */}
           <Reveal delay={0.12} className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-            <figure ref={chart} aria-hidden="true" className="rounded-[2rem] bg-card p-5 shadow-[0_30px_60px_-34px_rgba(58,38,12,.35)] sm:p-8">
+            <figure ref={chart} aria-hidden="true" className="rounded-3xl border border-border bg-surface p-5 sm:p-7">
               <ol className="relative flex justify-between">
-                <span className="absolute left-[6px] right-[6px] top-[5px] h-0.5 bg-area-light" />
+                <span className="absolute left-[6px] right-[6px] top-[5px] h-0.5 bg-surface-2" />
                 <span
-                  className="absolute left-[6px] top-[5px] h-0.5 origin-left bg-area"
+                  className="absolute left-[6px] top-[5px] h-0.5 origin-left bg-gradient-to-r from-brand to-ice"
                   style={{ width: "calc(100% - 12px)", transform: `scaleX(${started ? t : 0})` }}
                 />
                 {r.months.map((mo, i) => (
@@ -126,8 +126,8 @@ export default function CaseResults({ c, r, n, title }: { c: Case; r: Results; n
                     <span
                       className={cn(
                         "size-3 rounded-full border-2 transition-colors duration-300",
-                        started && i <= shown ? "border-area bg-area" : "border-border bg-card",
-                        started && i === shown && "ring-[6px] ring-area/20",
+                        started && i <= shown ? "border-sky bg-sky" : "border-border bg-surface",
+                        started && i === shown && "shadow-[0_0_0_6px_color-mix(in_srgb,var(--sky)_20%,transparent)]",
                       )}
                     />
                     <b className={cn("mt-3 text-sm font-semibold transition-colors", started && i <= shown ? "text-ink" : "text-faint")}>{mo}</b>
@@ -161,7 +161,7 @@ export default function CaseResults({ c, r, n, title }: { c: Case; r: Results; n
                               <span
                                 className={cn(
                                   "w-full rounded-t-md",
-                                  now ? "bg-area" : j === 0 ? "bg-input" : "bg-area/40",
+                                  now ? "bg-gradient-to-t from-brand via-sky to-ice" : j === 0 ? "bg-faint/35" : "bg-sky/45",
                                 )}
                                 style={{ height: `${(v / max) * 78 * grow}%` }}
                               />
@@ -178,7 +178,7 @@ export default function CaseResults({ c, r, n, title }: { c: Case; r: Results; n
               <figcaption className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
                 {r.months.map((mo, i) => (
                   <span key={mo} className="inline-flex items-center gap-2">
-                    <i className={cn("size-2.5 rounded-full", i === last ? "bg-area" : i === 0 ? "bg-input" : "bg-area/40")} />
+                    <i className={cn("size-2.5 rounded-sm", i === last ? "bg-gradient-to-t from-brand to-ice" : i === 0 ? "bg-faint/35" : "bg-sky/45")} />
                     {mo}
                   </span>
                 ))}
@@ -189,18 +189,18 @@ export default function CaseResults({ c, r, n, title }: { c: Case; r: Results; n
           {/* the figures, counting on month by month */}
           <ul className="grid gap-4 sm:grid-cols-2 lg:col-start-1 lg:row-start-2">
             {r.items.map((it, i) => (
-              <Reveal as="li" key={it.short} delay={0.05 * i} className="flex flex-col rounded-3xl bg-card p-5 shadow-[0_20px_40px_-30px_rgba(58,38,12,.3)] group-data-[pin]:p-4">
-                <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-area-light text-area-deep">
+              <Reveal as="li" key={it.short} delay={0.05 * i} className="flex flex-col rounded-3xl border border-border bg-surface p-5 group-data-[pin]:p-4">
+                <span aria-hidden="true" className="grid size-10 place-items-center rounded-xl border border-border bg-surface-2 text-sky">
                   <svg viewBox="0 0 24 24" className="size-5 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.6] [&>*]:[stroke-dasharray:80] [&>*]:animate-[draw_1.6s_cubic-bezier(.16,1,.3,1)_both] motion-reduce:[&>*]:animate-none">
                     {ICONS[it.icon]}
                   </svg>
                 </span>
-                <b aria-hidden="true" className="mt-4 text-[clamp(2rem,3vw,2.6rem)] group-data-[pin]:mt-3 group-data-[pin]:text-[2.1rem] display leading-none tabular-nums">
+                <b aria-hidden="true" className="mt-4 text-[clamp(2rem,3vw,2.6rem)] group-data-[pin]:mt-3 group-data-[pin]:text-[2.1rem] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
                   {valueAt(it.series)}
                   {it.unit ?? ""}
                 </b>
                 <span className="mt-2 text-sm leading-snug text-muted-foreground">{it.label}</span>
-                <em className="mt-3 inline-flex items-center gap-1 self-start rounded-full bg-area-light px-2.5 py-1 text-xs font-semibold not-italic text-area-deep">
+                <em className="mt-3 inline-flex items-center gap-1 self-start rounded-full bg-sky/10 px-2.5 py-1 text-xs font-semibold not-italic text-sky">
                   <span aria-hidden="true">↑</span> {it.change}
                 </em>
                 <span className="sr-only">{r.months.map((mo, j) => `${mo}: ${fmt(it.series[j], it.unit)}`).join(", ")}.</span>

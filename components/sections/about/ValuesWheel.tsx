@@ -3,8 +3,7 @@
 // the six values). Pick a ring (or Previous / Next, or the arrow keys) and the wheel turns the shortest way round until
 // that arm points at the panel (to the right on a wide screen, down on a narrow one); the arm lights in the item's colour
 // and the panel shows it, with a counter "01 / 08". While on screen it steps round on its own every 5 seconds until
-// someone picks a ring (never with reduced motion). On paper, with a coconut panel; the eight items take the service
-// areas' colours in turn (blue, coral, teal, amber).
+// someone picks a ring (never with reduced motion).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
@@ -13,14 +12,9 @@ import SectionHead from "@/components/kit/SectionHead";
 import Reveal from "@/components/fx/Reveal";
 import { Arm, ArmGradient, MARK, at, pct } from "./Mark";
 import { cn } from "@/lib/utils";
-import { AREAS } from "@/lib/palette";
 
 const ITEMS = values.items;
 const N = ITEMS.length;
-// each item's colour, from the service areas in turn; `ink` is a darker mix of it for small text on paper
-const TONES = ["web", "mkt", "auto", "consult"].map((id) => AREAS[id].palette);
-const tone = (k: number) => TONES[k % TONES.length];
-const inkOf = (c: string) => `color-mix(in srgb, ${c} 62%, #0a1a33)`;
 
 export default function ValuesWheel() {
   const reduce = useReducedMotion();
@@ -94,10 +88,15 @@ export default function ValuesWheel() {
   };
 
   const item = ITEMS[cur];
-  const col = tone(cur);
 
   return (
-    <section id={values.id} aria-label={values.ariaLabel} className="relative overflow-hidden bg-background py-28 lg:py-36">
+    <section id={values.id} aria-label={values.ariaLabel} className="relative overflow-hidden py-24 sm:py-32">
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div
+          className="absolute top-1/2 left-1/4 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-3xl transition-colors duration-700"
+          style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${item.color} 22%, transparent), transparent)` }}
+        />
+      </div>
       <div className="shell">
         <SectionHead eyebrow={values.tag} heading={values.heading} intro={values.intro} />
 
@@ -121,8 +120,8 @@ export default function ValuesWheel() {
                 )}
                 style={{
                   background: narrow
-                    ? `linear-gradient(to bottom, ${col.base}, transparent)`
-                    : `linear-gradient(to right, ${col.base}, transparent)`,
+                    ? `linear-gradient(to bottom, ${item.color}, transparent)`
+                    : `linear-gradient(to right, ${item.color}, transparent)`,
                 }}
               />
               <div
@@ -133,9 +132,16 @@ export default function ValuesWheel() {
                   <defs>
                     <ArmGradient id="vwArm" />
                     <radialGradient id="vwDisc">
-                      <stop offset="0" style={{ stopColor: "var(--card)" }} />
-                      <stop offset="1" style={{ stopColor: "var(--surface-2)" }} />
+                      <stop offset="0" style={{ stopColor: "var(--surface-2)" }} />
+                      <stop offset="1" style={{ stopColor: "var(--surface)" }} />
                     </radialGradient>
+                    <filter id="vwGlow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="1.2" result="b" />
+                      <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
                   </defs>
                   <circle cx="50" cy="50" r="48" fill="url(#vwDisc)" stroke="var(--border)" strokeWidth=".6" />
                   <circle cx="50" cy="50" r="62" fill="none" stroke="var(--border)" strokeWidth=".3" strokeDasharray="1 2" />
@@ -144,8 +150,8 @@ export default function ValuesWheel() {
                       <g opacity={k === cur ? 0 : 0.55} className="transition-opacity duration-500">
                         <Arm fill="url(#vwArm)" stroke="url(#vwArm)" />
                       </g>
-                      <g opacity={k === cur ? 1 : 0} className="transition-opacity duration-500">
-                        <Arm fill={tone(k).base} stroke={tone(k).base} />
+                      <g opacity={k === cur ? 1 : 0} filter="url(#vwGlow)" className="transition-opacity duration-500">
+                        <Arm fill={it.color} stroke={it.color} />
                       </g>
                     </g>
                   ))}
@@ -169,17 +175,15 @@ export default function ValuesWheel() {
                         aria-controls="vw-panel"
                         tabIndex={on ? 0 : -1}
                         className={cn(
-                          "absolute grid size-10 place-items-center rounded-full border bg-card transition-[box-shadow,border-color,color,transform,background-color] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] sm:size-12",
-                          on ? "" : "border-border text-muted-foreground hover:border-ink/30 hover:text-ink",
+                          "absolute grid size-10 place-items-center rounded-full border bg-background transition-[box-shadow,border-color,color,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] sm:size-12",
+                          on ? "text-ink" : "border-border text-muted-foreground hover:border-sky/60 hover:text-ink",
                         )}
                         style={{
                           left: pct(rx),
                           top: pct(ry),
                           transform: `translate(-50%,-50%) rotate(${-rot}deg) scale(${on ? 1.12 : 1})`,
-                          borderColor: on ? tone(k).base : undefined,
-                          background: on ? tone(k).light : undefined,
-                          color: on ? inkOf(tone(k).base) : undefined,
-                          boxShadow: on ? `0 0 0 4px color-mix(in srgb, ${tone(k).base} 16%, transparent), 0 14px 28px -14px rgba(10,26,51,.35)` : undefined,
+                          borderColor: on ? it.color : undefined,
+                          boxShadow: on ? `0 0 0 4px color-mix(in srgb, ${it.color} 18%, transparent), 0 0 32px -4px ${it.color}` : undefined,
                         }}
                       >
                         <svg viewBox="0 0 24 24" className="size-[18px] sm:size-5" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -208,34 +212,33 @@ export default function ValuesWheel() {
             <div
               id="vw-panel"
               aria-live={auto ? "off" : "polite"}
-              className="relative overflow-hidden rounded-[2rem] border border-border bg-card p-7 shadow-[0_30px_60px_-30px_rgba(10,26,51,.25)] sm:p-10"
+              className="relative overflow-hidden rounded-3xl border border-border bg-surface p-7 sm:p-10"
+              style={{ boxShadow: `0 40px 100px -60px ${item.color}` }}
             >
-              <span className="absolute inset-x-0 top-0 h-1.5 transition-colors duration-500" style={{ background: col.base }} aria-hidden="true" />
+              <span className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${item.color}, transparent)` }} aria-hidden="true" />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.article
                   key={item.id}
                   id={item.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="grid size-11 place-items-center rounded-full" style={{ background: col.light, color: inkOf(col.base) }}>
+                    <span className="grid size-11 place-items-center rounded-2xl border border-border bg-background/60 text-sky">
                       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         {item.icon}
                       </svg>
                     </span>
-                    <p className="text-xs font-semibold tracking-[0.2em] uppercase" style={{ color: inkOf(col.base) }}>
-                      {item.tag}
-                    </p>
+                    <p className="text-xs font-semibold tracking-[0.2em] text-sky uppercase">{item.tag}</p>
                   </div>
-                  <h3 className="mt-6 text-[clamp(1.7rem,2.8vw,2.4rem)] leading-[1.08]">{item.heading}</h3>
+                  <h3 className="mt-6 text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.12] font-bold tracking-[-0.03em]">{item.heading}</h3>
                   <p className="mt-4 leading-relaxed text-muted-foreground sm:text-lg">{item.text}</p>
                   <ul className="mt-6 space-y-3">
                     {item.points.map((pt) => (
                       <li key={pt} className="flex gap-3 text-foreground">
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full" style={{ background: col.light, color: inkOf(col.base) }}>
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-sky/15 text-sky">
                           <Check className="size-3" aria-hidden="true" />
                         </span>
                         <span>{pt}</span>
@@ -248,7 +251,7 @@ export default function ValuesWheel() {
                 <button
                   type="button"
                   onClick={() => pick(cur - 1)}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border px-4 text-sm font-semibold text-ink transition-colors hover:bg-muted"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border px-4 text-sm font-semibold text-ink transition-colors hover:border-sky/60"
                 >
                   <ChevronLeft className="size-4" aria-hidden="true" />
                   {values.nav.prev}
@@ -257,7 +260,7 @@ export default function ValuesWheel() {
                 <button
                   type="button"
                   onClick={() => pick(cur + 1)}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border px-4 text-sm font-semibold text-ink transition-colors hover:bg-muted"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border px-4 text-sm font-semibold text-ink transition-colors hover:border-sky/60"
                 >
                   {values.nav.next}
                   <ChevronRight className="size-4" aria-hidden="true" />

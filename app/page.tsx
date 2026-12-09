@@ -11,7 +11,8 @@ import Faq from "@/components/sections/home/Faq";
 import ContactSection from "@/components/sections/home/ContactSection";
 import Marquee from "@/components/fx/Marquee";
 import { hero } from "@/lib/content/home";
-import Rich from "@/components/kit/Rich";
+import { MENU_SERVICES } from "@/lib/nav";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Envision Digital",
@@ -21,15 +22,20 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <Hero eyebrow={hero.eyebrow} headline={hero.headline} sub={hero.sub} ctas={hero.ctas} />
-      {/* the other headlines, drifting past on the deep band */}
-      <div className="on-deep overflow-hidden border-y border-border py-5" style={{ ["--area-deep" as string]: "#0a1a33" }}>
-        <Marquee seconds={60}>
-          {hero.rotatingTitles.slice(1).map((t, i) => (
-            <span key={i} className="display flex items-center gap-8 px-8 text-2xl whitespace-nowrap sm:text-3xl">
-              <Rich text={t.title} />
-              <span className="size-2 rounded-full bg-area-accent" aria-hidden="true" />
-            </span>
+      <Hero
+        eyebrow={hero.eyebrow}
+        titles={hero.rotatingTitles.map((t) => ({ title: t.title.map((s) => (typeof s === "string" ? s : "em" in s ? { em: s.em } : "strong" in s ? s.strong : s.link)), services: t.services }))}
+        sub={hero.sub}
+        ctas={{ primary: hero.ctas[0], secondary: hero.ctas[1] }}
+      />
+      {/* every service, drifting past */}
+      <div className="border-y border-border bg-surface/60 py-5">
+        <Marquee seconds={70}>
+          {MENU_SERVICES.map((s) => (
+            <Link key={s.key} href={s.href} className="group flex items-center gap-6 px-6 text-lg font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-ink">
+              {s.name}
+              <span className="size-1.5 rounded-full bg-sky/60 transition-colors group-hover:bg-sky" aria-hidden="true" />
+            </Link>
           ))}
         </Marquee>
       </div>

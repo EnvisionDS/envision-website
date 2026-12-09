@@ -1,12 +1,10 @@
-// A closing call to action: a large rounded card in the area's deep colours (Envision navy by default) with glossy orbs
-// drifting at its edge, a serif heading, a line of text and two buttons. Used at the foot of pages, above the footer.
+// A closing call to action: a large rounded panel with a moving glow, a heading, a line of text and two buttons.
+// Used at the foot of pages, just above the footer.
 import Btn from "./Btn";
 import SplitWords from "@/components/fx/SplitWords";
 import Reveal from "@/components/fx/Reveal";
 import { toSegs } from "./Rich";
 import type { Rich as RichT } from "@/lib/content/types";
-import CssOrb from "@/components/three/CssOrb";
-import { AREAS, areaOf, areaStyle } from "@/lib/palette";
 
 export default function CtaBand({
   eyebrow,
@@ -15,7 +13,6 @@ export default function CtaBand({
   primary,
   secondary,
   children,
-  area,
 }: {
   eyebrow?: string;
   heading: RichT | string;
@@ -23,37 +20,28 @@ export default function CtaBand({
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
   children?: React.ReactNode;
-  /** a service area id for its colours; Envision navy when left out */
-  area?: string;
 }) {
-  // the orbs at the edge: this area's, then two others
-  const others = Object.keys(AREAS).filter((k) => k !== area).slice(0, 2);
   return (
     <section className="shell py-24 sm:py-32">
-      <div
-        style={areaStyle(area)}
-        className="on-deep grain-local relative isolate overflow-hidden rounded-[2rem] !bg-[linear-gradient(135deg,var(--area-deep),color-mix(in_srgb,var(--area)_70%,var(--area-deep)))] px-6 py-16 sm:px-14 sm:py-20"
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[42%] md:block">
-          <CssOrb orb={areaOf(area).orb} className="absolute -right-10 -top-10 w-56 motion-safe:animate-[float_9s_ease-in-out_infinite]" />
-          <CssOrb orb={areaOf(others[0]).orb} sprinkles={false} className="absolute right-24 top-1/2 w-32 motion-safe:animate-[float_11s_ease-in-out_infinite_reverse]" />
-          <CssOrb orb={areaOf(others[1]).orb} sprinkles={false} className="absolute -bottom-8 right-6 w-40 motion-safe:animate-[float_13s_ease-in-out_infinite]" />
+      <div className="relative isolate overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-16 text-center sm:px-12 sm:py-24">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/2 animate-[spin_30s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent,color-mix(in_srgb,var(--sky)_35%,transparent),transparent_40%,color-mix(in_srgb,var(--brand)_40%,transparent),transparent_70%)] blur-3xl motion-reduce:animate-none" />
+          <div className="grid-bg absolute inset-0 opacity-60" />
         </div>
-        <div className="max-w-2xl">
         {eyebrow ? (
           <Reveal y={8}>
-            <p className="eyebrow">{eyebrow}</p>
+            <p className="eyebrow justify-center">{eyebrow}</p>
           </Reveal>
         ) : null}
-        <SplitWords as="h2" text={toSegs(heading)} className="mt-5 max-w-[18ch] text-[clamp(2.2rem,5vw,4.2rem)] leading-[1]" />
+        <SplitWords as="h2" text={toSegs(heading)} className="mx-auto mt-5 max-w-[20ch] text-[clamp(2rem,4.6vw,3.8rem)] leading-[1.04] font-bold tracking-[-0.035em]" />
         {text ? (
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">{text}</p>
+            <p className="mx-auto mt-6 max-w-[56ch] text-base leading-relaxed text-muted-foreground sm:text-lg">{text}</p>
           </Reveal>
         ) : null}
         {primary || secondary ? (
           <Reveal delay={0.18}>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               {primary ? (
                 <Btn href={primary.href} size="lg">
                   {primary.label}
@@ -68,7 +56,6 @@ export default function CtaBand({
           </Reveal>
         ) : null}
         {children}
-        </div>
       </div>
     </section>
   );

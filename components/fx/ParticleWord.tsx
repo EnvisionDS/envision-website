@@ -56,7 +56,7 @@ export default function ParticleWord({ word = "ENVISION", className }: { word?: 
     };
 
     const colours = () => {
-      const dark = !!canvas.closest(".on-deep");
+      const dark = document.documentElement.classList.contains("dark");
       return dark ? [[21, 97, 173], [143, 211, 244]] : [[159, 182, 211], [15, 58, 110]];
     };
 

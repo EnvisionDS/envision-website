@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: pageMeta.blog.title, description: pag
 export default function Page() {
   return (
     <>
-      <PageHero crumbs={blogIndex.crumbs} eyebrow={blogIndex.kicker} title={blogIndex.heading} intro={blogIndex.lede} orb />
+      <PageHero crumbs={blogIndex.crumbs} eyebrow={blogIndex.kicker} title={blogIndex.heading} intro={blogIndex.lede} className="pb-14 sm:pb-16" />
       <BlogBrowser posts={POSTS.map(toCard)} topics={TOPICS} />
       <CtaBand
         eyebrow={blogCta.label}
