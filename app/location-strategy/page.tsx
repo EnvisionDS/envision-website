@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ServicePage from "@/components/services/ServicePage";
-import "@/lib/fonts/site";
 import "@/styles/base.css";
 import { SERVICE_BY_KEY } from "@/lib/services";
 

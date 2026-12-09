@@ -1,13 +1,13 @@
 // Behaviour checks for the nav bar and the homepage's first screen, against a running server (SITE_URL names it; the
 // default is http://localhost:3211). Prints PASS or FAIL per check and a count at the end; exits 1 when one fails.
-const { chromium } = require('./browser.cjs');
+const { chromium, LAUNCH } = require('./browser.cjs');
 const dir = require('./browser.cjs').shotsDir();
 const base = require('./browser.cjs').SITE_URL;
 const results = [];
 const check = (name, ok, detail = '') => { results.push((ok ? 'PASS  ' : 'FAIL  ') + name + (detail ? '  [' + detail + ']' : '')); };
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(LAUNCH);
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
   await ctx.route('**/*', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));   // nothing here can send a form
   const page = await ctx.newPage();

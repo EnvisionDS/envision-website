@@ -6,7 +6,8 @@
    html.mo            set by the script once motion is on (never with reduced motion), so nothing is hidden without it.
    .mo-split          a paragraph or heading split into words: each word (.mo-w) sits in a mask (.mo-m) and rises out of it
                       when .mo-in is added, one after another (--wi counts the words; --hb / --mb wait for the section's
-                      turn). .mo-small is the quicker, flatter rise for paragraphs.
+                      turn). .mo-small is the quicker, flatter rise for paragraphs. .mo-now shows the words in place at
+                      once, for what was already on screen when a slow page's script started.
 
    The other pages' script (lib/client/service.js) drives the same motion with its own class names: .rv is something that
    rises into view; it gets .pre while it waits below the screen and .in as it arrives (the homepage's .reveal and
@@ -38,6 +39,9 @@ html.mo .mo-split.mo-small.mo-in .mo-w {
   transition: translate 0.75s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.6s ease;
   transition-delay: calc(min(var(--wi) * 18ms, 800ms) + var(--mb, 100ms));
 }
+/* .mo-now: on a slow load the first screen had been on show for a second or more before the script started, so what was
+   on screen then is shown in place at once instead of rising (lib/client/service.js) */
+html.mo .mo-split.mo-in.mo-now .mo-w { transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal:not(.visible) { opacity: 1; }

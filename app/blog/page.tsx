@@ -3,7 +3,6 @@ import { BlogIndex } from "@/components/blog/Blog";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import ServiceScripts from "@/components/scripts/ServiceScripts";
-import "@/lib/fonts/site";
 import "@/styles/base.css";
 
 export const metadata: Metadata = {

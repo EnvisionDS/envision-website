@@ -132,7 +132,6 @@ export default function Finder() {
               </radialGradient>
             </defs>
             <circle className="fd-ring" cx="200" cy="200" r="120" />
-            <circle className="fd-ring d" cx="200" cy="200" r="92" />
             <circle className="fd-ring" cx="200" cy="200" r="55" />
             <g className="beams" />
             <g className="fd-stars" />
@@ -142,6 +141,12 @@ export default function Finder() {
               you
             </text>
           </svg>
+          {/* the dashed ring, in an SVG of its own under the one above, so the whole layer turns (styles/finder.css) */}
+          <div className="fd-turn">
+            <svg viewBox="0 0 400 400">
+              <circle className="fd-ring d" cx="200" cy="200" r="92" />
+            </svg>
+          </div>
         </div>
       </div>
     </section>

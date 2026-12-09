@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+// the site's font: its class on <html> defines --font-sora, which the --font-sans token starts with
+import { sora } from "@/lib/fonts/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +22,7 @@ const THEME = `try { if (localStorage.getItem("envision-theme") === "light") doc
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={sora.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
       </head>

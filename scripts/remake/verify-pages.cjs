@@ -21,7 +21,7 @@ let pass = 0, fail = 0;
 const ok = (c, msg, extra) => { if (c) { pass++; console.log('PASS  ' + msg); } else { fail++; console.log('FAIL  ' + msg + (extra !== undefined ? '  ' + JSON.stringify(extra) : '')); } };
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(b.LAUNCH);
   for (const pg of PAGES) {
     // ---- desktop, motion on
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });

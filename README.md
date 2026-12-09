@@ -1,8 +1,10 @@
 # Envision Digital Solutions website
 
 Next.js 16 (App Router, Turbopack) with React, TypeScript and Tailwind CSS v4, the same stack as the live site at
-envisiondigitalsolutions.com.au. The font (Sora) is stored with the site through Fontsource (`lib/fonts/site.ts`), so
-the build fetches nothing from Google; Vercel Analytics is in the root layout.
+envisiondigitalsolutions.com.au. The font (Sora) is stored with the site: `next/font/local` serves the files Fontsource
+ships (`lib/fonts/site.ts`), so the build fetches nothing from Google, and `app/layout.tsx` sets it once for every
+page. Until it arrives, text is drawn in a fallback face sized to take the same space (`lib/fonts/sora-fallback.css`),
+so it barely moves when the font lands. Vercel Analytics is in the root layout.
 
 ```bash
 npm install
@@ -41,7 +43,7 @@ component that owns the part.
   page through `app/globals.css`, and available as Tailwind utilities too.
 - `styles/base.css`: the page's base: the reset, the page's ground, ink and type, bold headings, the default focus
   ring, the skip link, the backdrop behind the whole page and the containers the 3D scenes draw into. Imported by every
-  page's file under `app/`, beside the font. Its reset (`* { margin: 0; padding: 0 }`) is in no cascade layer, so a
+  page's file under `app/`. Its reset (`* { margin: 0; padding: 0 }`) is in no cascade layer, so a
   Tailwind spacing utility does not override it: spacing is written in each part's stylesheet.
 - `styles/ui.css`: the shared building blocks: the page column (`.shell`), the button (`.button`), the card (`.card`,
   with `--link` and `--lit`), the small label inside a part (`.tag`), the light inside a card that follows the cursor
@@ -52,9 +54,13 @@ component that owns the part.
   and the lead (`.section__lead`). On the homepage the `block` and `eyebrow` classes stay on the markup because
   `lib/client/home.js` finds what it animates by them; on the other pages the label, heading and lead sit in a
   `.sec-head` box, which `lib/client/service.js` brings in piece by piece.
-- `styles/motion.css`: things rising into view and headings rising word by word, for both scripts' class names.
+- `styles/motion.css`: things rising into view and headings rising word by word, for both scripts' class names. On a
+  slow load, where the first screen has already been showing for a second when the script starts, the script leaves
+  it in place (`.mo-now`) rather than hiding it and raising it again.
 - `components/site/SiteNav.tsx`, `styles/site-nav.css`, `lib/client/nav.js`: the nav bar, the same one on every page,
-  with the Services panel (the mega menu), the phone menu and the light/dark switch.
+  with the Services panel (the mega menu), the phone menu and the light/dark switch. `nav.js` also exports
+  `followScroll`, the one pass per frame that everything following the scroll shares (the bar's own parts and the
+  homepage's): every part reads layout first, then every part writes.
 - `components/site/Footer.tsx`, `styles/site-footer.css`: the footer, the same one on every page.
 - `components/site/Torch.tsx`, `styles/torch.css`: the soft light that follows the cursor (`<Torch home />` on the
   homepage, `<Torch />` elsewhere).
@@ -127,6 +133,11 @@ Run these from the repo's folder, with the dev server running (`SITE_URL` names 
 `http://localhost:3211`). They use a Playwright that npx has already cached; the repo does not depend on it. No check
 can send the contact form: every request that is not a GET is blocked.
 
+On a Mac the two behaviour checks start the browser with the pages' 3D drawn on the graphics chip, as a visitor's
+device draws it (`LAUNCH` in `browser.cjs`). Drawn on the processor, which is what a headless browser does when left to
+itself, a scene takes every core and many seconds on a busy machine, and the checks failed on timing alone.
+`CHECKS_SOFTWARE_3D=1` goes back to that.
+
 - `verify.cjs`: 32 behaviour checks on the nav bar and the homepage's first screen (the intro, the mega menu, the phone
   menu, the theme switch, the contact pop-up; the last is that no script error or failed request turned up). Screenshots go to `_proto/shots/`. Like `verify-pages.cjs`, it exits 1
   when a check fails.
@@ -158,5 +169,24 @@ New work uses the design tokens by name and never a raw colour or size.
   its behaviour starts cleanly.
 - `lib/client/grand-scenes.js`: the three.js scenes behind the openings (the sea on the homepage, the rings on
   Services, a ribbon on each service, light converging on Contact, dust on the legal pages and the calls to book, the
-  mark and Melbourne on About). A stage is any element with `data-scene="<name>"`.
+  mark and Melbourne on About). A stage is any element with `data-scene="<name>"`. It also holds what every script
+  that draws shares, so a scene costs nothing it doesn't have to:
+  - a scene is drawn only while part of its stage is on screen (`SEEN`, `onScreen`), and with reduced motion it is
+    drawn once and left;
+  - where a stage is on the screen comes from `place(el)` and `travel(place)`, which work it out from the page's
+    scroll without making the browser lay the page out in the middle of a frame;
+  - easing is timed by the clock (`glide(k, n)`; a scene's `update(t, n)` gets `n`, the sixtieths of a second since
+    its last draw), so motion keeps its speed at any redraw rate;
+  - a scene with nothing new to show says so (`still()`: the footer's sign once its word has formed, the About film
+    while paused) and is not drawn until something changes; a scene whose look changes after it is built asks for
+    one more frame (`redraw` in the builder's context: the globe, once its land is placed);
+  - `SOFT` lists the scenes drawn without antialiasing (soft points, where it changes nothing anyone can see) and
+    says why the others keep it; `quiet(renderer)` switches off three.js's shader checks, which stalled the page.
+- `lib/client/rest.js`: whether anyone is using the page. A loop that draws on its own (a 3D scene, the homepage's
+  hero lens) draws every frame while a visitor scrolls, moves the pointer, touches or types, and about 30 times a
+  second once the page has been left alone for a moment.
+- `lib/client/globe.js`, `lib/client/globe-land.bin`, `scripts/globe-land.cjs`: the globe on About. Which points are
+  land comes from two masks worked out ahead of time and stored in `globe-land.bin`. `node scripts/globe-land.cjs`
+  makes that file again from `world-atlas` and `topojson-client`, which are dev dependencies used only by that
+  script; run it only if those packages change or the globe needs other masks.
 - `public/img/`: photos.

@@ -16,6 +16,8 @@ export type Case = {
   url: string;
   sector: string;
   place: string;
+  // an <img> in a logo loads lazily: the logos sit far down the homepage, and an eager image would be preloaded in the
+  // page's <head>, where it competes with the stylesheets for the first paint
   logo: React.ReactNode;
   shot: string;
   shotAlt: string;
@@ -43,7 +45,7 @@ export const CASES: Case[] = [
     // image logos below (it sits on a light plate in both themes, styles/our-work.css)
     logo: (
       <span className="logo-eden" style={{ color: "#1d2a22" }}>
-        <img src="/img/work/eden-mark.svg" alt="" width="34" height="25" />
+        <img src="/img/work/eden-mark.svg" alt="" width="34" height="25" loading="lazy" decoding="async" />
         <span>
           Eden<b style={{ color: "#008037" }}>Care</b>
         </span>
@@ -79,7 +81,7 @@ export const CASES: Case[] = [
     url: "https://greater-health.com.au/",
     sector: "Mobile exercise physiology",
     place: "South East Melbourne",
-    logo: <img className="logo-gh" src="/img/work/gh-logo.png" alt="" width="102" height="36" />,
+    logo: <img className="logo-gh" src="/img/work/gh-logo.png" alt="" width="102" height="36" loading="lazy" decoding="async" />,
     shot: "/img/work/gh-home.jpg",
     shotAlt: "The Greater Health homepage: Exercise Physiology that comes to your local gym",
     headline: "Exercise Physiology that comes to you",
@@ -110,7 +112,7 @@ export const CASES: Case[] = [
     url: "https://macroplan.com.au/",
     sector: "Urban economics, property research and planning",
     place: "Melbourne, Sydney and Brisbane",
-    logo: <img className="logo-macro" src="/img/work/macro-logo.png" alt="" width="100" height="26" />,
+    logo: <img className="logo-macro" src="/img/work/macro-logo.png" alt="" width="100" height="26" loading="lazy" decoding="async" />,
     shot: "/img/work/macro-home.jpg",
     shotAlt: "The Macroplan homepage: Know what a place can become, over a 3D map of Melbourne's CBD",
     headline: "Know what a place can become",
