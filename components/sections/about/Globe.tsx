@@ -5,7 +5,8 @@
 // soft atmosphere rims the edge.
 // `progress` (0–1, a ref the section's ScrollTrigger writes) carries the story: the globe turning slowly, then swinging
 // round to face Australia, then the camera closing in on Victoria and Melbourne. The scene eases toward the progress so
-// it glides. With reduced motion it rests facing Melbourne, part way in. Colours follow the theme. Paused off screen.
+// it glides. With reduced motion it rests facing Melbourne, part way in. Colours suit what it sits on: points of light on
+// a deep band (`.on-deep`, as on About), navy ink on paper. Paused off screen.
 import { useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 
@@ -77,9 +78,10 @@ const FRAG = /* glsl */ `
     gl_FragColor = vec4(mix(uA, uB, vG), smoothstep(0.5, 0.0, d) * vA * uK);
   }`;
 
+// deep: on the navy band (its ocean a touch lighter than the band, so the sphere reads); paper: ink on the warm page
 const THEMES = {
-  dark: { ocean: 0x050d1c, atm: "#2f80c9", atmK: 1, a: "#2f80c9", b: "#e3f4ff", pin: 0xbfe9ff, head: 0xffffff, ring: 0x8fd3f4, k: 1 },
-  light: { ocean: 0xe4ecf6, atm: "#9cc3ec", atmK: 0.45, a: "#2f6db3", b: "#06264f", pin: 0x1561ad, head: 0x1561ad, ring: 0x1f6fc4, k: 1.5 },
+  deep: { ocean: 0x0b2547, atm: "#5b9be6", atmK: 1, a: "#3f86dd", b: "#fffdf8", pin: 0xfffdf8, head: 0xffffff, ring: 0x8fd3f4, k: 1 },
+  paper: { ocean: 0xe9e3d7, atm: "#c9b99a", atmK: 0.45, a: "#2f6db3", b: "#06264f", pin: 0x1561ad, head: 0x1561ad, ring: 0x1f6fc4, k: 1.5 },
 };
 
 export default function Globe({ progress, className }: { progress: MutableRefObject<number>; className?: string }) {
@@ -111,15 +113,18 @@ export default function Globe({ progress, className }: { progress: MutableRefObj
     scene.add(root);
 
     // the ocean (also hides the far side's points) and the atmosphere's glow
-    const oceanMat = new THREE.MeshBasicMaterial({ color: THEMES.dark.ocean });
+    const deep = !!el.closest(".on-deep");
+    const th = deep ? THEMES.deep : THEMES.paper;
+    const blend = deep ? THREE.AdditiveBlending : THREE.NormalBlending;
+    const oceanMat = new THREE.MeshBasicMaterial({ color: th.ocean });
     const ocean = new THREE.Mesh(new THREE.SphereGeometry(0.996, 72, 54), oceanMat);
     globe.add(ocean);
     const atmMat = new THREE.ShaderMaterial({
       transparent: true,
       side: THREE.BackSide,
-      blending: THREE.AdditiveBlending,
+      blending: blend,
       depthWrite: false,
-      uniforms: { uC: { value: new THREE.Color(THEMES.dark.atm) }, uK: { value: 1 } },
+      uniforms: { uC: { value: new THREE.Color(th.atm) }, uK: { value: 1 } },
       vertexShader:
         "varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader:
@@ -131,14 +136,14 @@ export default function Globe({ progress, className }: { progress: MutableRefObj
     const mat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: blend,
       uniforms: {
         uPx: { value: dpr },
         uDetail: { value: 0 },
         uT: { value: 0 },
-        uK: { value: 1 },
-        uA: { value: new THREE.Color(THEMES.dark.a) },
-        uB: { value: new THREE.Color(THEMES.dark.b) },
+        uK: { value: th.k },
+        uA: { value: new THREE.Color(th.a) },
+        uB: { value: new THREE.Color(th.b) },
       },
       vertexShader: VERT,
       fragmentShader: FRAG,
@@ -150,10 +155,10 @@ export default function Globe({ progress, className }: { progress: MutableRefObj
     globe.add(pin);
     const foot = new THREE.Vector3(...toV(MEL.lat, MEL.lon, 1.001));
     const tip = new THREE.Vector3(...toV(MEL.lat, MEL.lon, 1.035));
-    const beamMat = new THREE.LineBasicMaterial({ color: THEMES.dark.pin, transparent: true, opacity: 0 });
+    const beamMat = new THREE.LineBasicMaterial({ color: th.pin, transparent: true, opacity: 0 });
     const beamGeo = new THREE.BufferGeometry().setFromPoints([foot, tip]);
     pin.add(new THREE.Line(beamGeo, beamMat));
-    const headMat = new THREE.MeshBasicMaterial({ color: THEMES.dark.head, transparent: true, opacity: 0 });
+    const headMat = new THREE.MeshBasicMaterial({ color: th.head, transparent: true, opacity: 0 });
     const headGeo = new THREE.SphereGeometry(0.0019, 16, 12);
     const head = new THREE.Mesh(headGeo, headMat);
     head.position.copy(tip);
@@ -162,7 +167,7 @@ export default function Globe({ progress, className }: { progress: MutableRefObj
     const rings = [0, 1, 2].map(() => {
       const r = new THREE.Mesh(
         ringGeo,
-        new THREE.MeshBasicMaterial({ color: THEMES.dark.ring, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }),
+        new THREE.MeshBasicMaterial({ color: th.ring, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }),
       );
       r.position.copy(foot);
       r.lookAt(foot.clone().multiplyScalar(2));
@@ -170,28 +175,7 @@ export default function Globe({ progress, className }: { progress: MutableRefObj
       return r;
     });
 
-    // colours for the theme: light on dark, ink on light
-    let atmK = 1;
-    const applyTheme = () => {
-      const dark = document.documentElement.classList.contains("dark");
-      const th = dark ? THEMES.dark : THEMES.light;
-      oceanMat.color.setHex(th.ocean);
-      atmMat.uniforms.uC.value.set(th.atm);
-      atmK = th.atmK;
-      atmMat.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
-      atmMat.needsUpdate = true;
-      mat.uniforms.uA.value.set(th.a);
-      mat.uniforms.uB.value.set(th.b);
-      mat.uniforms.uK.value = th.k;
-      mat.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
-      mat.needsUpdate = true;
-      beamMat.color.setHex(th.pin);
-      headMat.color.setHex(th.head);
-      rings.forEach((r) => (r.material as THREE.MeshBasicMaterial).color.setHex(th.ring));
-    };
-    applyTheme();
-    const themeObs = new MutationObserver(applyTheme);
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    const atmK = th.atmK;
 
     // the land, as points: the world (layer 0), Victoria in finer detail (layer 1), Melbourne's glow (layer 2)
     let dead = false;
@@ -326,7 +310,6 @@ export default function Globe({ progress, className }: { progress: MutableRefObj
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
-      themeObs.disconnect();
       pointsGeo?.dispose();
       mat.dispose();
       oceanMat.dispose();

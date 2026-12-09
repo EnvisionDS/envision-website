@@ -5,10 +5,10 @@ import SectionHead from "@/components/kit/SectionHead";
 import CtaBand from "@/components/kit/CtaBand";
 import Reveal from "@/components/fx/Reveal";
 import PostCard from "@/components/sections/blog/PostCard";
-import PostCover from "@/components/sections/blog/PostCover";
 import PostSide from "@/components/sections/blog/PostSide";
 import ReadingProgress from "@/components/sections/blog/ReadingProgress";
-import { toCard, topicIcon, withHeadings } from "@/components/sections/blog/posts";
+import { toCard, topicAreaOf, withHeadings } from "@/components/sections/blog/posts";
+import { areaStyle } from "@/lib/palette";
 import { POSTS, POST_BY_SLUG, postDate } from "@/lib/blog";
 import { blogPost, blogCta } from "@/lib/content/blog-ui";
 import { bookingCtas, pageMeta } from "@/lib/content/site";
@@ -29,31 +29,35 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const date = postDate(p.date);
   const more = POSTS.filter((x) => x.slug !== p.slug).slice(0, blogPost.more.count);
   const c = blogPost.crumbs;
+  const area = topicAreaOf(p.topic);
 
   return (
     <>
-      <ReadingProgress target="article" />
+      <ReadingProgress target="article" area={area} />
       <PageHero
+        area={area}
+        orb
         crumbs={[c.home, c.blog, { label: p.topic }]}
         eyebrow={p.topic}
         title={p.title}
         intro={
           <>
             <p>{p.excerpt}</p>
-            <p className="mt-6 text-sm text-faint">
+            <p className="mt-6 text-sm text-muted-foreground">
               <time dateTime={p.date}>{date}</time>
               {blogPost.meta("", p.minutes)}
             </p>
           </>
         }
-        aside={<PostCover topic={p.topic} minutes={p.minutes} icon={topicIcon(p.topic)} />}
-        className="pb-12 sm:pb-20"
       />
 
-      <section aria-label={blogPost.articleAriaLabel} className="shell pb-24 sm:pb-32">
-        <div className="grid gap-16 border-t border-border pt-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
+      <section aria-label={blogPost.articleAriaLabel} style={areaStyle(area)} className="shell pt-16 pb-24 sm:pt-24 sm:pb-32">
+        <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20">
           <Reveal>
-            <article id="article" className="prose-envision mx-auto max-w-[68ch] lg:mx-0 [&>h2]:scroll-mt-28 [&>p:first-child]:text-lg [&>p:first-child]:text-foreground">
+            <article
+              id="article"
+              className="prose-envision mx-auto max-w-[68ch] text-[1.06rem] text-foreground/85 lg:mx-0 [&_a]:text-area-deep [&_a]:decoration-area/50 [&_a:hover]:decoration-area [&_blockquote]:border-area [&_blockquote]:font-display [&_blockquote]:text-xl [&_blockquote]:text-ink [&_li]:marker:text-area [&>h2]:scroll-mt-28 [&>h2]:text-[clamp(1.7rem,2.6vw,2.2rem)] [&>p:first-child]:text-[1.2rem] [&>p:first-child]:leading-relaxed [&>p:first-child]:text-ink sm:[&>p:first-child]:text-[1.3rem]"
+            >
               {body}
             </article>
           </Reveal>
@@ -63,14 +67,16 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </section>
 
-      <section aria-label={blogPost.more.heading} className="shell py-8 sm:py-12">
-        <SectionHead eyebrow={blogPost.more.label} heading={blogPost.more.heading} size="md" />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {more.map((x, i) => (
-            <Reveal key={x.slug} delay={i * 0.07} className="h-full">
-              <PostCard p={toCard(x)} />
-            </Reveal>
-          ))}
+      <section aria-label={blogPost.more.heading} style={areaStyle(area)} className="bg-area-light py-24 sm:py-32">
+        <div className="shell">
+          <SectionHead eyebrow={blogPost.more.label} heading={blogPost.more.heading} size="md" />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {more.map((x, i) => (
+              <Reveal key={x.slug} delay={i * 0.07} className="h-full">
+                <PostCard p={toCard(x)} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

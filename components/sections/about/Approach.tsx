@@ -1,49 +1,44 @@
 "use client";
-// 04 Our approach: the heading holds on the left while the three principles pass on the right; each row's hairline
-// draws across and its number lights as it arrives.
+// 04 Our approach: like SN's "how it's made" band. A warm sand band with the heading, then the three principles as
+// coconut step cards joined by a line that draws across; each card's number sits in a chip of one of the service areas'
+// colours (blue, coral, teal). The cards rise in one after another as they arrive.
 import { motion, useReducedMotion } from "motion/react";
 import { approach } from "@/lib/content/about";
 import SectionHead from "@/components/kit/SectionHead";
+import { areaStyle } from "@/lib/palette";
+
+const TONES = ["web", "mkt", "auto"] as const;
 
 export default function Approach() {
   const reduce = useReducedMotion();
   return (
-    <section className="relative py-24 sm:py-32">
-      <div className="shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHead n={approach.n} eyebrow={approach.eyebrow} heading={approach.heading} />
-        </div>
-        <ol>
+    <section className="bg-muted py-28 lg:py-36">
+      <div className="shell">
+        <SectionHead n={approach.n} eyebrow={approach.eyebrow} heading={approach.heading} />
+        <ol className="relative mt-16 grid gap-5 lg:grid-cols-3">
+          <motion.span
+            aria-hidden="true"
+            className="absolute top-[3.25rem] right-[14%] left-[14%] hidden h-px origin-left bg-ink/20 lg:block"
+            initial={reduce ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-120px" }}
+            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          />
           {approach.principles.map((p, i) => (
             <motion.li
               key={p.title}
-              className="relative grid gap-4 py-10 first:pt-0 sm:grid-cols-[5.5rem_1fr] sm:gap-6 sm:py-12"
-              initial={reduce ? false : "hidden"}
-              whileInView="show"
-              viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+              style={areaStyle(TONES[i % TONES.length])}
+              initial={reduce ? false : { opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ delay: 0.15 + i * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex flex-col items-start rounded-3xl bg-card p-7 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(10,26,51,.25)] sm:p-8"
             >
-              <motion.span
-                aria-hidden="true"
-                className="text-5xl leading-none font-bold tracking-[-0.05em] tabular-nums sm:text-6xl"
-                variants={{ hidden: { opacity: 0.15, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.7 } } }}
-              >
-                <span className="text-grad">{`0${i + 1}`}</span>
-              </motion.span>
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
-                  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] } },
-                }}
-              >
-                <h3 className="text-2xl font-bold tracking-[-0.03em] sm:text-[1.75rem]">{p.title}</h3>
-                <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-muted-foreground sm:text-lg">{p.text}</p>
-              </motion.div>
-              <span className="absolute inset-x-0 bottom-0 h-px bg-border" aria-hidden="true" />
-              <motion.span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 h-px w-full origin-left bg-gradient-to-r from-sky via-ice to-transparent"
-                variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.1, delay: 0.15, ease: [0.65, 0, 0.35, 1] } } }}
-              />
+              <span className="grid size-12 place-items-center rounded-full bg-area text-sm font-semibold text-white tabular-nums" aria-hidden="true">
+                {`0${i + 1}`}
+              </span>
+              <h3 className="mt-8 text-[1.75rem] leading-tight sm:text-3xl">{p.title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{p.text}</p>
             </motion.li>
           ))}
         </ol>

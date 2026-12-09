@@ -1,181 +1,155 @@
 "use client";
-// The opening: the lens (three.js) behind a large headline whose words rise in, a line about who we are, and two ways
-// in. The headline is held still while the lens opens beneath it as you scroll away.
+// HOME HERO: the headline letters rise into place on the left; on the right, a glossy 3D orb for one service area at a
+// time (01 / 04), with small pieces orbiting it. The whole band takes on each area's deep colour as the orb changes.
+// It moves on by itself every few seconds (paused while you point at it); back / next, or the arrow to open that area.
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence } from "motion/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { ArrowDown, ArrowRight } from "lucide-react";
-import SplitWords, { type Seg } from "@/components/fx/SplitWords";
-import Magnetic from "@/components/fx/Magnetic";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import OrbCanvas from "@/components/three/OrbCanvas";
+import Rich from "@/components/kit/Rich";
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { NAV_GROUPS } from "@/lib/nav";
+import { AREAS } from "@/lib/palette";
+import type { Rich as RichT } from "@/lib/content/types";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const HeroLens = dynamic(() => import("@/components/three/HeroLens"), { ssr: false });
-
-export type HeroTitle = { title: Seg[]; services: string[] | null };
-
-const plain = (t: Seg[]) => t.map((x) => (typeof x === "string" ? x : x.em)).join("");
+const AUTOPLAY_MS = 6500;
 
 export default function Hero({
   eyebrow,
-  titles,
+  headline,
   sub,
   ctas,
 }: {
   eyebrow: string[];
-  titles: HeroTitle[];
+  headline: RichT;
   sub: string;
-  ctas: { primary: { label: string; href: string }; secondary: { label: string; href: string } };
+  ctas: { label: string; href: string }[];
 }) {
-  // the headline cycles through the titles (each one rises in, holds, then lifts away); still for reduced motion
-  const [i, setI] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce || titles.length < 2) return;
-    const id = setInterval(() => {
-      if (!document.hidden) setI((n) => (n + 1) % titles.length);
-    }, 5200);
-    return () => clearInterval(id);
-  }, [reduce, titles.length]);
-  const cur = titles[i];
-  const ref = useRef<HTMLElement>(null);
-  const copy = useRef<HTMLDivElement>(null);
+  const scope = useRef<HTMLElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const g = NAV_GROUPS[index];
+  const area = AREAS[g.id];
 
-  // as you scroll away, the copy lifts, blurs and fades while the lens opens behind it
+  const go = (step: number) => setIndex((i) => (i + step + NAV_GROUPS.length) % NAV_GROUPS.length);
+
+  useEffect(() => {
+    if (paused || reduce) return;
+    const id = setTimeout(() => go(1), AUTOPLAY_MS);
+    return () => clearTimeout(id);
+  }, [index, paused, reduce]);
+
   useGSAP(
     () => {
-      if (reduce) return;
-      gsap.to(copy.current, {
-        yPercent: -22,
-        opacity: 0,
-        filter: "blur(10px)",
-        ease: "none",
-        scrollTrigger: { trigger: ref.current, start: "top top", end: "75% top", scrub: true },
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        SplitText.create(title.current, {
+          type: "words,chars",
+          mask: "words",
+          autoSplit: true,
+          onSplit(self) {
+            gsap.set(title.current, { autoAlpha: 1 });
+            return gsap.from(self.chars, { yPercent: 115, rotate: 6, duration: 1, ease: "expo.out", stagger: 0.02, delay: 0.15 });
+          },
+        });
+        gsap.from("[data-hero-fade]", { y: 24, autoAlpha: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.55 });
       });
+      return () => mm.revert();
     },
-    { scope: ref, dependencies: [reduce] },
+    { scope },
   );
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16">
-      {/* backdrop: the lens, a soft glow and a fading grid */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_45%,color-mix(in_srgb,var(--brand)_28%,transparent),transparent_70%)]" />
-        <div className="grid-bg absolute inset-0 opacity-60" />
-        <HeroLens className="absolute inset-0" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
-      </div>
+    <motion.section
+      ref={scope}
+      initial={false}
+      animate={{ backgroundColor: area.palette.deep }}
+      transition={{ duration: 1.2, ease: "easeInOut" }}
+      style={{ ["--area-accent" as string]: area.palette.accent, ["--area-deep" as string]: area.palette.deep }}
+      className="on-deep grain-local relative overflow-hidden"
+      aria-label="Introduction"
+    >
+      {/* a soft glow behind the orb, in the area's colour */}
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={{ backgroundColor: area.palette.base }}
+        transition={{ duration: 1.2 }}
+        className="pointer-events-none absolute right-[-10%] top-1/4 size-[70vmax] rounded-full opacity-35 blur-[120px] lg:right-[-5%] lg:top-[10%] lg:size-[48vmax]"
+      />
 
-      <div ref={copy} className="shell relative text-center will-change-transform">
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mx-auto inline-flex items-center gap-3 rounded-full border border-border bg-background/40 whitespace-nowrap px-3.5 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] sm:px-4 sm:text-[0.7rem] sm:tracking-[0.26em] text-muted-foreground backdrop-blur-md"
-        >
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-sky opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-sky" />
-          </span>
-          {eyebrow.map((e, i) => (
-            <span key={e} className="flex items-center gap-3">
-              {i > 0 ? <span className="h-3 w-px bg-border" aria-hidden="true" /> : null}
-              {e}
-            </span>
-          ))}
-        </motion.p>
+      <div className="shell relative grid min-h-svh grid-cols-1 items-center gap-6 pb-10 pt-28 *:min-w-0 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-32">
+        <div className="max-w-2xl">
+          <p data-hero-fade className="mb-7 inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-area-accent" />
+            {eyebrow.join(" · ")}
+          </p>
+          <h1 ref={title} className="text-[clamp(2.7rem,5.4vw,5.6rem)] leading-[0.95] motion-safe:invisible">
+            <Rich text={headline} />
+          </h1>
+          <p data-hero-fade className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground">
+            {sub}
+          </p>
+          <div data-hero-fade className="mt-9 flex flex-wrap gap-3">
+            <Link href={ctas[0].href} className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
+              {ctas[0].label}
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link href={ctas[1].href} className="inline-flex h-12 items-center rounded-full border border-border px-6 font-semibold text-ink transition-colors hover:bg-muted">
+              {ctas[1].label}
+            </Link>
+          </div>
+        </div>
 
-        {/* the services the current title is about */}
-        <div className="mt-6 flex h-7 items-center justify-center" aria-hidden="true">
-          <AnimatePresence mode="wait">
-            {cur.services ? (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.35 }}
-                className="flex items-center gap-2"
-              >
-                {cur.services.map((t) => (
-                  <span key={t} className="rounded-full border border-sky/30 bg-sky/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-sky">
-                    {t}
-                  </span>
-                ))}
-              </motion.div>
+        <div className="relative" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <OrbCanvas orb={area.orb} sceneKey={g.id} className="mx-auto aspect-square w-full max-w-[min(600px,58svh)]" />
+
+          <div className="relative mt-2 border-t border-border pt-5">
+            {!reduce ? (
+              <motion.span
+                key={`${g.id}-${paused}`}
+                aria-hidden="true"
+                className="absolute -top-px left-0 h-px bg-ink"
+                initial={{ width: "0%" }}
+                animate={{ width: paused ? "0%" : "100%" }}
+                transition={{ duration: paused ? 0.2 : AUTOPLAY_MS / 1000, ease: "linear" }}
+              />
             ) : null}
-          </AnimatePresence>
-        </div>
-
-        {/* every title sits in the same cell, so the block keeps the height of the tallest; only the current one shows */}
-        <h1 className="sr-only">{plain(cur.title)}</h1>
-        <div className="mx-auto mt-3 grid max-w-[15ch] text-[clamp(2.7rem,7.4vw,6.6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-ink" aria-hidden="true">
-          {titles.map((t, k) => (
-            <div key={k} className="invisible [grid-area:1/1]">
-              {plain(t.title)}
+            <div className="flex items-end justify-between gap-4">
+              <div className="min-h-[6.5rem] min-w-0" aria-live="polite">
+                <p className="text-xs uppercase tracking-[0.2em] text-faint tabular-nums">
+                  {String(index + 1).padStart(2, "0")} / {String(NAV_GROUPS.length).padStart(2, "0")}
+                </p>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div key={g.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35 }}>
+                    <p className="display mt-1 text-3xl leading-tight">{g.name}</p>
+                    <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{g.summary}</p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <button type="button" onClick={() => go(-1)} aria-label="Previous service area" className="grid size-11 place-items-center rounded-full border border-border transition-colors hover:bg-muted">
+                  <ChevronLeft className="size-5" />
+                </button>
+                <button type="button" onClick={() => go(1)} aria-label="Next service area" className="grid size-11 place-items-center rounded-full border border-border transition-colors hover:bg-muted">
+                  <ChevronRight className="size-5" />
+                </button>
+                <Link href={`/services#${g.id}`} aria-label={`See ${g.name}`} className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105">
+                  <ArrowRight className="size-5" />
+                </Link>
+              </div>
             </div>
-          ))}
-          <AnimatePresence>
-            <motion.div
-              key={i}
-              className="[grid-area:1/1] flex items-center justify-center"
-              exit={{ opacity: 0, y: -24, filter: "blur(8px)", transition: { duration: 0.45, ease: [0.7, 0, 0.84, 0] } }}
-            >
-              <SplitWords as="div" now delay={i === 0 ? 0.25 : 0.15} text={cur.title} />
-            </motion.div>
-          </AnimatePresence>
+          </div>
         </div>
-
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mt-7 max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg"
-        >
-          {sub}
-        </motion.p>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
-        >
-          <Magnetic>
-            <Link
-              href={ctas.primary.href}
-              className="group relative inline-flex h-13 items-center gap-2.5 overflow-hidden rounded-full bg-primary px-7 py-4 text-[0.95rem] font-semibold text-primary-foreground shadow-[0_18px_50px_-15px_var(--sky)]"
-            >
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-              {ctas.primary.label}
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Magnetic>
-          <Magnetic>
-            <Link
-              href={ctas.secondary.href}
-              className="group inline-flex h-13 items-center gap-2.5 rounded-full border border-border bg-background/40 px-7 py-4 text-[0.95rem] font-semibold text-ink backdrop-blur-md transition-colors hover:border-sky/60"
-            >
-              {ctas.secondary.label}
-              <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
-            </Link>
-          </Magnetic>
-        </motion.div>
-
       </div>
 
-      {/* scroll cue */}
-      <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.65rem] uppercase tracking-[0.3em] text-faint sm:flex" aria-hidden="true">
+      <a href="#who" aria-label="Scroll to who we are" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-xs uppercase tracking-[0.2em] text-faint lg:flex">
+        <ArrowDown className="size-4 motion-safe:animate-bounce" />
         Scroll
-        <span className="relative h-10 w-px overflow-hidden bg-border">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_1.8s_ease-in-out_infinite] bg-sky" />
-        </span>
-      </div>
-    </section>
+      </a>
+    </motion.section>
   );
 }

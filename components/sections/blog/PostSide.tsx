@@ -1,5 +1,5 @@
 // A post's side column (sticky beside the article on wide screens, after it on phones): the contents list, who wrote
-// it and when, a call to book, and the way back to all posts.
+// it and when, a call to book on a pastel card in the topic's colour, and the way back to all posts.
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Btn from "@/components/kit/Btn";
@@ -12,7 +12,7 @@ export default function PostSide({ heads, date, dateLabel }: { heads: { id: stri
       {heads.length ? <SectionIndex label={blogPost.toc.label} ariaLabel={blogPost.toc.ariaLabel} items={heads} /> : null}
 
       <div className="flex items-center gap-3 border-t border-border pt-8">
-        <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
+        <span aria-hidden="true" className="display grid size-11 place-items-center rounded-full bg-area-deep text-lg !text-[#fffdf8]">
           {blogPost.byline.mark}
         </span>
         <span className="flex flex-col">
@@ -23,9 +23,8 @@ export default function PostSide({ heads, date, dateLabel }: { heads: { id: stri
         </span>
       </div>
 
-      <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-6">
-        <div aria-hidden="true" className="absolute -right-16 -top-16 size-48 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--sky)_25%,transparent),transparent)]" />
-        <p className="relative text-base font-semibold leading-snug text-ink">{blogPost.ask.text}</p>
+      <div className="relative overflow-hidden rounded-[2rem] bg-area-light p-7">
+        <p className="display relative text-xl leading-snug">{blogPost.ask.text}</p>
         <Btn href={blogPost.ask.cta.href} className="relative mt-5 w-full">
           {blogPost.ask.cta.label}
         </Btn>

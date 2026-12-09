@@ -3,7 +3,8 @@
 // is a small line drawing that plays out in time: ripples spreading from a voice, a route drawn across a map of
 // streets, towers rising, a line climbing. A caption, a four-part track (click a chapter to jump to it), a timecode
 // "00:SS / 00:20" and a play/pause button. It runs only while on screen; with reduced motion it waits on chapter one
-// until played.
+// until played. It sits on a pale blue band, in a coconut card; each chapter takes one of the service areas' colours
+// (blue, coral, teal, amber), and the screen's tint follows it.
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { film } from "@/lib/content/about";
@@ -11,6 +12,7 @@ import { plain } from "@/lib/content/types";
 import SectionHead from "@/components/kit/SectionHead";
 import Reveal from "@/components/fx/Reveal";
 import { cn } from "@/lib/utils";
+import { areaStyle } from "@/lib/palette";
 
 const CH = film.secondsPerChapter;
 const N = film.chapters.length;
@@ -18,6 +20,8 @@ const TOTAL = CH * N;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const pad = (n: number) => String(n).padStart(2, "0");
+// each chapter's colours: Listen, Plan, Build, Improve
+const TONES = ["web", "mkt", "auto", "consult"] as const;
 
 export default function Film() {
   const box = useRef<HTMLElement>(null);
@@ -59,112 +63,118 @@ export default function Film() {
   const cur = film.chapters[k];
 
   return (
-    <section className="shell py-24 sm:py-32" aria-label={plain(film.heading)}>
-      <SectionHead n={film.n} eyebrow={film.eyebrow} heading={film.heading} />
-      <Reveal delay={0.1}>
-        <figure
-          ref={box}
-          className="relative mt-14 overflow-hidden rounded-[2rem] border border-border bg-surface shadow-[0_40px_120px_-60px_var(--sky)]"
-        >
-          {/* the screen */}
-          <div className="relative aspect-[4/5] w-full sm:aspect-[16/8]">
-            <div className="grid-bg absolute inset-0 opacity-70" aria-hidden="true" />
+    <section className="bg-area-light py-28 lg:py-36" aria-label={plain(film.heading)}>
+      <div className="shell">
+        <SectionHead n={film.n} eyebrow={film.eyebrow} heading={film.heading} />
+        <Reveal delay={0.1}>
+          <figure ref={box} className="relative mt-14 overflow-hidden rounded-[2rem] bg-card shadow-[0_30px_60px_-30px_rgba(10,26,51,.25)]">
+            {/* the screen, tinted in the chapter's colours */}
             <div
-              className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,color-mix(in_srgb,var(--brand)_22%,transparent),transparent_70%)]"
-              aria-hidden="true"
-            />
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={k}
-                className="absolute inset-0"
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                aria-hidden="true"
-              >
-                <Scene k={k} tl={tl} />
-              </motion.div>
-            </AnimatePresence>
-            {/* letterbox bars */}
-            <span className="absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-surface to-transparent" aria-hidden="true" />
-            {/* the caption (screen readers get all four chapters at once, below) */}
-            <figcaption aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface via-surface/80 to-transparent px-6 pt-20 pb-6 sm:px-10 sm:pb-8">
-              <AnimatePresence mode="wait" initial={false}>
+              style={areaStyle(TONES[k])}
+              className="relative aspect-[4/5] w-full bg-[color-mix(in_srgb,var(--area-light)_45%,var(--card))] transition-colors duration-700 sm:aspect-[16/8]"
+            >
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={k}
-                  initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  style={areaStyle(TONES[k])}
+                  className="absolute inset-0"
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  aria-hidden="true"
                 >
-                  <p className="flex items-baseline gap-3 text-[clamp(1.6rem,3.4vw,2.8rem)] font-bold tracking-[-0.035em] text-ink">
-                    <span className="text-[0.5em] tabular-nums text-sky">{pad(k + 1)}</span> {cur.t}
-                  </p>
-                  <p className="mt-2 max-w-[48ch] text-base leading-relaxed text-muted-foreground sm:text-lg">{cur.d}</p>
+                  <Scene k={k} tl={tl} />
                 </motion.div>
               </AnimatePresence>
-            </figcaption>
-          </div>
+              {/* the caption (screen readers get all four chapters at once, below) */}
+              <figcaption
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-card via-card/85 to-transparent px-6 pt-20 pb-6 sm:px-10 sm:pb-8"
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={k}
+                    style={areaStyle(TONES[k])}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <p className="display flex items-baseline gap-3 text-[clamp(1.6rem,3.4vw,2.8rem)] leading-none">
+                      <span className="font-sans text-[0.42em] font-semibold tabular-nums text-area">{pad(k + 1)}</span> {cur.t}
+                    </p>
+                    <p className="mt-2 max-w-[48ch] text-base leading-relaxed text-muted-foreground sm:text-lg">{cur.d}</p>
+                  </motion.div>
+                </AnimatePresence>
+              </figcaption>
+            </div>
 
-          <ol className="sr-only">
-            {film.chapters.map((c, i) => (
-              <li key={c.t}>
-                {pad(i + 1)} {c.t}: {c.d}
-              </li>
-            ))}
-          </ol>
-
-          {/* the player */}
-          <div className="flex items-center gap-4 border-t border-border px-4 py-4 sm:gap-6 sm:px-8">
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? film.player.pause : film.player.play}
-              aria-pressed={!playing}
-              className="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-background/60 text-ink transition-colors hover:border-sky/60 hover:text-sky"
-            >
-              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {playing ? film.icons.pause : film.icons.play}
-              </svg>
-            </button>
-            <ol className="grid flex-1 grid-cols-4 gap-2 sm:gap-3">
-              {film.chapters.map((c, i) => {
-                const fill = clamp((t - i * CH) / CH);
-                return (
-                  <li key={c.t}>
-                    <button
-                      type="button"
-                      onClick={() => setT(i * CH + 0.001)}
-                      className="group block w-full text-left"
-                      aria-label={`${pad(i + 1)} ${c.t}`}
-                      aria-current={i === k ? "step" : undefined}
-                    >
-                      <span className="relative block h-1 overflow-hidden rounded-full bg-muted">
-                        <span
-                          className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-gradient-to-r from-brand to-sky"
-                          style={{ transform: `scaleX(${fill})` }}
-                        />
-                      </span>
-                      <span
-                        className={cn(
-                          "mt-2 hidden text-xs font-semibold tracking-wide transition-colors sm:block",
-                          i === k ? "text-ink" : "text-faint group-hover:text-muted-foreground",
-                        )}
-                      >
-                        {c.t}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
+            <ol className="sr-only">
+              {film.chapters.map((c, i) => (
+                <li key={c.t}>
+                  {pad(i + 1)} {c.t}: {c.d}
+                </li>
+              ))}
             </ol>
-            <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground sm:text-sm" aria-hidden="true">
-              {`00:${pad(Math.floor(t))} / 00:${TOTAL}`}
-            </span>
-          </div>
-        </figure>
-      </Reveal>
+
+            {/* the player */}
+            <div className="flex items-center gap-4 border-t border-border px-4 py-4 sm:gap-6 sm:px-8">
+              <button
+                type="button"
+                onClick={() => setPlaying((p) => !p)}
+                aria-label={playing ? film.player.pause : film.player.play}
+                aria-pressed={!playing}
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {playing ? film.icons.pause : film.icons.play}
+                </svg>
+              </button>
+              <ol className="grid flex-1 grid-cols-4 gap-2 sm:gap-3">
+                {film.chapters.map((c, i) => {
+                  const fill = clamp((t - i * CH) / CH);
+                  return (
+                    <li key={c.t}>
+                      <button
+                        type="button"
+                        onClick={() => setT(i * CH + 0.001)}
+                        className="group block w-full text-left"
+                        aria-label={`${pad(i + 1)} ${c.t}`}
+                        aria-current={i === k ? "step" : undefined}
+                      >
+                        <span className="relative block h-1.5 overflow-hidden rounded-full bg-muted" style={areaStyle(TONES[i])}>
+                          <span className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-area" style={{ transform: `scaleX(${fill})` }} />
+                        </span>
+                        <span
+                          className={cn(
+                            "mt-2 hidden text-xs font-semibold tracking-wide transition-colors sm:block",
+                            i === k ? "text-ink" : "text-faint group-hover:text-muted-foreground",
+                          )}
+                        >
+                          {c.t}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+              <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground sm:text-sm" aria-hidden="true">
+                {`00:${pad(Math.floor(t))} / 00:${TOTAL}`}
+              </span>
+            </div>
+          </figure>
+        </Reveal>
+      </div>
     </section>
   );
 }
@@ -192,17 +202,17 @@ function Listen({ tl }: { tl: number }) {
             rx={20 + ph * 360}
             ry={(20 + ph * 360) * 0.42}
             fill="none"
-            stroke="var(--sky)"
+            stroke="var(--area)"
             strokeWidth={1.5}
             opacity={Math.pow(1 - ph, 1.5) * 0.9}
           />
         );
       })}
-      <circle cx="400" cy="190" r={12 + Math.sin(tl * 6) * 2} fill="var(--ice)" opacity=".9" />
-      <circle cx="400" cy="190" r="34" fill="var(--sky)" opacity=".12" />
+      <circle cx="400" cy="190" r={12 + Math.sin(tl * 6) * 2} fill="var(--area-deep)" opacity=".9" />
+      <circle cx="400" cy="190" r="34" fill="var(--area)" opacity=".12" />
       {Array.from({ length: 15 }, (_, i) => {
         const h = 8 + Math.abs(Math.sin(tl * 5 + i * 0.7) * Math.sin(tl * 2.3 + i)) * 44;
-        return <rect key={i} x={400 - 7 * 15 + i * 14} y={300 - h / 2} width="6" height={h} rx="3" fill="var(--sky)" opacity=".75" />;
+        return <rect key={i} x={400 - 7 * 15 + i * 14} y={300 - h / 2} width="6" height={h} rx="3" fill="var(--area)" opacity=".75" />;
       })}
     </g>
   );
@@ -227,15 +237,15 @@ function Plan({ tl }: { tl: number }) {
   return (
     <g>
       {Array.from({ length: 9 }, (_, i) => (
-        <line key={"h" + i} x1="60" x2="740" y1={70 + i * 32} y2={70 + i * 32} stroke="var(--border)" strokeWidth="1" />
+        <line key={"h" + i} x1="60" x2="740" y1={70 + i * 32} y2={70 + i * 32} stroke="color-mix(in srgb, var(--area) 22%, transparent)" strokeWidth="1" />
       ))}
       {Array.from({ length: 18 }, (_, i) => (
-        <line key={"v" + i} y1="60" y2="340" x1={70 + i * 40} x2={70 + i * 40} stroke="var(--border)" strokeWidth="1" />
+        <line key={"v" + i} y1="60" y2="340" x1={70 + i * 40} x2={70 + i * 40} stroke="color-mix(in srgb, var(--area) 22%, transparent)" strokeWidth="1" />
       ))}
       <polyline
         points={ROUTE.map((p) => p.join(",")).join(" ")}
         fill="none"
-        stroke="var(--sky)"
+        stroke="var(--area)"
         strokeWidth="4"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -248,8 +258,8 @@ function Plan({ tl }: { tl: number }) {
         if (i % 2 && i !== ROUTE.length - 1) return null;
         return (
           <g key={i} opacity={on ? 1 : 0.25}>
-            <circle cx={p[0]} cy={p[1]} r={on ? 9 : 6} fill={on ? "var(--ice)" : "var(--border)"} />
-            {on ? <circle cx={p[0]} cy={p[1]} r={18} fill="none" stroke="var(--sky)" strokeWidth="1.5" opacity=".6" /> : null}
+            <circle cx={p[0]} cy={p[1]} r={on ? 9 : 6} fill={on ? "var(--area-deep)" : "color-mix(in srgb, var(--area) 30%, transparent)"} />
+            {on ? <circle cx={p[0]} cy={p[1]} r={18} fill="none" stroke="var(--area)" strokeWidth="1.5" opacity=".6" /> : null}
           </g>
         );
       })}
@@ -262,16 +272,16 @@ const TOWERS = [0.42, 0.7, 0.55, 0.95, 0.62, 0.8, 0.48, 0.68];
 function Build({ tl }: { tl: number }) {
   return (
     <g>
-      <line x1="90" x2="710" y1="330" y2="330" stroke="var(--sky)" strokeWidth="2" opacity=".6" />
+      <line x1="90" x2="710" y1="330" y2="330" stroke="var(--area)" strokeWidth="2" opacity=".6" />
       {TOWERS.map((h, i) => {
         const grow = ease(clamp((tl - i * 0.22) / 1.6));
         const H = h * 240 * grow;
         const x = 120 + i * 72;
         return (
           <g key={i}>
-            <rect x={x} y={330 - H} width="48" height={H} rx="6" fill="var(--sky)" opacity={0.16 + 0.1 * (i % 3)} />
-            <rect x={x} y={330 - H} width="48" height={H} rx="6" fill="none" stroke="var(--sky)" strokeWidth="1.5" />
-            {H > 30 ? <rect x={x + 10} y={330 - H + 12} width="28" height="4" rx="2" fill="var(--ice)" opacity=".9" /> : null}
+            <rect x={x} y={330 - H} width="48" height={H} rx="6" fill="var(--area)" opacity={0.16 + 0.1 * (i % 3)} />
+            <rect x={x} y={330 - H} width="48" height={H} rx="6" fill="none" stroke="var(--area)" strokeWidth="1.5" />
+            {H > 30 ? <rect x={x + 10} y={330 - H + 12} width="28" height="4" rx="2" fill="var(--area-deep)" opacity=".9" /> : null}
           </g>
         );
       })}
@@ -291,12 +301,12 @@ function Improve({ tl }: { tl: number }) {
   return (
     <g>
       {[0, 1, 2, 3].map((i) => (
-        <line key={i} x1="90" x2="710" y1={100 + i * 70} y2={100 + i * 70} stroke="var(--border)" strokeDasharray="4 6" />
+        <line key={i} x1="90" x2="710" y1={100 + i * 70} y2={100 + i * 70} stroke="color-mix(in srgb, var(--area) 22%, transparent)" strokeDasharray="4 6" />
       ))}
-      <path d={d + " L710,330 L90,330 Z"} fill="var(--sky)" opacity={0.1 * drawn} />
-      <path d={d} fill="none" stroke="var(--sky)" strokeWidth="4" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - drawn} />
-      <circle cx={run[0]} cy={run[1]} r="9" fill="var(--ice)" />
-      <circle cx={run[0]} cy={run[1]} r="22" fill="var(--sky)" opacity=".18" />
+      <path d={d + " L710,330 L90,330 Z"} fill="var(--area)" opacity={0.1 * drawn} />
+      <path d={d} fill="none" stroke="var(--area)" strokeWidth="4" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - drawn} />
+      <circle cx={run[0]} cy={run[1]} r="9" fill="var(--area-deep)" />
+      <circle cx={run[0]} cy={run[1]} r="22" fill="var(--area)" opacity=".18" />
     </g>
   );
 }

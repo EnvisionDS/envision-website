@@ -18,9 +18,9 @@ export const btnClass = (variant: Props["variant"] = "solid", size: Props["size"
   cn(
     "group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full font-semibold transition-all duration-300",
     size === "lg" ? "h-14 px-8 text-[0.98rem]" : "h-12 px-6 text-[0.92rem]",
-    variant === "solid" && "bg-primary text-primary-foreground shadow-[0_16px_44px_-16px_var(--sky)] hover:shadow-[0_18px_54px_-12px_var(--sky)]",
-    variant === "line" && "border border-border bg-background/40 text-ink backdrop-blur-md hover:border-sky/60 hover:bg-sky/5",
-    variant === "ghost" && "px-0 text-sky hover:text-ink",
+    variant === "solid" && "bg-primary text-primary-foreground hover:-translate-y-0.5",
+    variant === "line" && "border border-border text-ink hover:bg-muted",
+    variant === "ghost" && "px-0 text-area hover:text-ink",
   );
 
 export default function Btn({ href, children, variant = "solid", size = "md", arrow = "right", className, external }: Props) {

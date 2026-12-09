@@ -1,5 +1,5 @@
 "use client";
-// Tips its child toward the pointer in 3D while it hovers (a light sheen follows), and settles back when it leaves.
+// Tips its child toward the pointer in 3D while it hovers (a soft cream sheen follows), and settles back when it leaves.
 // Mouse only; nothing moves with reduced motion.
 import { useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "motion/react";
@@ -13,7 +13,7 @@ export default function Tilt({ children, className, max = 8 }: { children: React
   const ry = useSpring(useMotionValue(0), cfg);
   const gx = useMotionValue(50);
   const gy = useMotionValue(30);
-  const sheen = useMotionTemplate`radial-gradient(600px circle at ${gx}% ${gy}%, color-mix(in srgb, var(--ice) 16%, transparent), transparent 55%)`;
+  const sheen = useMotionTemplate`radial-gradient(600px circle at ${gx}% ${gy}%, rgb(255 253 248 / 0.28), transparent 55%)`;
 
   return (
     <div className={cn("[perspective:1400px]", className)}>
@@ -37,7 +37,7 @@ export default function Tilt({ children, className, max = 8 }: { children: React
         }}
       >
         {children}
-        <motion.span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl" style={{ background: sheen }} />
+        <motion.span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[1.4rem]" style={{ background: sheen }} />
       </motion.div>
     </div>
   );

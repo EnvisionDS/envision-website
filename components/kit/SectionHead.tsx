@@ -31,7 +31,7 @@ export default function SectionHead({
       {eyebrow ? (
         <Reveal y={10}>
           <p className={cn("eyebrow", center && "justify-center")}>
-            {n ? <span className="tabular-nums text-sky">{n}</span> : null}
+            {n ? <span className="tabular-nums text-area">{n}</span> : null}
             {eyebrow}
           </p>
         </Reveal>
@@ -40,8 +40,9 @@ export default function SectionHead({
         as={as}
         text={toSegs(heading)}
         className={cn(
-          "mt-5 font-bold leading-[1.02] tracking-[-0.035em]",
-          size === "lg" ? "text-[clamp(2.1rem,4.6vw,4rem)]" : "text-[clamp(1.8rem,3.4vw,2.8rem)]",
+          "mt-5",
+          size === "lg" ? "text-[clamp(2.3rem,5vw,4.4rem)]" : "text-[clamp(1.9rem,3.6vw,3rem)]",
+          "leading-[1]", // after the size: tailwind-merge drops a line-height that comes before a font size
         )}
       />
       {intro ? (

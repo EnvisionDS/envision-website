@@ -68,8 +68,8 @@ Skip link on the homepage goes to `#who`; on every other page to `#main`.
   shows "copied". On the /contact page "×", Esc and a click on the backdrop go back (or to "/").
 - **Nav**: Services opens the mega menu on hover/focus (closes 180ms after leaving, Esc, or picking a link); on phones the
   links sit behind a two-line menu button, Services becomes a toggle with each group as a tap-to-open list, plus
-  "View all services" and "Find your starting point". Current section/page link is highlighted. Light/dark theme switch
-  (saved in localStorage `envision-theme`).
+  "View all services" and "Find your starting point". Current section/page link is highlighted.
+
 - **Back to top** (home): appears past the hero; its ring fills with scroll progress.
 - **About**: manifesto lights word by word; the film loops through 4 chapters (5s each, timecode "00:SS / 00:20") with
   play/pause; the globe section is pinned and turns to Australia → Victoria → Melbourne as you scroll (3 copy steps);

@@ -2,7 +2,8 @@
 // 05 Where we are: held on screen while you scroll through it. The globe of light turns to Australia, then closes in on
 // Victoria and Melbourne, and the copy follows in three steps (Melbourne → Victoria → easy to reach), with a progress
 // line and a hint to scroll. On a phone nothing is held: the globe sits above the three passages and turns as you
-// scroll past it. With reduced motion the globe rests facing Melbourne and all three passages are shown.
+// scroll past it. With reduced motion the globe rests facing Melbourne and all three passages are shown. The section is a
+// deep navy band, so the globe's points of light read as on a night sky.
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { gsap } from "gsap";
@@ -12,6 +13,7 @@ import { MapPin } from "lucide-react";
 import { whereWeAre } from "@/lib/content/about";
 import Rich from "@/components/kit/Rich";
 import { cn } from "@/lib/utils";
+import { areaStyle } from "@/lib/palette";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -63,7 +65,7 @@ export default function WhereWeAre() {
   const pinned = !reduce;
 
   return (
-    <section aria-labelledby="place-h" className="relative">
+    <section aria-labelledby="place-h" style={areaStyle()} className="on-deep grain-local relative">
       <div ref={wrap} className={cn("relative", pinned && "md:h-[380vh]")}>
         <div
           className={cn(
@@ -83,7 +85,7 @@ export default function WhereWeAre() {
           </div>
           {pinned ? (
             <div
-              className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-background via-background/75 to-transparent md:block"
+              className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-area-deep via-area-deep/75 to-transparent md:block"
               aria-hidden="true"
             />
           ) : null}
@@ -99,11 +101,11 @@ export default function WhereWeAre() {
                     data-on={step === i}
                     className={cn(
                       pinned &&
-                        "transition-[opacity,transform,filter] duration-700 ease-out md:absolute md:inset-x-0 md:top-1/2 md:-translate-y-1/2 md:data-[on=false]:pointer-events-none md:data-[on=false]:translate-y-[-40%] md:data-[on=false]:opacity-0 md:data-[on=false]:blur-sm",
+                        "transition-[opacity,transform] duration-700 ease-out md:absolute md:inset-x-0 md:top-1/2 md:-translate-y-1/2 md:data-[on=false]:pointer-events-none md:data-[on=false]:translate-y-[-40%] md:data-[on=false]:opacity-0",
                     )}
                   >
                     {s.pin ? (
-                      <p className="inline-flex items-center gap-3 rounded-full border border-border bg-background/60 py-1.5 pr-4 pl-2 text-sm backdrop-blur-md">
+                      <p className="inline-flex items-center gap-3 rounded-full border border-border bg-muted py-1.5 pr-4 pl-2 text-sm">
                         <span className="grid size-7 place-items-center rounded-full bg-primary text-primary-foreground">
                           <MapPin className="size-3.5" aria-hidden="true" />
                         </span>
@@ -112,13 +114,13 @@ export default function WhereWeAre() {
                       </p>
                     ) : (
                       <p className="eyebrow">
-                        {i === 0 ? <span className="tabular-nums text-sky">{whereWeAre.n}</span> : null}
+                        {i === 0 ? <span className="tabular-nums text-area-accent">{whereWeAre.n}</span> : null}
                         {s.eyebrow}
                       </p>
                     )}
                     <H
                       id={i === 0 ? "place-h" : undefined}
-                      className="mt-5 text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[1] font-bold tracking-[-0.045em]"
+                      className="mt-5 text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[0.98]"
                     >
                       <Rich text={s.heading} />
                     </H>
@@ -135,7 +137,7 @@ export default function WhereWeAre() {
           {pinned ? (
             <div className="shell pointer-events-none absolute inset-x-0 bottom-10 hidden items-center gap-5 md:flex" aria-hidden="true">
               <span className="relative h-px w-40 overflow-hidden bg-border">
-                <span ref={bar} className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-sky to-ice" />
+                <span ref={bar} className="absolute inset-0 origin-left scale-x-0 bg-area-accent" />
               </span>
               <span
                 className={cn(

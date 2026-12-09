@@ -1,18 +1,6 @@
 "use client";
-// Pointer-lit cards for the Services section (the .spotlight / .ring-glow effects in app/globals.css need the pointer's
-// position, so they live in a client component), and a jump to a section that lands it just below the sticky bars.
-import Link from "next/link";
+// A jump to a section on this page that lands it just below the sticky bars (Lenis when it's running).
 import type { ComponentProps, MouseEvent } from "react";
-import { spot } from "@/hooks/use-spotlight";
-import { cn } from "@/lib/utils";
-
-export function SpotLink({ className, ...rest }: ComponentProps<typeof Link>) {
-  return <Link {...rest} {...spot} className={cn("spotlight ring-glow", className)} />;
-}
-
-export function SpotDiv({ className, ...rest }: ComponentProps<"div">) {
-  return <div {...rest} {...spot} className={cn("spotlight ring-glow", className)} />;
-}
 
 type LenisLike = { scrollTo: (t: Element, o?: { offset?: number; immediate?: boolean }) => void };
 

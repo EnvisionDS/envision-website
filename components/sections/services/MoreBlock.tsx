@@ -6,17 +6,19 @@
 //             beside an accordion)
 //   compare   toggle (a switch between the two sides) · table (each point against its partner) · columns (side by side)
 //   checklist rows (a large numbered list) · tiles (heading beside ticked tiles) · clipboard (a card that ticks itself)
-import { useEffect, useRef, useState, type ReactNode } from "react";
+// All in SN's calm look: paper cards with big round corners on paper or the category's pastel band (`tone`), marks and
+// numbers in the category's colour, the odd card in its deep colour.
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Accordion as AccordionPrimitive, Tabs as TabsPrimitive } from "radix-ui";
 import { Plus } from "lucide-react";
 import Reveal from "@/components/fx/Reveal";
 import SplitWords from "@/components/fx/SplitWords";
 import type { MoreSection } from "@/lib/service-more/types";
+import type { Tone } from "./Timeline";
 import { moreUi } from "@/lib/content/services-ui";
 import { CROSS, DOT, Ico, nn, TICK, TICK_D } from "./icons";
 import { StaggerGrid, StaggerItem } from "./bits";
-import { SpotDiv } from "./Spot";
 import { cn } from "@/lib/utils";
 
 function Head({ s, center, className }: { s: MoreSection; center?: boolean; className?: string }) {
@@ -26,7 +28,7 @@ function Head({ s, center, className }: { s: MoreSection; center?: boolean; clas
       <Reveal y={10}>
         <p className={cn("eyebrow", center && "justify-center")}>{s.label}</p>
       </Reveal>
-      <SplitWords as="h2" text={s.heading} className="mt-5 text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.04] font-bold tracking-[-0.035em]" />
+      <SplitWords as="h2" text={s.heading} className="mt-5 text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1]" />
       {intro ? (
         <Reveal delay={0.12}>
           <p className={cn("mt-6 max-w-[58ch] text-base leading-relaxed text-muted-foreground sm:text-lg", center && "mx-auto")}>{intro}</p>
@@ -36,13 +38,30 @@ function Head({ s, center, className }: { s: MoreSection; center?: boolean; clas
   );
 }
 
-const Band = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <section className={cn("py-24 sm:py-32", className)}>
-    <div className="shell">{children}</div>
-  </section>
-);
+// a calm paper card (on paper or on the pastel band)
+const CARD = "rounded-3xl border border-border bg-card shadow-[0_24px_48px_-40px_rgba(10,26,51,.35)]";
+const LIFT = "transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1";
 
-export default function MoreBlock({ s }: { s: MoreSection }) {
+// the section's band: paper, or the category's pastel colour
+const ToneCtx = createContext<Tone>("paper");
+const Band = ({ children, className }: { children: ReactNode; className?: string }) => {
+  const tone = useContext(ToneCtx);
+  return (
+    <section className={cn("py-24 sm:py-32", tone === "light" && "bg-area-light", className)}>
+      <div className="shell">{children}</div>
+    </section>
+  );
+};
+
+export default function MoreBlock({ s, tone = "paper" }: { s: MoreSection; tone?: Tone }) {
+  return (
+    <ToneCtx.Provider value={tone}>
+      <Block s={s} />
+    </ToneCtx.Provider>
+  );
+}
+
+function Block({ s }: { s: MoreSection }) {
   if (s.kind === "cards") {
     if (s.layout === "stack") return <CardsStack s={s} />;
     const bento = s.layout === "bento";
@@ -66,11 +85,11 @@ export default function MoreBlock({ s }: { s: MoreSection }) {
                   bento && s.items.length === 4 && i === 3 && "sm:col-span-2",
                 )}
               >
-                <SpotDiv className={cn("flex h-full flex-col rounded-3xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-sky/40", big && "bg-card lg:justify-end lg:p-10")}>
-                  <span className={cn("font-bold tabular-nums text-sky", big ? "text-5xl tracking-[-0.04em] lg:text-7xl" : "text-sm")}>{nn(i)}</span>
-                  <h3 className={cn("font-bold tracking-[-0.025em]", big ? "mt-6 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight" : "mt-8 text-xl leading-snug")}>{it.title}</h3>
+                <div className={cn("flex h-full flex-col p-7", LIFT, big ? "on-deep grain-local overflow-hidden rounded-3xl lg:justify-end lg:p-10" : CARD)}>
+                  <span className={cn("font-display tabular-nums", big ? "text-6xl leading-none text-area-accent lg:text-8xl" : "text-2xl leading-none text-area")}>{nn(i)}</span>
+                  <h3 className={cn(big ? "mt-6 text-[clamp(1.6rem,2.6vw,2.3rem)] leading-tight" : "mt-8 text-2xl leading-snug")}>{it.title}</h3>
                   <p className={cn("mt-3 leading-relaxed text-muted-foreground", big && "sm:text-lg")}>{it.text}</p>
-                </SpotDiv>
+                </div>
               </StaggerItem>
             );
           })}
@@ -105,15 +124,14 @@ function CardsStack({ s }: { s: Extract<MoreSection, { kind: "cards" }> }) {
         <ol className="flex flex-col gap-6">
           {s.items.map((it, i) => (
             <li key={it.title} className="sticky" style={{ top: `calc(10rem + ${i * 1.25}rem)` }}>
-              <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-[0_-18px_50px_-30px_rgba(0,0,0,.55)] sm:p-10">
-                <span aria-hidden="true" className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-sky/70 to-transparent" />
+              <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-[0_-20px_50px_-34px_rgba(10,26,51,.4)] sm:p-10">
                 <div className="flex items-start justify-between gap-6">
-                  <span className="text-[clamp(2.6rem,5vw,4rem)] leading-none font-bold tracking-[-0.05em] text-sky/80 tabular-nums">{nn(i)}</span>
+                  <span className="font-display text-[clamp(2.8rem,5vw,4.2rem)] leading-none text-area tabular-nums">{nn(i)}</span>
                   <span aria-hidden="true" className="rounded-full border border-border px-3 py-1 text-xs tabular-nums text-muted-foreground">
                     {moreUi.stackOf(i, s.items.length)}
                   </span>
                 </div>
-                <h3 className="mt-8 text-[clamp(1.4rem,2.4vw,2rem)] leading-tight font-bold tracking-[-0.03em]">{it.title}</h3>
+                <h3 className="mt-8 text-[clamp(1.5rem,2.4vw,2.1rem)] leading-tight">{it.title}</h3>
                 <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-muted-foreground sm:text-lg">{it.text}</p>
               </div>
             </li>
@@ -146,14 +164,14 @@ function FaqChat({ s }: { s: Faq }) {
       >
         {s.items.map((it) => (
           <motion.div key={it.q} variants={{ hidden: {}, show: {} }} className="flex flex-col gap-3">
-            <motion.dt variants={bubble(0)} className="max-w-[85%] self-end rounded-3xl rounded-br-md bg-primary px-5 py-3.5 font-medium text-primary-foreground shadow-[0_14px_40px_-20px_var(--sky)] sm:max-w-[75%]">
+            <motion.dt variants={bubble(0)} className="max-w-[85%] self-end rounded-3xl rounded-br-md bg-area px-5 py-3.5 font-medium text-white shadow-[0_18px_40px_-28px_rgba(10,26,51,.5)] sm:max-w-[75%]">
               {it.q}
             </motion.dt>
             <motion.dd variants={bubble(0.3)} className="flex max-w-[92%] items-end gap-3 self-start sm:max-w-[82%]">
-              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full border border-sky/40 bg-sky/10 text-sm font-bold text-sky">
+              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-area-deep font-display text-base text-white">
                 {moreUi.chatAvatar}
               </span>
-              <span className="rounded-3xl rounded-bl-md border border-border bg-surface px-5 py-3.5 leading-relaxed text-foreground">{it.a}</span>
+              <span className="rounded-3xl rounded-bl-md border border-border bg-card px-5 py-3.5 leading-relaxed text-foreground shadow-[0_18px_40px_-34px_rgba(10,26,51,.4)]">{it.a}</span>
             </motion.dd>
           </motion.div>
         ))}
@@ -176,22 +194,21 @@ function FaqTabs({ s }: { s: Faq }) {
               <TabsPrimitive.Trigger
                 key={it.q}
                 value={String(i)}
-                className="group flex items-start gap-4 rounded-2xl border border-border bg-surface px-5 py-4 text-left text-[0.98rem] font-medium text-muted-foreground transition-all duration-300 outline-none hover:border-sky/30 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:border-sky/50 data-[state=active]:bg-sky/10 data-[state=active]:text-ink"
+                className="group flex items-start gap-4 rounded-2xl border border-border bg-card px-5 py-4 text-left text-[0.98rem] font-medium text-muted-foreground transition-all duration-300 outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:border-transparent data-[state=active]:bg-area-deep data-[state=active]:text-white"
               >
-                <span className="mt-0.5 text-xs font-semibold tabular-nums text-faint group-data-[state=active]:text-sky">{nn(i)}</span>
+                <span className="mt-0.5 text-xs font-semibold tabular-nums text-area group-data-[state=active]:text-area-accent">{nn(i)}</span>
                 <span>{it.q}</span>
               </TabsPrimitive.Trigger>
             ))}
           </TabsPrimitive.List>
-          <div className="relative min-h-72 overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-10">
-            <span aria-hidden="true" className="absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--sky)_22%,transparent),transparent)]" />
+          <div className={cn("relative min-h-72 overflow-hidden p-8 sm:p-10", CARD)}>
             {s.items.map((it, i) => (
               <TabsPrimitive.Content key={it.q} value={String(i)} className="relative outline-none">
                 <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
-                  <span aria-hidden="true" className="text-[clamp(3rem,6vw,5rem)] leading-none font-bold tracking-[-0.05em] text-sky/25 tabular-nums">
+                  <span aria-hidden="true" className="font-display text-[clamp(3rem,6vw,5rem)] leading-none text-area/30 tabular-nums">
                     {nn(i)}
                   </span>
-                  <p className="mt-6 text-[clamp(1.3rem,2.2vw,1.75rem)] leading-snug font-bold tracking-[-0.025em] text-ink">{it.q}</p>
+                  <p className="mt-6 font-display text-[clamp(1.4rem,2.3vw,1.9rem)] leading-snug text-ink">{it.q}</p>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{it.a}</p>
                 </motion.div>
               </TabsPrimitive.Content>
@@ -217,12 +234,12 @@ function FaqSplit({ s }: { s: Faq }) {
               <AccordionPrimitive.Item
                 key={it.q}
                 value={String(i)}
-                className="overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 data-[state=open]:border-sky/40 data-[state=open]:bg-card"
+                className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_24px_48px_-40px_rgba(10,26,51,.35)] transition-colors duration-300 data-[state=open]:border-area/40"
               >
                 <AccordionPrimitive.Header>
                   <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between gap-6 px-6 py-5 text-left text-base font-semibold text-ink outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-lg">
                     <span>{it.q}</span>
-                    <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-data-[state=open]:rotate-45 group-data-[state=open]:border-sky/50 group-data-[state=open]:text-sky">
+                    <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-area-light text-area transition-all duration-300 group-data-[state=open]:rotate-45 group-data-[state=open]:bg-area group-data-[state=open]:text-white">
                       <Plus className="size-4" />
                     </span>
                   </AccordionPrimitive.Trigger>
@@ -251,9 +268,9 @@ function Mark({ opt, side }: { opt: boolean; side: "l" | "r" }) {
       aria-hidden="true"
       className={cn(
         "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full",
-        good && "bg-primary text-primary-foreground",
+        good && "bg-area text-white",
         bad && "border border-border text-faint",
-        opt && "bg-sky/15 text-sky",
+        opt && "bg-area-light text-area",
       )}
     >
       <Ico className={cn("size-3.5", !opt && "[stroke-width:2.4]", opt && "fill-current")}>{opt ? DOT : side === "l" ? CROSS : TICK}</Ico>
@@ -271,7 +288,7 @@ function CompareToggle({ s }: { s: Cmp }) {
       <Head s={s} center />
       <Reveal delay={0.1}>
         <TabsPrimitive.Root value={side} onValueChange={setSide} className="mx-auto mt-12 max-w-3xl">
-          <TabsPrimitive.List aria-label={s.heading} className="relative mx-auto grid w-full max-w-xl grid-cols-2 rounded-[1.75rem] border border-border bg-surface p-1.5">
+          <TabsPrimitive.List aria-label={s.heading} className="relative mx-auto grid w-full max-w-xl grid-cols-2 rounded-full border border-border bg-card p-1.5 shadow-[0_18px_40px_-32px_rgba(10,26,51,.4)]">
             {sides.map((x, i) => {
               const on = side === String(i);
               return (
@@ -280,7 +297,7 @@ function CompareToggle({ s }: { s: Cmp }) {
                   value={String(i)}
                   className={cn(
                     "relative z-10 min-h-11 rounded-full px-4 py-2 text-sm leading-tight font-semibold transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    on ? "text-primary-foreground" : "text-muted-foreground hover:text-ink",
+                    on ? "text-white" : "text-muted-foreground hover:text-ink",
                   )}
                 >
                   {on ? (
@@ -288,7 +305,7 @@ function CompareToggle({ s }: { s: Cmp }) {
                       layoutId={`knob-${s.heading}`}
                       aria-hidden="true"
                       transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-primary shadow-[0_10px_30px_-12px_var(--sky)]"
+                      className="absolute inset-0 -z-10 rounded-full bg-area"
                     />
                   ) : null}
                   {x.title}
@@ -306,7 +323,7 @@ function CompareToggle({ s }: { s: Cmp }) {
                       initial={reduce ? false : { opacity: 0, y: 14 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4, delay: k * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                      className={cn("flex items-start gap-3 rounded-2xl border bg-surface p-5 leading-relaxed", i === 1 && !opt ? "border-sky/40 text-ink" : "border-border text-foreground")}
+                      className={cn("flex items-start gap-3 rounded-3xl border bg-card p-5 leading-relaxed", i === 1 && !opt ? "border-area/40 text-ink" : "border-border text-foreground")}
                     >
                       <Mark opt={opt} side={i ? "r" : "l"} />
                       <span>{t}</span>
@@ -339,7 +356,7 @@ function CompareTable({ s }: { s: Cmp }) {
                 {s.left.title}
               </th>
               <td aria-hidden="true" />
-              <th scope="col" className="w-[46%] px-6 pb-2 text-left text-sm font-semibold tracking-[0.18em] text-sky uppercase">
+              <th scope="col" className="w-[46%] px-6 pb-2 text-left text-sm font-semibold tracking-[0.18em] text-area uppercase">
                 {s.right.title}
               </th>
             </tr>
@@ -347,7 +364,7 @@ function CompareTable({ s }: { s: Cmp }) {
           <tbody>
             {Array.from({ length: rows }, (_, i) => (
               <tr key={i} className="max-md:flex max-md:flex-col max-md:gap-2 max-md:pb-4">
-                <td data-h={s.left.title} className="rounded-2xl border border-border bg-surface px-6 py-5 align-top text-muted-foreground max-md:before:mb-2 max-md:before:block max-md:before:text-xs max-md:before:font-semibold max-md:before:tracking-[0.16em] max-md:before:uppercase max-md:before:content-[attr(data-h)]">
+                <td data-h={s.left.title} className="rounded-3xl border border-border bg-card/60 px-6 py-5 align-top text-muted-foreground max-md:before:mb-2 max-md:before:block max-md:before:text-xs max-md:before:font-semibold max-md:before:tracking-[0.16em] max-md:before:uppercase max-md:before:content-[attr(data-h)]">
                   {s.left.items[i] ? (
                     <span className="flex items-start gap-3">
                       <Mark opt={opt} side="l" />
@@ -355,10 +372,10 @@ function CompareTable({ s }: { s: Cmp }) {
                     </span>
                   ) : null}
                 </td>
-                <td aria-hidden="true" className="px-2 text-center align-middle text-sm font-semibold text-sky max-md:hidden">
+                <td aria-hidden="true" className="px-2 text-center align-middle font-display text-lg text-area max-md:hidden">
                   {moreUi.compare.tableMiddle(opt)}
                 </td>
-                <td data-h={s.right.title} className={cn("rounded-2xl border bg-card px-6 py-5 align-top text-ink max-md:before:mb-2 max-md:before:block max-md:before:text-xs max-md:before:font-semibold max-md:before:tracking-[0.16em] max-md:before:text-sky max-md:before:uppercase max-md:before:content-[attr(data-h)]", opt ? "border-border" : "border-sky/40")}>
+                <td data-h={s.right.title} className={cn("rounded-3xl border bg-card px-6 py-5 align-top text-ink shadow-[0_24px_48px_-40px_rgba(10,26,51,.35)] max-md:before:mb-2 max-md:before:block max-md:before:text-xs max-md:before:font-semibold max-md:before:tracking-[0.16em] max-md:before:text-area max-md:before:uppercase max-md:before:content-[attr(data-h)]", opt ? "border-border" : "border-area/40")}>
                   {s.right.items[i] ? (
                     <span className="flex items-start gap-3">
                       <Mark opt={opt} side="r" />
@@ -383,8 +400,8 @@ function CompareColumns({ s }: { s: Cmp }) {
       <StaggerGrid className="mt-14 grid gap-5 md:grid-cols-2">
         {[s.left, s.right].map((x, i) => (
           <StaggerItem key={x.title}>
-            <SpotDiv className={cn("h-full rounded-3xl border p-8 sm:p-10", i === 1 && !opt ? "border-sky/40 bg-card" : "border-border bg-surface")}>
-              <h3 className={cn("text-2xl font-bold tracking-[-0.03em]", i === 0 && !opt && "text-muted-foreground")}>{x.title}</h3>
+            <div className={cn("h-full p-8 sm:p-10", i === 1 && !opt ? "on-deep grain-local overflow-hidden rounded-3xl" : CARD)}>
+              <h3 className={cn("text-[clamp(1.6rem,2.4vw,2.1rem)] leading-tight", i === 0 && !opt && "text-muted-foreground")}>{x.title}</h3>
               <ul className="mt-7 flex flex-col gap-4">
                 {x.items.map((t) => (
                   <li key={t} className={cn("flex items-start gap-3 leading-relaxed", i === 0 && !opt ? "text-muted-foreground" : "text-foreground")}>
@@ -393,7 +410,7 @@ function CompareColumns({ s }: { s: Cmp }) {
                   </li>
                 ))}
               </ul>
-            </SpotDiv>
+            </div>
           </StaggerItem>
         ))}
       </StaggerGrid>
@@ -408,12 +425,12 @@ function ChecklistRows({ s }: { s: Chk }) {
   return (
     <Band>
       <Head s={s} center />
-      <StaggerGrid as="ol" className="mx-auto mt-14 max-w-4xl border-t border-border">
+      <StaggerGrid as="ol" className={cn("mx-auto mt-14 max-w-4xl px-3 sm:px-8", CARD, "[&>li:last-child]:border-b-0")}>
         {s.items.map((t, i) => (
-          <StaggerItem as="li" key={t} className="group flex items-center gap-6 border-b border-border py-6 transition-colors duration-300 hover:bg-surface sm:gap-10 sm:px-4 sm:py-7">
-            <span className="w-12 shrink-0 text-[clamp(1.6rem,3vw,2.4rem)] font-bold tracking-[-0.04em] text-sky/70 tabular-nums transition-colors group-hover:text-sky">{nn(i)}</span>
-            <span className="flex-1 text-[clamp(1.05rem,1.8vw,1.35rem)] leading-snug font-semibold tracking-[-0.015em] text-ink">{t}</span>
-            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full border border-sky/40 text-sky transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+          <StaggerItem as="li" key={t} className="group flex items-center gap-6 border-b border-border py-6 transition-colors duration-300 sm:gap-10 sm:px-4 sm:py-7">
+            <span className="w-12 shrink-0 font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-none text-area tabular-nums">{nn(i)}</span>
+            <span className="flex-1 font-display text-[clamp(1.2rem,2vw,1.6rem)] leading-snug text-ink">{t}</span>
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-area-light text-area transition-colors group-hover:bg-area group-hover:text-white">
               <Ico className="size-4 [stroke-width:2.2]">{TICK}</Ico>
             </span>
           </StaggerItem>
@@ -433,12 +450,12 @@ function ChecklistTiles({ s }: { s: Chk }) {
         <StaggerGrid as="ul" className="grid gap-3 sm:grid-cols-2">
           {s.items.map((t) => (
             <StaggerItem as="li" key={t}>
-              <SpotDiv className="flex h-full flex-col gap-5 rounded-2xl border border-border bg-surface p-6 transition-colors duration-300 hover:border-sky/40">
-                <span aria-hidden="true" className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground">
+              <div className={cn("flex h-full flex-col gap-5 p-6", CARD, LIFT)}>
+                <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-area text-white">
                   <Ico className="size-4 [stroke-width:2.4]">{TICK}</Ico>
                 </span>
                 <span className="leading-relaxed text-foreground">{t}</span>
-              </SpotDiv>
+              </div>
             </StaggerItem>
           ))}
         </StaggerGrid>
@@ -472,11 +489,10 @@ function ChecklistClipboard({ s }: { s: Chk }) {
   };
   return (
     <Band>
-      <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-border bg-card p-7 sm:p-12">
-        <span aria-hidden="true" className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-sky to-transparent" />
+      <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] border border-border bg-card p-7 shadow-[0_30px_60px_-40px_rgba(10,26,51,.35)] sm:p-12">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <Head s={s} />
-          <p aria-hidden="true" className="shrink-0 text-[clamp(2.8rem,6vw,4.4rem)] leading-none font-bold tracking-[-0.05em] text-ink tabular-nums">
+          <p aria-hidden="true" className="shrink-0 font-display text-[clamp(3rem,6vw,4.8rem)] leading-none text-ink tabular-nums">
             <span className="text-grad">{done}</span>
             <span className="text-faint">{moreUi.clipboardCount(s.items.length)}</span>
           </p>
@@ -495,12 +511,12 @@ function ChecklistClipboard({ s }: { s: Chk }) {
               variants={{ hidden: {}, show: {} }}
               className="flex items-start gap-4 rounded-2xl px-2 py-3 sm:px-4"
             >
-              <span aria-hidden="true" className="relative mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg border-2 border-sky/50">
+              <span aria-hidden="true" className="relative mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border-2 border-area/40">
                 <motion.span
-                  className="absolute -inset-[2px] rounded-lg bg-primary"
+                  className="absolute -inset-[2px] rounded-full bg-area"
                   variants={{ hidden: { scale: 0.3, opacity: 0 }, show: { scale: 1, opacity: 1, transition: { duration: 0.25 } } }}
                 />
-                <svg viewBox="0 0 24 24" className="relative size-4 fill-none stroke-primary-foreground [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.8]">
+                <svg viewBox="0 0 24 24" className="relative size-4 fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.8]">
                   <motion.path d={TICK_D} variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 0.3, delay: 0.12 } } }} />
                 </svg>
               </span>

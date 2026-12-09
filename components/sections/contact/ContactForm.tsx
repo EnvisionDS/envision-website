@@ -35,8 +35,9 @@ const F = Object.fromEntries(contactForm.fields.map((f) => [f.name, f])) as Reco
 const serviceName = (key: string) => (key === NOT_SURE.slug ? NOT_SURE.label : SERVICE_BY_KEY[key]?.name ?? "");
 const cleanKey = (k?: string) => (k || "").replace(/[^a-z-]/g, "");
 
+// SN-style fields: soft rounded boxes on the warm paper colour with a beige border; the focus ring is the Envision blue
 const field =
-  "h-12 rounded-xl border-border bg-background/50 px-4 text-[0.95rem] shadow-none transition-[border-color,box-shadow,background-color] hover:border-sky/40 focus-visible:border-sky focus-visible:bg-background focus-visible:ring-4 focus-visible:ring-sky/15 md:text-[0.95rem] dark:bg-background/40";
+  "h-12 rounded-2xl border-border bg-background px-4 text-[0.95rem] shadow-none transition-[border-color,box-shadow,background-color] hover:border-ink/25 focus-visible:border-area focus-visible:bg-card focus-visible:ring-4 focus-visible:ring-area/15 md:text-[0.95rem]";
 
 export default function ContactForm({
   defaultService,
@@ -151,17 +152,17 @@ export default function ContactForm({
             }}
             tabIndex={-1}
             role="status"
-            initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className={cn("flex flex-col items-center justify-center text-center outline-none", compact ? "py-10" : "min-h-[26rem] py-12")}
           >
-            <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_0_0_8px_color-mix(in_srgb,var(--sky)_15%,transparent),0_20px_60px_-20px_var(--sky)]">
+            <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_0_0_8px_var(--area-light,#e6eef8),0_20px_40px_-20px_rgba(10,26,51,.45)]">
               <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.25 }} />
               </svg>
             </span>
-            <h3 className="mt-7 text-2xl font-bold tracking-[-0.03em] sm:text-3xl">{contactForm.thanks.heading}</h3>
+            <h3 className="mt-7 text-3xl leading-tight sm:text-4xl">{contactForm.thanks.heading}</h3>
             <p className="mt-3 max-w-[40ch] leading-relaxed text-muted-foreground">{contactForm.thanks.text}</p>
           </motion.div>
         ) : (
@@ -170,7 +171,7 @@ export default function ContactForm({
             id={contactForm.id}
             noValidate
             onSubmit={submit}
-            exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.3 }}
             className={cn("grid gap-x-4", compact ? "gap-y-4" : "gap-y-5 sm:grid-cols-2")}
           >
@@ -200,7 +201,7 @@ export default function ContactForm({
                 <SelectTrigger id={id("service")} className={cn(field, "w-full justify-between data-[size=default]:h-12")}>
                   <SelectValue placeholder={contactForm.serviceSelect.placeholder} />
                 </SelectTrigger>
-                <SelectContent position="popper" className="max-h-80 rounded-xl" data-lenis-prevent="">
+                <SelectContent position="popper" className="max-h-80 rounded-2xl" data-lenis-prevent="">
                   {extra ? (
                     <>
                       <SelectItem value={extra}>{serviceName(extra)}</SelectItem>
@@ -258,7 +259,7 @@ export default function ContactForm({
                 type="submit"
                 disabled={state === "sending"}
                 aria-busy={state === "sending"}
-                className="group relative inline-flex h-13 shrink-0 items-center justify-center gap-2.5 overflow-hidden rounded-full bg-primary px-8 py-3.5 text-[0.95rem] font-semibold text-primary-foreground shadow-[0_16px_44px_-16px_var(--sky)] transition-all duration-300 hover:shadow-[0_18px_54px_-12px_var(--sky)] disabled:opacity-70"
+                className="group relative inline-flex h-13 shrink-0 items-center justify-center gap-2.5 overflow-hidden rounded-full bg-primary px-8 py-3.5 text-[0.95rem] font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-18px_rgba(10,26,51,.5)] disabled:opacity-70"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 <span className="relative">{contactForm.submit}</span>

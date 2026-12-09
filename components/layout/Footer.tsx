@@ -18,13 +18,12 @@ const QUICK = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-surface">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky/60 to-transparent" />
+    <footer className="on-deep grain-local relative overflow-hidden">
       <div className="shell pt-20 pb-10">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <Logo />
-            <p className="mt-5 text-2xl font-bold tracking-tight text-ink">Stop guessing. Start growing.</p>
+            <p className="display mt-5 text-4xl leading-tight">Stop guessing. <em className="text-grad">Start growing.</em></p>
             <p className="mt-2 text-sm text-muted-foreground">{CONTACT.place}</p>
             <Link
               href={CTA.href}

@@ -10,6 +10,11 @@ import { ArrowLeft, ArrowRight, Phone, RotateCcw } from "lucide-react";
 import SectionHead from "@/components/kit/SectionHead";
 import { finder, type FinderAnswerKey } from "@/lib/content/home";
 import { cn } from "@/lib/utils";
+import { SERVICES } from "@/lib/services";
+import { AREAS } from "@/lib/palette";
+
+// each star in its service area's colour
+const colourOf = (href: string) => AREAS[SERVICES.find((x) => x.href === href)?.group ?? "web"]?.palette.base ?? "#2f6fd6";
 
 const SV = finder.services;
 const Q = finder.questions;
@@ -57,25 +62,24 @@ export default function Finder() {
 
   return (
     <section id={finder.id} className="relative py-24 sm:py-32">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(40%_50%_at_75%_50%,color-mix(in_srgb,var(--brand)_16%,transparent),transparent_70%)]" />
       <div className="shell">
         <SectionHead n="04" eyebrow={finder.eyebrow} heading={finder.heading} intro={finder.intro} />
 
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
           {/* questions, then the result */}
-          <div className="relative min-h-[460px] rounded-[2rem] border border-border bg-surface p-6 sm:p-9">
+          <div className="relative min-h-[460px] rounded-[2rem] bg-card p-6 shadow-[0_40px_80px_-50px_rgba(10,26,51,.45)] sm:p-9">
             <AnimatePresence mode="wait">
               {!done ? (
                 <motion.div key={`q${answers.length}`} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky">{finder.progress(answers.length + 1, Q.length)}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-area">{finder.progress(answers.length + 1, Q.length)}</p>
                     <div className="flex gap-1.5" aria-hidden="true">
                       {Q.map((_, k) => (
-                        <span key={k} className={cn("h-1.5 rounded-full transition-all duration-500", k < answers.length ? "w-6 bg-sky" : k === answers.length ? "w-6 bg-sky/40" : "w-1.5 bg-border")} />
+                        <span key={k} className={cn("h-1.5 rounded-full transition-all duration-500", k < answers.length ? "w-6 bg-area" : k === answers.length ? "w-6 bg-area/40" : "w-1.5 bg-border")} />
                       ))}
                     </div>
                   </div>
-                  <h3 className="mt-5 text-2xl font-bold tracking-tight sm:text-[1.75rem]">{q.question}</h3>
+                  <h3 className="mt-5 text-3xl leading-tight sm:text-[2.2rem]">{q.question}</h3>
                   <ul className="mt-7 grid gap-2.5">
                     {q.options.map((o) => (
                       <li key={o.key}>
@@ -86,13 +90,13 @@ export default function Finder() {
                           onPointerLeave={() => setPreview(null)}
                           onFocus={() => setPreview(o.key)}
                           onBlur={() => setPreview(null)}
-                          className="group flex w-full items-center gap-4 rounded-2xl border border-border bg-background/40 px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-sky/50 hover:bg-sky/5"
+                          className="group flex w-full items-center gap-4 rounded-2xl border border-border bg-background px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-ink/30"
                         >
-                          <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border text-xs font-bold text-muted-foreground transition-colors group-hover:border-sky group-hover:bg-sky group-hover:text-primary-foreground">
+                          <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border text-xs font-bold text-muted-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
                             {o.letter}
                           </span>
                           <span className="flex-1 text-[0.98rem] text-foreground">{o.text}</span>
-                          <ArrowRight className="size-4 text-faint opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-sky group-hover:opacity-100" />
+                          <ArrowRight className="size-4 text-faint opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-ink group-hover:opacity-100" />
                         </button>
                       </li>
                     ))}
@@ -111,8 +115,8 @@ export default function Finder() {
                 </motion.div>
               ) : (
                 <motion.div key="result" initial={{ opacity: 0, y: 20, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky">{finder.result.label}</p>
-                  <h3 className="mt-5 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-tight font-bold tracking-[-0.03em]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-area">{finder.result.label}</p>
+                  <h3 className="mt-5 text-[clamp(2.2rem,3.8vw,3rem)] leading-[1.02]">
                     {finder.result.startWith} <span className="text-grad">{winner.full}</span>
                   </h3>
                   <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{winner.why}</p>
@@ -122,7 +126,7 @@ export default function Finder() {
                       {pairs.map((p, k) => (
                         <span key={p.id}>
                           {k > 0 ? " · " : ""}
-                          <Link href={p.href} className="font-semibold text-ink underline decoration-sky/40 underline-offset-4 hover:decoration-sky">
+                          <Link href={p.href} className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                             {p.page}
                           </Link>
                         </span>
@@ -132,12 +136,12 @@ export default function Finder() {
                   <div className="mt-9 flex flex-wrap gap-3">
                     <Link
                       href={`/contact?service=${encodeURIComponent(winner.key)}&message=${encodeURIComponent(note)}`}
-                      className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_16px_44px_-16px_var(--sky)]"
+                      className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
                     >
                       <Phone className="size-4" />
                       {finder.result.talk.label}
                     </Link>
-                    <Link href={winner.href} className="group inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-semibold text-ink hover:border-sky/60">
+                    <Link href={winner.href} className="group inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-semibold text-ink hover:bg-muted">
                       {finder.result.see.label}
                     </Link>
                   </div>
@@ -155,8 +159,8 @@ export default function Finder() {
             <svg viewBox="0 0 100 100" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
               <defs>
                 <radialGradient id="fd-core">
-                  <stop offset="0" stopColor="var(--ice)" stopOpacity=".9" />
-                  <stop offset="1" stopColor="var(--sky)" stopOpacity="0" />
+                  <stop offset="0" stopColor="#1561ad" stopOpacity=".35" />
+                  <stop offset="1" stopColor="#1561ad" stopOpacity="0" />
                 </radialGradient>
               </defs>
               <circle cx="50" cy="50" r={R} fill="none" stroke="var(--border)" strokeWidth=".25" strokeDasharray="0.6 1.4" />
@@ -173,7 +177,7 @@ export default function Finder() {
                       y1="50"
                       x2={p.x}
                       y2={p.y}
-                      stroke="var(--sky)"
+                      stroke={colourOf(s.href)}
                       strokeLinecap="round"
                       animate={{ strokeWidth: 0.15 + k * 0.9, opacity: 0.08 + k * 0.85 }}
                       transition={{ duration: 0.5 }}
@@ -181,7 +185,7 @@ export default function Finder() {
                     {pv > 0 ? (
                       <motion.circle
                         r=".9"
-                        fill="var(--ice)"
+                        fill={colourOf(s.href)}
                         initial={{ cx: 50, cy: 50, opacity: 0 }}
                         animate={{ cx: p.x, cy: p.y, opacity: [0, 1, 0] }}
                         transition={{ duration: 0.9, repeat: Infinity, ease: "easeOut" }}
@@ -208,22 +212,23 @@ export default function Finder() {
                   style={{ left: `${p.x}%`, top: `${p.y}%` }}
                 >
                   <motion.span
-                    className="block rounded-full bg-sky"
+                    className="block rounded-full"
+                    style={{ background: colourOf(s.href) }}
                     animate={{
                       width: 10 + k * 16 + (win ? 10 : 0),
                       height: 10 + k * 16 + (win ? 10 : 0),
-                      boxShadow: `0 0 ${8 + k * 40}px ${2 + k * 10}px color-mix(in srgb, var(--sky) ${20 + k * 50}%, transparent)`,
+                      boxShadow: `0 0 ${8 + k * 30}px ${2 + k * 6}px color-mix(in srgb, ${colourOf(s.href)} ${15 + k * 35}%, transparent)`,
                       opacity: 0.35 + k * 0.65,
                     }}
                     transition={{ type: "spring", stiffness: 200, damping: 20 }}
                   />
-                  <span className={cn("whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition-colors", k > 0.3 || win ? "text-ink" : "text-faint", done && "group-hover:text-sky")}>
+                  <span className={cn("whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition-colors", k > 0.3 || win ? "text-ink" : "text-faint", done && "group-hover:text-area")}>
                     {s.short}
                   </span>
                 </Tag>
               );
             })}
-            <div className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-sky/40 bg-surface text-xs font-bold uppercase tracking-[0.2em] text-ink shadow-[0_0_60px_-6px_var(--glow)]">
+            <div className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground shadow-[0_20px_40px_-20px_rgba(10,26,51,.6)]">
               {finder.centreLabel}
             </div>
           </div>

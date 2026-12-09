@@ -30,7 +30,7 @@ export default function CopyEmail({ className }: { className?: string }) {
       type="button"
       onClick={copy}
       className={cn(
-        "group inline-flex max-w-full items-center gap-3 rounded-full border border-border bg-background/60 py-2 pr-5 pl-2 text-left backdrop-blur-md transition-colors hover:border-sky/60",
+        "group inline-flex max-w-full items-center gap-3 rounded-full border border-border bg-muted py-2 pr-5 pl-2 text-left transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-ink/30",
         className,
       )}
     >
@@ -43,7 +43,7 @@ export default function CopyEmail({ className }: { className?: string }) {
       <small
         aria-live="polite"
         className={cn(
-          "text-xs font-semibold tracking-[0.18em] text-sky uppercase transition-opacity duration-300",
+          "text-xs font-semibold tracking-[0.18em] text-area uppercase transition-opacity duration-300 deep:text-area-accent",
           copied ? "opacity-100" : "opacity-0",
         )}
       >

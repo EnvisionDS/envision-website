@@ -1,16 +1,26 @@
 /* Envision: the whole site's design tokens and base styles (Tailwind CSS v4 + shadcn/ui).
-   One typeface (Sora), the logo's blues on a deep navy (dark, the default) or on cool white (light). Every colour is a
-   variable, so shadcn's components and our own read the same palette. The theme is the `dark` class on <html>, set
-   before the first paint from the saved choice (app/layout.tsx). */
+   Warm paper pages with navy ink, and deep, rich colour bands (`.on-deep`) for heroes and calls to action. Each
+   service area has its own colours (lib/palette.ts, set as --area… variables). Headings are Fraunces, soft and a
+   little wonky, with italic accent words; body text is Sora. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(.on-deep *, .on-deep));
+@custom-variant deep (&:is(.on-deep *, .on-deep));
 
 @theme inline {
   --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* the current service area's colours (lib/palette.ts → areaStyle()); default: Envision navy */
+  --color-area: var(--area, #1561ad);
+  --color-area-deep: var(--area-deep, #061a36);
+  --color-area-light: var(--area-light, #e6eef8);
+  --color-area-accent: var(--area-accent, #8fd3f4);
+  --color-paper: var(--paper);
+  --color-coconut: var(--coconut);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -58,69 +68,63 @@
   to { transform: translateX(-50%); }
 }
 
-/* light: navy ink on cool white */
+/* the page: navy ink on warm paper */
 :root {
-  --radius: 0.9rem;
+  --radius: 1rem;
+  --paper: #f7f4ee;
+  --coconut: #fffdf8;
   --brand: #1561ad;
-  --sky: #1f6fc4;
-  --ice: #2b8fd0;
-  --ink: #06142a;
-  --background: #f4f7fb;
-  --foreground: #0c1d36;
-  --surface: #ffffff;
-  --surface-2: #eaf0f7;
-  --card: #ffffff;
-  --card-foreground: #0c1d36;
-  --popover: #ffffff;
-  --popover-foreground: #0c1d36;
-  --primary: #1561ad;
-  --primary-foreground: #ffffff;
-  --secondary: #e7eef7;
-  --secondary-foreground: #0c1d36;
-  --muted: #e7eef7;
-  --muted-foreground: #4f6380;
-  --faint: #7d8ea8;
-  --accent: #e3edf9;
-  --accent-foreground: #0c1d36;
-  --destructive: #d93a3a;
-  --border: rgba(12, 29, 54, 0.1);
-  --line: rgba(12, 29, 54, 0.08);
-  --input: rgba(12, 29, 54, 0.14);
-  --ring: #1561ad;
-  --glow: rgba(21, 97, 173, 0.18);
-  --grad: linear-gradient(100deg, #1561ad 0%, #2b8fd0 60%, #1561ad 100%);
+  --sky: #1f63c4;
+  --ice: #8fd3f4;
+  --ink: #0a1a33;
+  --background: var(--paper);
+  --foreground: #1b2a43;
+  --surface: var(--coconut);
+  --surface-2: #efeae0;
+  --card: var(--coconut);
+  --card-foreground: #1b2a43;
+  --popover: var(--coconut);
+  --popover-foreground: #1b2a43;
+  --primary: #0b2a5c;
+  --primary-foreground: var(--paper);
+  --secondary: #e6eef8;
+  --secondary-foreground: #0b2a5c;
+  --muted: #efeae0;
+  --muted-foreground: #5a6679;
+  --faint: #8b93a1;
+  --accent: #e6eef8;
+  --accent-foreground: #0b2a5c;
+  --destructive: #d23f31;
+  --border: #e3dccf;
+  --line: #ebe5da;
+  --input: #ddd5c6;
+  --ring: #1f63c4;
+  --glow: color-mix(in srgb, var(--area, #1561ad) 18%, transparent);
+  --grad: none;
 }
 
-/* dark (the default): cool white on a deep navy made from the logo's blue */
-.dark {
-  --brand: #1561ad;
-  --sky: #5b9be6;
-  --ice: #8fd3f4;
-  --ink: #ffffff;
-  --background: #03070e;
-  --foreground: #e6eef8;
-  --surface: #08101d;
-  --surface-2: #0d1828;
-  --card: #08101d;
-  --card-foreground: #e6eef8;
-  --popover: #0a1322;
-  --popover-foreground: #e6eef8;
-  --primary: #1f6fc4;
-  --primary-foreground: #ffffff;
-  --secondary: #0f1b2d;
-  --secondary-foreground: #e6eef8;
-  --muted: #0f1b2d;
-  --muted-foreground: #93a6c0;
-  --faint: #5d7190;
-  --accent: #12223a;
-  --accent-foreground: #e6eef8;
-  --destructive: #f05252;
-  --border: rgba(160, 196, 240, 0.12);
-  --line: rgba(160, 196, 240, 0.08);
-  --input: rgba(160, 196, 240, 0.16);
-  --ring: #5b9be6;
-  --glow: rgba(91, 155, 230, 0.28);
-  --grad: linear-gradient(100deg, #5b9be6 0%, #8fd3f4 55%, #5b9be6 100%);
+/* a deep colour band (hero, calls to action): light text on the area's deep colour */
+.on-deep {
+  --ink: #fffdf8;
+  --foreground: #eef2f8;
+  --background: var(--area-deep, #061a36);
+  --surface: color-mix(in srgb, #ffffff 7%, transparent);
+  --surface-2: color-mix(in srgb, #ffffff 11%, transparent);
+  --card: color-mix(in srgb, #ffffff 7%, transparent);
+  --card-foreground: #eef2f8;
+  --muted: color-mix(in srgb, #ffffff 10%, transparent);
+  --muted-foreground: color-mix(in srgb, #fffdf8 70%, transparent);
+  --faint: color-mix(in srgb, #fffdf8 48%, transparent);
+  --border: color-mix(in srgb, #fffdf8 16%, transparent);
+  --line: color-mix(in srgb, #fffdf8 10%, transparent);
+  --input: color-mix(in srgb, #fffdf8 22%, transparent);
+  --primary: #fffdf8;
+  --primary-foreground: var(--area-deep, #061a36);
+  --sky: var(--area-accent, #8fd3f4);
+  --ring: var(--area-accent, #8fd3f4);
+  --glow: color-mix(in srgb, var(--area-accent, #8fd3f4) 22%, transparent);
+  background-color: var(--area-deep, #061a36);
+  color: var(--foreground);
 }
 
 @layer base {
@@ -136,8 +140,11 @@
     font-feature-settings: "ss01";
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 {
-    @apply text-ink font-bold tracking-tight text-balance;
+  h1, h2, h3 {
+    @apply text-ink text-balance;
+  }
+  h4 {
+    @apply text-ink font-semibold;
   }
   p {
     text-wrap: pretty;
@@ -153,17 +160,17 @@
 }
 
 @layer components {
-  /* the moving blue gradient on emphasised words */
+  /* emphasised words in a heading: italic, in the area's colour (or its highlight on a deep band) */
   .text-grad {
-    background: var(--grad);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: grad-pan 8s ease-in-out infinite alternate;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: inherit;
+    color: var(--area, var(--sky));
+    font-variation-settings: "SOFT" 100, "WONK" 1;
   }
-  @keyframes grad-pan {
-    to { background-position: 100% 0; }
+  .on-deep .text-grad,
+  .on-deep.text-grad {
+    color: var(--area-accent, #8fd3f4);
   }
   /* the small spaced capitals above a heading */
   .eyebrow {
@@ -171,7 +178,11 @@
   }
   .eyebrow::before {
     content: "";
-    @apply h-px w-8 bg-gradient-to-r from-sky to-transparent;
+    @apply size-1.5 rounded-full;
+    background: var(--area, var(--sky));
+  }
+  .on-deep .eyebrow::before {
+    background: var(--area-accent, #8fd3f4);
   }
   /* page width */
   .shell {
@@ -224,7 +235,7 @@
     z-index: 60;
     opacity: 0.05;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    animation: grain 1.2s steps(6) infinite;
+
   }
   :root:not(.dark) .grain {
     opacity: 0.035;
@@ -305,34 +316,14 @@ html.lenis body {
   }
 }
 
-/* the theme switch spreads the new theme out in a circle (components/layout/ThemeToggle.tsx) */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
 /* the service pages' "you are here" bar sits under the header, and moves up when the header tucks away */
 .trail {
-  top: 86px;
+  top: 76px;
 }
 html[data-header="hidden"] .trail {
   top: 12px;
 }
-/* a soft veil from the top of the screen down behind the bar, so page text doesn't show around it */
-.trail::before {
-  content: "";
-  position: absolute;
-  inset: -100px 0 -14px;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, var(--background) 72%, transparent);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-html[data-header="hidden"] .trail::before {
-  opacity: 1;
-}
+
 
 @keyframes scrollcue {
   0% { transform: translateY(-100%); }
@@ -343,4 +334,44 @@ html[data-header="hidden"] .trail::before {
 @keyframes draw {
   from { stroke-dashoffset: 80; }
   to { stroke-dashoffset: 0; }
+}
+
+/* Headings and display type: Fraunces with its soft, friendly shapes switched on. Unlayered on purpose, so the serif's
+   weight and spacing win over older utility classes (font-bold, tight tracking) left on headings. */
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.display {
+  color: var(--ink);
+}
+
+/* fine paper grain over a section */
+.grain-local {
+  position: relative;
+  isolation: isolate;
+}
+.grain-local::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* room for italics and descenders inside GSAP SplitText masks */
+.split-word-mask,
+.split-char-mask {
+  padding: 0.08em 0.14em 0.2em;
+  margin: -0.08em -0.14em -0.2em;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
 }

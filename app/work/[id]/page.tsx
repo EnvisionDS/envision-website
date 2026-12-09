@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PageHero from "@/components/kit/PageHero";
 import Btn from "@/components/kit/Btn";
 import CtaBand from "@/components/kit/CtaBand";
 import Reveal from "@/components/fx/Reveal";
+import CaseHero from "@/components/sections/work/CaseHero";
 import CaseShot from "@/components/sections/work/CaseShot";
+import { caseStyle } from "@/components/sections/work/caseStyle";
 import CaseChapter from "@/components/sections/work/CaseChapter";
 import BuiltChecklist from "@/components/sections/work/BuiltChecklist";
 import CaseResults from "@/components/sections/work/CaseResults";
@@ -43,12 +44,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { live, book } = caseStudyUi.ctas;
 
   return (
-    <article>
-      <PageHero
+    // the whole case study takes the project's own colours (its opening band, chapters, checklist and chart)
+    <article style={caseStyle(c.color)}>
+      <CaseHero
+        c={c}
         crumbs={[{ label: legalPageUi.crumbHome.label, href: legalPageUi.crumbHome.href }, { label: WORK_LABEL, href: "/work" }, { label: c.name }]}
         eyebrow={caseStudyUi.eyebrow(c.sector, c.place)}
         title={title}
-        intro={c.lede}
         actions={
           <>
             <Btn href={c.url} arrow="out" external>
@@ -59,7 +61,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             </Btn>
           </>
         }
-        className="pb-12 sm:pb-16"
       />
 
       <CaseShot c={c} />
@@ -67,13 +68,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <CaseChapter n={ch1.n} title={ch1.title} id={`about-${c.id}`} text={c.about}>
         <Reveal delay={0.16} className="mt-8 flex flex-wrap gap-2">
           {c.tags.map((tag) => (
-            <span key={tag} className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs text-foreground">
+            <span key={tag} className="rounded-full bg-area-light px-4 py-2 text-sm text-area-deep">
               {tag}
             </span>
           ))}
         </Reveal>
       </CaseChapter>
-      <CaseChapter n={ch2.n} title={ch2.title} id={`challenge-${c.id}`} text={c.challenge} />
+      <CaseChapter n={ch2.n} title={ch2.title} id={`challenge-${c.id}`} text={c.challenge} deep />
       <BuiltChecklist c={c} n={ch3.n} title={ch3.title} />
       {c.results ? <CaseResults c={c} r={c.results} n={ch4.n} title={ch4.title} /> : null}
 

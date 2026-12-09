@@ -1,5 +1,5 @@
 "use client";
-// "What's included": each item gets a box that ticks itself as the list comes into view, one after another (timed, not
+// "What's included": calm paper cards, each with a round box in the category's colour that ticks itself as the list comes into view, one after another (timed, not
 // tied to the scroll). Items can carry an id, so other pages can link straight to them.
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
@@ -23,15 +23,15 @@ export default function TickList({ items, className }: { items: TickItem[]; clas
           key={i}
           id={x.id}
           variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}
-          className="group flex scroll-mt-40 items-start gap-4 rounded-2xl border border-border bg-surface p-5 transition-colors duration-300 hover:border-sky/40 target:border-sky/60 target:bg-sky/5 sm:p-6"
+          className="group flex scroll-mt-40 items-start gap-4 rounded-3xl border border-border bg-card p-5 shadow-[0_24px_48px_-40px_rgba(10,26,51,.35)] transition-transform duration-300 hover:-translate-y-0.5 target:border-area/50 target:bg-area-light sm:p-6"
         >
-          <span className="relative mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg border border-sky/40 bg-sky/10 text-sky">
+          <span className="relative mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-area-light">
             <motion.span
               aria-hidden="true"
-              className="absolute inset-0 rounded-lg bg-primary"
+              className="absolute inset-0 rounded-full bg-area"
               variants={{ hidden: { scale: 0.4, opacity: 0 }, show: { scale: 1, opacity: 1, transition: { duration: 0.35, delay: 0.25 } } }}
             />
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="relative size-4 fill-none stroke-primary-foreground [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.6]">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="relative size-4 fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.6]">
               <motion.path d={TICK_D} variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 0.45, delay: 0.4, ease: "easeOut" } } }} />
             </svg>
           </span>

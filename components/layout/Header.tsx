@@ -1,6 +1,7 @@
 "use client";
-// The header on every page. Four links (Services, Work, About, Blog), search, the theme switch and the call to action.
-// It floats as a glass bar once you scroll, tucks away while you scroll down and comes back when you scroll up.
+// The header on every page. Four links (Services, Work, About, Blog), search and the call to action. It sits clear over
+// each page's deep colour band in light type, turns into a paper bar once you scroll, tucks away while you scroll down
+// and comes back when you scroll up.
 //
 // Services opens one simple panel: the four categories on the left, and only the chosen category's services on the
 // right, so there are never more than five service links in view at once. On phones, a full-height menu lists the
@@ -11,13 +12,13 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
 import { openSearch } from "./CommandMenu";
 import Magnetic from "@/components/fx/Magnetic";
 import { CTA, MAIN_LINKS, NAV_GROUPS } from "@/lib/nav";
 import { MENU_FOOT } from "@/lib/menu";
 import { CONTACT } from "@/lib/contact-details";
 import { cn } from "@/lib/utils";
+import { areaStyle } from "@/lib/palette";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -94,13 +95,15 @@ export default function Header() {
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         onPointerLeave={closeSoon}
       >
+        {/* clear (light type) over the page's deep band; a paper bar once scrolled or while the panel is open */}
+        <div
+          className={cn(
+            "border-b transition-[background-color,border-color,backdrop-filter] duration-300",
+            scrolled || panel ? "border-border bg-background/85 backdrop-blur-md" : "on-deep border-transparent !bg-transparent",
+          )}
+        >
         <div className="shell">
-          <div
-            className={cn(
-              "mt-0 flex h-[76px] items-center justify-between gap-4 rounded-2xl border border-transparent px-1 transition-[margin,background-color,border-color,padding,box-shadow,backdrop-filter] duration-500",
-              (scrolled || panel) && "mt-3 h-[64px] border-border bg-background/70 px-3 shadow-[0_10px_40px_-20px_rgba(0,0,0,.6)] backdrop-blur-xl sm:px-4",
-            )}
-          >
+          <div className={cn("flex items-center justify-between gap-4 transition-[height] duration-300", scrolled || panel ? "h-16" : "h-[76px]")}>
             <Logo />
 
             {/* desktop links */}
@@ -114,9 +117,9 @@ export default function Header() {
                 );
                 const pill =
                   hover === l.href ? (
-                    <motion.span layoutId="nav-hover" className="absolute inset-0 -z-10 rounded-full bg-accent" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                    <motion.span layoutId="nav-hover" className="absolute inset-0 -z-10 rounded-full bg-muted" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                   ) : null;
-                const dot = on ? <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-sky" /> : null;
+                const dot = on ? <span className="absolute inset-x-4 bottom-1.5 h-px bg-current" /> : null;
                 return isServices ? (
                   <button
                     key={l.href}
@@ -160,13 +163,11 @@ export default function Header() {
               <button type="button" onClick={openSearch} className="grid size-10 place-items-center rounded-full border border-border text-muted-foreground md:hidden" aria-label="Search the site">
                 <Search className="size-4" />
               </button>
-              <ThemeToggle className="hidden sm:grid" />
               <Magnetic className="hidden sm:block">
                 <Link
                   href={CTA.href}
-                  className="group relative inline-flex h-10 items-center gap-2 overflow-hidden rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_8px_30px_-10px_var(--sky)] transition-shadow hover:shadow-[0_10px_40px_-8px_var(--sky)]"
+                  className="group relative inline-flex h-10 items-center gap-2 overflow-hidden rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-px"
                 >
-                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                   <span className="hidden xl:inline">{CTA.label}</span>
                   <span className="xl:hidden">{CTA.short}</span>
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -183,6 +184,9 @@ export default function Header() {
             </div>
           </div>
 
+        </div>
+        </div>
+        <div className="shell">
           <AnimatePresence>{panel ? <ServicesPanel onEnter={openSoon} onClose={() => setPanel(false)} /> : null}</AnimatePresence>
         </div>
       </motion.header>
@@ -191,7 +195,7 @@ export default function Header() {
       <AnimatePresence>
         {panel ? (
           <motion.div
-            className="fixed inset-0 z-40 bg-background/50 backdrop-blur-[2px]"
+            className="fixed inset-0 z-40 bg-[#0a1a33]/30 backdrop-blur-[2px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -222,7 +226,8 @@ function ServicesPanel({ onEnter, onClose }: { onEnter: () => void; onClose: () 
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -8, scale: 0.985 }}
       transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-      className="mt-2 hidden origin-top overflow-hidden rounded-3xl border border-border bg-popover/95 shadow-[0_40px_120px_-40px_rgba(0,0,0,.7)] backdrop-blur-2xl lg:block"
+      style={areaStyle(gid)}
+      className="mt-2 hidden origin-top overflow-hidden rounded-3xl border border-border bg-popover shadow-[0_40px_120px_-40px_rgba(10,26,51,.45)] lg:block"
     >
       <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
         {/* the four categories */}
@@ -239,12 +244,15 @@ function ServicesPanel({ onEnter, onClose }: { onEnter: () => void; onClose: () 
                   aria-pressed={on}
                   className="relative flex w-full items-start gap-4 rounded-2xl px-4 py-3.5 text-left"
                 >
-                  {on ? <motion.span layoutId="panel-cat" className="absolute inset-0 rounded-2xl bg-accent" transition={{ type: "spring", stiffness: 400, damping: 36 }} /> : null}
-                  <span className={cn("relative mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl border transition-colors", on ? "border-sky/40 bg-sky/10 text-sky" : "border-border text-muted-foreground")}>
+                  {on ? <motion.span layoutId="panel-cat" className="absolute inset-0 rounded-2xl bg-area-light" transition={{ type: "spring", stiffness: 400, damping: 36 }} /> : null}
+                  <span
+                    style={areaStyle(x.id)}
+                    className={cn("relative mt-0.5 grid size-10 shrink-0 place-items-center rounded-full transition-colors", on ? "bg-area text-white" : "bg-area-light text-area")}
+                  >
                     <Glyph>{x.icon}</Glyph>
                   </span>
                   <span className="relative min-w-0">
-                    <span className="flex items-center gap-2 text-[0.98rem] font-semibold text-ink">
+                    <span className="flex items-center gap-2 font-display text-[1.15rem] text-ink">
                       <span className="text-[0.68rem] font-medium tabular-nums text-faint">0{i + 1}</span>
                       {x.name}
                     </span>
@@ -268,7 +276,7 @@ function ServicesPanel({ onEnter, onClose }: { onEnter: () => void; onClose: () 
             >
               <div className="mb-4 flex items-center justify-between">
                 <p className="eyebrow">{g.name}</p>
-                <Link href={`/services#${g.id}`} onClick={onClose} className="group inline-flex items-center gap-1 text-xs font-medium text-sky">
+                <Link href={`/services#${g.id}`} onClick={onClose} className="group inline-flex items-center gap-1 text-xs font-semibold text-area">
                   Compare all {g.services.length}
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -283,18 +291,18 @@ function ServicesPanel({ onEnter, onClose }: { onEnter: () => void; onClose: () 
                         onClick={onClose}
                         aria-current={here ? "page" : undefined}
                         className={cn(
-                          "group flex items-center gap-3.5 rounded-xl border px-3.5 py-3 transition-all hover:-translate-y-0.5 hover:border-sky/40 hover:bg-accent",
-                          here ? "border-sky/40 bg-accent" : "border-transparent",
+                          "group flex items-center gap-3.5 rounded-xl border px-3.5 py-3 transition-all hover:-translate-y-0.5 hover:border-area/30 hover:bg-area-light/60",
+                          here ? "border-area/30 bg-area-light/60" : "border-transparent",
                         )}
                       >
-                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-sky">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-area-light text-area">
                           <Glyph className="size-[18px]">{s.icon}</Glyph>
                         </span>
                         <span className="min-w-0 flex-1 text-[0.9rem] font-medium leading-snug text-foreground group-hover:text-ink">{s.name}</span>
                         {here ? (
-                          <span className="rounded-full bg-sky/15 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-sky">You’re here</span>
+                          <span className="rounded-full bg-area px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-white">You’re here</span>
                         ) : (
-                          <ArrowUpRight className="size-4 shrink-0 text-faint opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky group-hover:opacity-100" />
+                          <ArrowUpRight className="size-4 shrink-0 text-faint opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-area group-hover:opacity-100" />
                         )}
                       </Link>
                     </motion.li>
@@ -310,7 +318,7 @@ function ServicesPanel({ onEnter, onClose }: { onEnter: () => void; onClose: () 
           {MENU_FOOT.text}{" "}
           <Link href={`/#${MENU_FOOT.anchor}`} onClick={onClose} className="group ml-1 inline-flex items-center gap-1 font-semibold text-ink">
             {MENU_FOOT.link}
-            <ArrowRight className="size-3.5 text-sky transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="size-3.5 text-area transition-transform group-hover:translate-x-0.5" />
           </Link>
         </p>
         <Link href="/services" onClick={onClose} className="group inline-flex shrink-0 items-center gap-1 font-semibold text-ink">
@@ -327,7 +335,7 @@ function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bo
   const current = NAV_GROUPS.find((g) => g.services.some((s) => s.href === pathname));
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" showCloseButton={false} className="w-full gap-0 border-l-border bg-background p-0 data-[side=right]:sm:max-w-md">
+      <SheetContent side="right" showCloseButton={false} className="on-deep w-full gap-0 border-l-0 p-0 data-[side=right]:sm:max-w-md">
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Pages and services on the Envision website</SheetDescription>
         <div className="flex h-[76px] items-center justify-between px-5">
@@ -353,9 +361,9 @@ function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bo
           <Accordion type="single" collapsible defaultValue={current?.id}>
             {NAV_GROUPS.map((g) => (
               <AccordionItem key={g.id} value={g.id} className="border-border">
-                <AccordionTrigger className="py-4 text-base font-semibold text-ink hover:no-underline">
+                <AccordionTrigger className="py-4 font-display text-xl text-ink hover:no-underline">
                   <span className="flex items-center gap-3">
-                    <span className="grid size-9 place-items-center rounded-lg border border-border text-sky">
+                    <span style={areaStyle(g.id)} className="grid size-9 place-items-center rounded-full bg-area text-white">
                       <Glyph className="size-[18px]">{g.icon}</Glyph>
                     </span>
                     {g.name}
@@ -391,7 +399,7 @@ function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bo
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className={cn("flex items-center justify-between rounded-xl px-1 py-3 text-2xl font-bold tracking-tight", pathname === l.href ? "text-sky" : "text-ink")}
+                  className={cn("display flex items-center justify-between border-b border-border px-1 py-3.5 text-3xl", pathname === l.href ? "!text-sky" : "")}
                 >
                   {l.label}
                   <ArrowRight className="size-5 text-faint" />
@@ -407,7 +415,6 @@ function MobileNav({ open, onOpenChange }: { open: boolean; onOpenChange: (o: bo
             <a href={CONTACT.tel} className="hover:text-ink">
               {CONTACT.phone}
             </a>
-            <ThemeToggle />
           </div>
           <a href={`mailto:${CONTACT.email}`} className="mt-1 block text-sm text-muted-foreground hover:text-ink">
             {CONTACT.email}
