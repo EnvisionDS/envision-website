@@ -3,7 +3,7 @@
    BEGINNER'S GUIDE — read the comments top to bottom.
    A simple dark landing page:
    LAYER 0: Intro — the Envision logo builds itself, then its eight rings fly out and become the eight
-           letters of "envision", and the word shrinks and docks onto the logo in the top-left of the nav.
+           letters of "Envision", and the word shrinks and docks onto the logo in the top-left of the nav.
    NAV:     logo (home) · Services / Our work / About / Contact · discovery-call button
    HERO:    big centred headline with gradient words, pill CTA, and the company logo built from
            ~2,000 tiny cubes (three.js) rising from the bottom of the screen.

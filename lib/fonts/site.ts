@@ -1,6 +1,6 @@
 // The site's font, stored with it (the latin files Fontsource ships) so the build doesn't depend on fetching it from
 // Google. Sora is the one typeface for everything: body text at 400, labels and buttons at 500/600, and the headings and
-// big numbers in bold (700), as well as the "envision" logo wordmark and the ENVISION sign-off in the footer.
+// big numbers in bold (700), as well as the "Envision" logo wordmark and the ENVISION sign-off in the footer.
 //
 // next/font/local serves the files under a generated family name. app/layout.tsx puts `sora.variable` on <html>, which
 // defines --font-sora; the --font-sans token (styles/tokens.css) starts with it, then names "Sora Fallback"

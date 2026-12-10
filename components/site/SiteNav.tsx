@@ -58,7 +58,7 @@ export default function SiteNav({ current, within = false, onHome = false, intro
       <div className="shell site-nav__bar">
         <a className={intro ? "site-nav__logo waiting" : "site-nav__logo"} id="logo" href={`${home}#hero`} aria-label="Envision home">
           <span className="site-nav__word" id="logoText">
-            {"envision".split("").map((letter, i) => (
+            {"Envision".split("").map((letter, i) => (
               <span key={i}>{letter}</span>
             ))}
           </span>
