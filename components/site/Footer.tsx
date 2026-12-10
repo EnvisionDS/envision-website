@@ -14,7 +14,7 @@ export default function Footer({ onHome = false }: { onHome?: boolean }) {
       <div className="shell">
         <div className="site-footer__cols">
           <div>
-            <div className="site-footer__brand">envision</div>
+            <div className="site-footer__brand">Envision</div>
             <p className="site-footer__tagline">Stop guessing. Start growing.</p>
             <p className="site-footer__place">Melbourne, Victoria, Australia</p>
           </div>
